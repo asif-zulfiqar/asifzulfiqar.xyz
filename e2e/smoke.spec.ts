@@ -1,6 +1,8 @@
 import { expect, test } from "@playwright/test";
 
-test("home page loads with one h1 and no console errors", async ({ page }) => {
+test("home page loads with the shell, one h1 and no console errors", async ({
+  page,
+}) => {
   const errors: string[] = [];
   page.on("console", (message) => {
     if (message.type() === "error") errors.push(message.text());
@@ -11,10 +13,20 @@ test("home page loads with one h1 and no console errors", async ({ page }) => {
   expect(response?.status()).toBe(200);
 
   await expect(page.locator("html")).toHaveAttribute("lang", "en");
-  await expect(page.locator("main")).toHaveCount(1);
+  await expect(page.locator("main#top")).toHaveCount(1);
   const headings = page.locator("h1");
   await expect(headings).toHaveCount(1);
   await expect(headings).toHaveText("Asif Zulfiqar");
+
+  const header = page.getByRole("banner");
+  await expect(header.getByRole("link", { name: "Work" })).toBeVisible();
+  await expect(
+    header.getByRole("link", { name: "AZ, Asif Zulfiqar, home" }),
+  ).toBeVisible();
+  await expect(
+    header.getByRole("button", { name: "Dark theme" }),
+  ).toBeVisible();
+  await expect(header.getByRole("link", { name: "Let's talk" })).toBeVisible();
 
   await page.waitForLoadState("networkidle");
   expect(errors).toEqual([]);

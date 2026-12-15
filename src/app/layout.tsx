@@ -1,10 +1,15 @@
 import type { Metadata } from "next";
 import localFont from "next/font/local";
+import { SiteHeader } from "@/components/layout/SiteHeader";
+import { SkipLink } from "@/components/layout/SkipLink";
+import { LenisProvider } from "@/components/motion/LenisProvider";
+import { THEME_INIT_SCRIPT } from "@/lib/theme";
 import "@/styles/globals.css";
 
 const bricolage = localFont({
-  src: "../assets/fonts/bricolage-grotesque-latin-wght-normal.woff2",
+  src: "../assets/fonts/bricolage-grotesque-latin-wdth-normal.woff2",
   weight: "200 800",
+  declarations: [{ prop: "font-stretch", value: "75% 100%" }],
   variable: "--font-bricolage",
   display: "swap",
 });
@@ -30,11 +35,21 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
+    // The head script sets data-theme before React hydrates (Next guide:
+    // "Preventing flash before hydration"), so <html> must accept the DOM value.
     <html
       lang="en"
+      suppressHydrationWarning
       className={`${bricolage.variable} ${instrument.variable} ${jetbrains.variable} font-sans antialiased`}
     >
-      <body>{children}</body>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }} />
+      </head>
+      <body>
+        <SkipLink />
+        <SiteHeader />
+        <LenisProvider>{children}</LenisProvider>
+      </body>
     </html>
   );
 }

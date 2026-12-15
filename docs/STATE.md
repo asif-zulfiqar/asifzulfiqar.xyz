@@ -1,57 +1,45 @@
-# STATE — current snapshot (replace this file at the end of every task; never append)
+# State (replace this file at the end of every task)
 
-- **Last updated:** 2026-12-15 (end of T00)
-- **Repo status:** foundation in the working tree; the owner reviews and commits it (ADR-007).
-- **Last merged task:** T00 (once the owner commits it)
-- **Next task:** `docs/tasks/T01-design-system-shell.md`
-- **Live URL:** none (old portfolio at asifzulfiqar.vercel.app; target domain asifzulfiqar.xyz)
+- **Last updated:** 2026-12-15, after H01 (tokens and page shell).
+- **Next task:** H02 hero and agent (task file not written yet).
+- **Live URL:** none yet (old site: asifzulfiqar.vercel.app; target domain asifzulfiqar.xyz).
 
 ## What exists
-- Next.js 16.5.1 App Router app (scaffolded by `create-next-app@16.5.1`).
-  - `cacheComponents` and `partialPrefetching` are kept (ADR-005).
-  - Tailwind v4 via `@tailwindcss/turbopack`.
-- `/`: `<html lang="en">` › `<main>` › `<h1>Asif Zulfiqar</h1>`, statically prerendered. No styling beyond defaults.
-- Fonts are self-hosted with `next/font/local` from `src/assets/fonts/`, with OFL licenses alongside.
-  - CSS variables: `--font-bricolage`, `--font-instrument`, `--font-jetbrains`.
-  - Tailwind maps them to `font-display`, `font-sans`, `font-mono`.
-  - The body uses `font-sans`.
-- Pure logic:
-  - `src/lib/prng.ts` (`mulberry32`).
-  - `src/lib/agentMachine.ts` (`AGENT_PHASES`, `nextPhase`: listening → thinking → speaking → listening; placeholder for T04).
-- Tests:
-  - 5 Vitest unit tests (`src/**/*.test.ts`).
-  - Playwright smoke `e2e/smoke.spec.ts` on chromium and mobile-chromium (Pixel 7).
-  - `@axe-core/playwright` is installed but not used yet (T01+).
-- Tooling:
-  - TS strict + `noUncheckedIndexedAccess` + `noImplicitOverride`.
-  - ESLint 9 flat config with `no-console`, `no-explicit-any` and `consistent-type-imports` as errors; `--max-warnings=0`.
-  - Prettier (`endOfLine: lf`) and `.gitattributes` `eol=lf`.
-  - `.npmrc` `save-exact=true`.
-  - `.nvmrc` = 26.
-- Scripts: `dev`, `build`, `start`, `lint`, `typecheck` (`next typegen && tsc --noEmit`), `test`,
-  `test:coverage`, `test:e2e`, `format`, `format:check`, `check`.
-- CI: `.github/workflows/ci.yml` runs on push and PR: `npm ci` → `format:check` → `check` → Playwright chromium → `test:e2e`.
-  It has not run on GitHub yet.
+- Foundation (T00): Next.js 16.5.1 App Router, Tailwind v4, strict TypeScript, ESLint 9,
+  Prettier, Vitest, Playwright + axe, GitHub Actions CI, self-hosted fonts in `src/assets/fonts/`.
+- Colour: `src/styles/tokens.css` is the only file with colour values (light, system dark, chosen
+  dark). `globals.css` maps them to Tailwind (`bg-paper`, `text-ink`, `border-line`...) and clears
+  Tailwind's default palette. Also: accent `:focus-visible` ring, the `display` utility
+  (Bricolage 800, width 75%, uppercase, line-height 0.86).
+- Display font: Bricolage Grotesque with `wdth` 75–100 and `wght` 200–800 (latin woff2 + OFL).
+- Theme: head script in `layout.tsx` applies the stored choice before paint (`localStorage`
+  `theme`); `ThemeToggle` (aria-pressed) stores it and dispatches `theme-change` on `document`.
+  No stored choice = follow the OS. Shared contract in `src/lib/theme.ts`.
+- Shell: skip link, fixed pill header (`src/components/layout/`): Work, About, AZ mark, PKT clock
+  (`src/lib/clock.ts`), theme toggle, "Let's talk". About and clock hidden at ≤820 px; fits 320 px.
+- Smooth scroll: `LenisProvider` loads `smoothScroll.ts` (Lenis + GSAP ticker + ScrollTrigger sync)
+  after hydration (ADR-011). Off and reactive under reduced motion; `#hash` links scroll with
+  Lenis and move focus. Native smooth scroll when Lenis is off and motion is allowed.
+- `/`: `<main id="top">` with the display `h1` only.
+- Tests: unit (contrast of token pairs in both themes, every token in every theme, no colour
+  literal outside `tokens.css`, theme script, clock, Lenis start/stop symmetry); e2e (theme
+  follow/toggle/persist/no flash, condensed h1, header at 1440/390/320, keyboard and focus ring,
+  reduced motion, axe in both themes).
+- Initial JS for `/`: 134.7 kB gzip (GSAP/Lenis chunk 49.1 kB loads after hydration).
 
-## Versions (exact, from `npm ls`)
-- **Framework:** next 16.5.1 · react / react-dom 19.3.1 · typescript 5.9.3 · tailwindcss and @tailwindcss/turbopack 4.3.3.
-- **Motion and 3D:** gsap 3.15.1 · @gsap/react 2.1.2 · lenis 1.3.30 · three / @types/three 0.187.0 ·
-  @react-three/fiber 9.8.2 · @react-three/drei 10.7.9.
-- **Data:** zod 4.6.7.
-- **Testing:** vitest and @vitest/coverage-v8 5.1.2 · @playwright/test 1.66.0 · @axe-core/playwright 4.14.1.
-- **Lint and format:** eslint 9.39.5 · eslint-config-next 16.5.1 · prettier 3.10.3.
-- **Types:** @types/node 22.20.8 · @types/react 19.3.4 · @types/react-dom 19.3.0.
-- **Fonts:** @fontsource-variable bricolage-grotesque 5.3.2, instrument-sans 5.3.1, jetbrains-mono 5.3.1.
+## Plan (one task file is written when its turn comes)
+- H02 hero and agent. Canvas reads `--ink`/`--accent` via `getComputedStyle`; re-read on
+  `theme-change` and on `prefers-color-scheme` change (the toggle only fires the former).
+- H03 about statement and sample call.
+- H04 selected work.
+- H05 "what I build" signal line and contact.
+- H06 polish: SEO basics, favicon, performance and accessibility pass.
+- Later: case study pages once the owner has supplied the material.
 
-## Known issues / risks
-- `npm install` warns that eslint 9.39.5 is "no longer supported". This is expected (ADR-006).
-- The favicon is still the scaffold default (ADR-008); T08 replaces it.
-- CI runs on Node 26 (from `.nvmrc`). Locally verified on Node 26.13.0 / Windows only.
-- Content (case studies, photo, bio facts) comes from the owner; see `content-checklist.md`.
-
-## Open questions for the owner
-- Push and report the first GitHub Actions run result and link.
-- Everything in `docs/content-checklist.md`.
-
-## Quality numbers (latest production build)
-Lighthouse and bundle size have not been measured yet (T09). The build prerenders `/` and `/_not-found` as static.
+## Known issues
+- Work, About and "Let's talk" point to `#work`, `#about`, `#contact`, which do not exist yet.
+- Vitest fails every file with "Cannot read properties of undefined (reading 'config')" when run
+  from a shell whose cwd has a lowercase drive letter (`d:\...`, e.g. Git Bash from VS Code). Run
+  it from a `D:\` cwd (PowerShell, terminal). Not a code problem.
+- The GitHub Actions run has not been confirmed green yet.
+- The scaffold favicon is still the default (H06).

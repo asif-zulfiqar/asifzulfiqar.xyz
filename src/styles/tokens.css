@@ -1,0 +1,42 @@
+/*
+ * The only file with colour values (ADR-009). Everything else uses these
+ * variables, through Tailwind (`bg-paper`, `text-ink`) or `var(--accent)`.
+ * Light is the default. Dark applies when the OS prefers dark and the user
+ * has not chosen light, or when the user has chosen dark. The two dark
+ * blocks must stay identical (a test checks it). Contrast is tested too.
+ */
+
+:root {
+  color-scheme: light;
+  --paper: #e8eef6;
+  --ice: #d2dfee;
+  --ink: #0a1226;
+  --muted: #4d5b75;
+  --accent: #2b3cff;
+  --on-accent: #f4f7ff;
+  --line: color-mix(in srgb, var(--ink) 16%, transparent);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --paper: #070c1b;
+    --ice: #101a33;
+    --ink: #e6ecf8;
+    --muted: #9aa8c4;
+    --accent: #7184ff;
+    --on-accent: #070c1b;
+    --line: color-mix(in srgb, var(--ink) 16%, transparent);
+  }
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --paper: #070c1b;
+  --ice: #101a33;
+  --ink: #e6ecf8;
+  --muted: #9aa8c4;
+  --accent: #7184ff;
+  --on-accent: #070c1b;
+  --line: color-mix(in srgb, var(--ink) 16%, transparent);
+}
