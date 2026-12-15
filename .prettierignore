@@ -1,0 +1,18 @@
+# Generated output and dependencies
+.next/
+out/
+build/
+coverage/
+playwright-report/
+test-results/
+blob-report/
+next-env.d.ts
+package-lock.json
+
+# Owner-authored and framework-managed docs: never reformat
+CLAUDE.md
+AGENTS.md
+docs/
+
+# Third-party font licenses
+src/assets/fonts/

@@ -63,3 +63,34 @@ Claude Code only edits the working tree and runs read-only git. At Handoff it pr
 diff stat and suggested commit message(s); the owner reviews and commits. Why: the owner wants
 to read every change before it enters history, and the history should be his. Trade-off: one
 manual step per task; the suggested messages keep it quick.
+
+## ADR-008 T00 foundation: small tooling choices beyond the task text
+Status: accepted (T00, 2026-12-15). Context: T00 left a few details open, and two issues only
+showed up on a clean tree. Decision and why, one line each:
+- **Node 26 in `.nvmrc` and CI.** The owner runs Node 26. Every pinned package's `engines` allows it
+  (vitest 5.1.2: `^22.12 || ^24 || >=26`). `package.json` `engines` says `>=22.12.0`, so Node 22 or
+  24 still works.
+- **`typecheck` = `next typegen && tsc --noEmit`.** Next 16 provides `LayoutProps`/`PageProps` as
+  globals generated into `.next/types`. On a fresh clone `tsc` runs before any build and failed
+  with "Cannot find name 'LayoutProps'". This command is the pattern in Next's CLI docs.
+- **`vitest.config.mts`, not `.ts`.** The package is CommonJS, so Vite warned that the config is ESM
+  in a CJS file. `.mts` fixes it without switching the whole package to `"type": "module"`.
+- **`@vitest/coverage-v8@5.1.2` (dev) plus `test:coverage`.** The task asks for v8 coverage, and it
+  cannot run without this package. Coverage is scoped to `src/lib` and `src/content`, matching the
+  quality-bar rule "pure logic ≥ 90%, no coverage theater on JSX".
+- **`format:check` script, run in CI.** This enforces the "Prettier check passes" acceptance
+  criterion. `check` stays exactly lint + typecheck + test + build, as specified.
+  `.prettierignore` excludes `docs/`, `CLAUDE.md` and `AGENTS.md`, so the owner's prose is never reformatted.
+- **`.gitattributes` `* text=auto eol=lf`** (owner request), so Prettier `endOfLine: lf` holds on
+  Windows checkouts.
+- **`globals.css` lives in `src/styles/`**, per the folder contract; `src/app` is routes only.
+- **Fonts:** only the latin `wght` normal-style woff2 of each family is copied into `src/assets/fonts/`.
+  Each comes with its OFL-1.1 license file, because a public repo redistributes the font. Weight
+  ranges come from fontsource: Bricolage 200–800, Instrument Sans 400–700, JetBrains Mono 100–800.
+  Preload and fallback tuning belong to T01.
+- **The scaffold's default `favicon.ico` stays for now.** Without one, the browser's `/favicon.ico`
+  request 404s and can log a console error. The real icon is T08's job.
+- **The scaffold was generated in a temp dir and copied in.** The repo was not empty, and this
+  guaranteed CLAUDE.md, README.md and .gitignore were never overwritten.
+
+Trade-off: a few more files and one extra dev dependency. Each one is small, documented and used.
