@@ -19,12 +19,19 @@ Anything missing stays `draft: true` and out of production output.
 - [ ] 1-2 good photos: natural light, sharp, shoulders-up and one 3/4. Original files, not
       screenshots. Preferred: ≥ 1600 px on the long side.
 
-## 4. Case studies (needed by T06; four, in this order of priority)
-Candidate list (you choose; each must be something you have rights to show):
-Legacy Trivia (pairpel.com) · Arnio · ZenYC · Get2Uni CRM or rrentin · a WordPress/e-commerce
-set (ultrafitmealz.com, xtremefencefl.com, royalgtaauto.com as one "business sites" study).
-**Do not include anything from current-employer work without checking your contract and getting
-written permission.**
+## 4. Case studies (later: after the site is built; start with two, then 2-3 stronger ones)
+Decided so far (Dec 15 2026):
+- **Legacy Trivia** (pairpel.com): freelance work outsourced by a friend. Asif built the landing page,
+  frontend and backend; the game itself was built by someone else. The case study says exactly that.
+  Needs the friend's (and the end client's) OK to show it publicly.
+- **Zendesk AI agent** (the repo is being renamed `zendesk-ai-agent`): built while the owner was
+  employed. The old product name and the company name are removed from the site and the repo.
+  **Renaming does not change who owns the work.** Before it goes on the site, the owner gets written
+  permission from whoever owns it, or shows only what is clearly generic and built independently.
+  Details of that decision are kept privately, not in this public repo.
+- Better projects can replace or join these later; the owner will also look for stronger candidates.
+
+**Do not include anything from any employer or client without written permission.**
 
 For EACH case study, send:
 - [ ] Name, one-sentence summary, year(s), live URL (if public), repo URL (if public).

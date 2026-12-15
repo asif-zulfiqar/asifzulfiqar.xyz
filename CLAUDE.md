@@ -20,7 +20,8 @@ agencies. Treat it like a production product, not a demo.
 Docs map (open only when needed, by plain path): `docs/00-brief.md` positioning and content
 rules · `docs/architecture.md` folders and data flow · `docs/design-system.md` tokens, type,
 motion, the 3D "Agent Core" · `docs/quality-bar.md` budgets · `docs/content-checklist.md`
-what the owner must supply · `docs/DECISIONS.md` why things are the way they are.
+what the owner must supply · `docs/content-style.md` voice and copy rules (read before writing any text) ·
+`docs/design-direction.md` approved visual direction · `docs/DECISIONS.md` why things are the way they are.
 
 ## Stack (pinned — do not bump without a DECISIONS.md entry)
 - Next.js 16.5 App Router, React 19.3, TypeScript 5.9 strict. Tailwind CSS v4 (CSS-first
@@ -97,6 +98,8 @@ must pass before you call any task done).
   learned, in the owner's words.
 - Placeholder/dev content must be visibly marked `draft: true` and excluded from production
   output (sitemap, JSON-LD, listings).
+
+- Copy must follow `docs/content-style.md`: plain, specific, human. No AI-sounding filler.
 
 ## Quality bar (details and budgets in docs/quality-bar.md)
 - Lighthouse (mobile, production build): Performance ≥ 90, Accessibility 100, Best Practices

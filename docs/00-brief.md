@@ -34,10 +34,10 @@ no inflated claims, no "10x". Short sentences. Numbers only when real.
    metric in `src/content` carries a `source` ("owner, 2026-12-20") so it can be audited.
 2. **Anything unverifiable is cut**, not softened. "Trusted by 50 clients" with no proof is deleted.
 3. **No client secrets or employer IP.** No screenshots, names, data, flows or code from private
-   client or employer work unless the owner confirms written permission. His employment contract
-   requires written disclosure of outside work and has IP and confidentiality clauses: he must
-   check it before publishing anything that touches current-employer work. Safe default: build
-   case studies from his own products, personal projects, and projects he has clear rights to.
+   client or employer work unless the owner has written permission. Employment agreements often
+   require disclosure of outside work and assign IP, so the owner checks his own before publishing
+   anything. Safe default: build case studies from his own products, personal projects, and
+   projects he has clear rights to. (Private details live outside this public repo.)
 4. **Case studies are honest.** Problem, his role, what he decided, what he built, what went wrong,
    result (only real numbers), what he would do differently. Failures and trade-offs are credible.
 5. **Placeholders are loud.** Anything not supplied is marked `draft: true` and blocked from

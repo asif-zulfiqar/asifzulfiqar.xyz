@@ -1,6 +1,7 @@
 # reference/
 
-`prototype-v2.html` is a single-file visual and motion sketch (cursor, magnetic CTA, pinned
-horizontal panels, character-split hero) that the owner liked. It is a **reference only**: do not
-copy its code, copy, or its fonts. Production code follows `docs/architecture.md`. Any text in the
-prototype is placeholder and must never ship.
+The owner **rejected** the visual design of the old prototype (`prototype-v2.html`): colors, layout and
+general design sense were too simple. Do NOT read it, copy it, or imitate its look. Delete the file
+from the repo if it is still there. The only ideas kept from it are motion behaviors, which are
+re-specified in `docs/design-system.md` (custom cursor, pinned horizontal scroll, text reveals).
+Nothing in this folder is production material.

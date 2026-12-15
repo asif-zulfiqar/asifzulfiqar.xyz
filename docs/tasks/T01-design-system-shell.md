@@ -1,13 +1,13 @@
 # T01 — Design system and site shell
 
-**Depends on:** T00. **Suggested branch (owner creates it):** `task/T01-design-system-shell`.
+**Depends on:** T00 AND `docs/design-direction.md` with `Status: APPROVED` (if it is not approved, stop and tell the owner). **Suggested branch (owner creates it):** `task/T01-design-system-shell`.
 
 ## Goal
 Tokens, typography, theme switching, and the persistent shell (header, footer, skip link) so all
 later sections inherit one coherent look. Includes a hidden `/styleguide` to review it.
 
 ## Scope
-1. `src/styles/tokens.css`: Tailwind v4 `@theme` tokens for color (light + dark via
+1. `src/styles/tokens.css` (values come from the approved `docs/design-direction.md`, not from older placeholders): Tailwind v4 `@theme` tokens for color (light + dark via
    `[data-theme]` and `prefers-color-scheme` default), type scale (fluid `clamp()`), spacing,
    radius, eases/durations (mirrored in `src/lib/motion/tokens.ts`), z-index layers.
 2. Fonts: `next/font/local` for Bricolage Grotesque, Instrument Sans, JetBrains Mono (ADR-004),

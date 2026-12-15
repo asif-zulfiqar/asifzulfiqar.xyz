@@ -1,5 +1,10 @@
 # Design system
 
+> **STATUS: PROVISIONAL.** The owner rejected the old prototype's look (palette, colors and general
+> design were "too simple"). The colors, type and layout below are placeholders until
+> `docs/design-direction.md` is marked APPROVED by the owner. Motion ideas he liked (custom cursor,
+> pinned horizontal scroll, text reveals) stay. T01 must not start before approval.
+
 Direction: **editorial-technical**. Large confident type, generous whitespace, one strong idea
 per screen, a restrained palette, motion that explains rather than decorates. It should feel
 like a well-made product studio site, not a template and not a neon "AI" site.
@@ -17,7 +22,8 @@ in `<head>` reading `localStorage` then `prefers-color-scheme`) so there is no f
 | `--color-accent` | #3D5AFE | #7C8CFF | interactive + the "speaking" state only |
 | `--color-signal` | #FF7A45 | #FF8F63 | rare highlights (status dot, hover mark) |
 
-The palette comes from the owner-approved prototype. Contrast must be verified, not assumed:
+These values are placeholders from the rejected prototype and will be replaced by the approved
+direction. Contrast must be verified, not assumed:
 body text ≥ 4.5:1, large text ≥ 3:1, in both themes. Adjust the dark `muted`/`accent` values if
 the check fails and record it in DECISIONS.md.
 
