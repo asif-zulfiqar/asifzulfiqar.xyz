@@ -45,6 +45,9 @@ GSAP 3.15 + `@gsap/react` + Lenis 1.3, Vitest, Playwright + axe. Node >= 22.12.
   formatting) lives in `src/lib`, has no React or DOM imports, and has unit tests.
 - No `any`, no `@ts-ignore`, no non-null `!`, no default exports except where Next requires them.
 - Components stay small (about 150 lines). Split by responsibility.
+- Progressive enhancement: every section is complete and readable with JavaScript off and with
+  reduced motion. Scroll stories (pinning, sticky panels, line drawing) are added by JS through a
+  class under `gsap.matchMedia`; they never hide content in the default state.
 - **Colours have ONE source: `src/styles/tokens.css`.** No hex or rgb/hsl literal anywhere else:
   not in components, not in canvas code (read tokens with `getComputedStyle`), not in SVG (use
   `var(--accent)`). Changing the palette means editing that one file. A test enforces this.

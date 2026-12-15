@@ -49,3 +49,13 @@ excluding the `noModule` polyfill that modern browsers skip. `LenisProvider` now
 `smoothScroll.ts` in its effect: initial JS is 134.7 kB and smooth scroll starts a moment after
 hydration (native scrolling until then, so nothing is lost). Later sections that need GSAP at load
 should follow the same pattern or justify their cost against the budget.
+
+**ADR-012 Hero layout and agent drawing.** The headline is stored as four display lines (the
+reference's lines): "that listens, thinks and speaks." does not fit one line at display size, and
+lines must not wrap on desktop. On wide screens the pills are placed in headline units
+(`--headline-size`), next to measured line ends, so they keep clear of the text at every width;
+the reference's hero-percentage positions covered words at other aspect ratios. At ≤820 px lines
+wrap, so pills become a row under the headline. The canvas rounds dot opacity to 12 levels and
+draws dots grouped by colour and level (counting sort into typed arrays), so canvas state changes
+about 26 times per frame instead of 5,400; measured p99 frame cost went from 18.6 to 13.3 ms.
+Path batching (`rect()` + one `fill()`) was tried and was not faster.

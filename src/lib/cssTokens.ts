@@ -32,3 +32,21 @@ export const THEME_SELECTORS = {
   darkSystem: ':root:not([data-theme="light"])',
   darkChosen: ':root[data-theme="dark"]',
 } as const;
+
+/**
+ * Reads colour tokens through a getter (in the browser:
+ * `(name) => getComputedStyle(root).getPropertyValue(name)`), trimmed.
+ * An empty token falls back to `currentColor`, so a missing value never
+ * throws; the canvas then draws in its own CSS colour.
+ */
+export function readColourTokens<Name extends string>(
+  names: readonly Name[],
+  getValue: (name: Name) => string,
+): Record<Name, string> {
+  const out = {} as Record<Name, string>;
+  for (const name of names) {
+    const value = getValue(name).trim();
+    out[name] = value === "" ? "currentColor" : value;
+  }
+  return out;
+}

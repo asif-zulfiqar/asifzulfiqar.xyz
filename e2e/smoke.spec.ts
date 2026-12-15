@@ -16,7 +16,9 @@ test("home page loads with the shell, one h1 and no console errors", async ({
   await expect(page.locator("main#top")).toHaveCount(1);
   const headings = page.locator("h1");
   await expect(headings).toHaveCount(1);
-  await expect(headings).toHaveText("Asif Zulfiqar");
+  await expect(headings).toHaveText(
+    "Asif Zulfiqar builds software that listens, thinks and speaks.",
+  );
 
   const header = page.getByRole("banner");
   await expect(header.getByRole("link", { name: "Work" })).toBeVisible();

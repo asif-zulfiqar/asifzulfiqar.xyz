@@ -226,6 +226,8 @@ test.describe("motion", () => {
 test.describe("accessibility", () => {
   for (const scheme of ["light", "dark"] as const) {
     test(`axe: zero violations in the ${scheme} theme`, async ({ page }) => {
+      // The agent canvas animates while axe runs; give slow CI runners room.
+      test.slow();
       await page.emulateMedia({ colorScheme: scheme });
       await page.goto("/");
       await page.waitForLoadState("networkidle");
