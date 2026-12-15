@@ -58,3 +58,71 @@ export function headlineText(content: HeroContent = hero): string {
     .map((line) => line.map((segment) => segment.text).join(""))
     .join(" ");
 }
+
+/** A number or claim the owner supplied himself (content.md, facts rule). */
+export type OwnerFact = { text: string; source: "owner" };
+
+export type AboutContent = {
+  /** The statement, as plain text pieces and owner-supplied facts, in reading order. */
+  statement: readonly (string | OwnerFact)[];
+  /** Decorative pills beside the statement. */
+  pills: readonly string[];
+};
+
+export const about: AboutContent = {
+  statement: [
+    "I'm a self-taught full-stack developer. I build web apps in Next.js and Node, and voice agents that hold a conversation. So far that is ",
+    { text: "25+ MERN projects", source: "owner" },
+    " and ",
+    { text: "75+ WordPress sites", source: "owner" },
+    ".",
+  ],
+  pills: ["Self-taught", "Based in Lahore"],
+};
+
+/** The about statement as one string. */
+export function statementText(content: AboutContent = about): string {
+  return content.statement
+    .map((piece) => (typeof piece === "string" ? piece : piece.text))
+    .join("");
+}
+
+export type CallStep = { label: string };
+export type CallLine = {
+  speaker: "Caller" | "Agent";
+  text: string;
+  step: number;
+};
+
+export type CallContent = {
+  heading: string;
+  /** Voice pipeline steps, in order; lines refer to them by index. */
+  steps: readonly CallStep[];
+  /** Invented dialogue, marked as such by the caption. */
+  lines: readonly CallLine[];
+  caption: string;
+};
+
+export const call: CallContent = {
+  heading: "A call, step by step",
+  steps: [
+    { label: "Speech to text" },
+    { label: "Language model" },
+    { label: "Text to speech" },
+  ],
+  lines: [
+    {
+      speaker: "Caller",
+      text: "Hi, I need to move my appointment to Thursday.",
+      step: 0,
+    },
+    { speaker: "Agent", text: "Checking Thursday for you.", step: 1 },
+    {
+      speaker: "Agent",
+      text: "I have 10:30 or 2:15. Which works better?",
+      step: 2,
+    },
+  ],
+  caption:
+    "Sample call with invented dialogue. It shows how a voice agent turns speech into text, decides what to say, then speaks.",
+};

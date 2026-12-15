@@ -66,37 +66,32 @@ test.describe("agent", () => {
   }) => {
     await page.goto("/");
     await waitForAgent(page);
-    await expect(host(page)).toHaveAttribute("data-phase", "listening");
+    // On a busy runner setup can outlast the 2.6 s listening phase, so wait up
+    // to one full 7.5 s cycle for it to come round; the 4 s claim starts there.
+    await expect(host(page)).toHaveAttribute("data-phase", "listening", {
+      timeout: 10_000,
+    });
     await expect(host(page)).toHaveAttribute("data-phase", "thinking", {
       timeout: 4000,
     });
-    const colours = await page.evaluate(() => {
+    const accent = await page.evaluate(() => {
       const probe = document.createElement("span");
       probe.style.color = "var(--accent)";
       document.body.append(probe);
-      const accent = getComputedStyle(probe).color;
+      const colour = getComputedStyle(probe).color;
       probe.remove();
-      const colour = (selector: string) => {
-        const el = document.querySelector(selector);
-        return el ? getComputedStyle(el).color : "";
-      };
-      return {
-        accent,
-        listens: colour('[data-phase-word="listening"]'),
-      };
+      return colour;
     });
-    await expect
-      .poll(() =>
-        page.evaluate(
-          () =>
-            getComputedStyle(
-              document.querySelector('[data-phase-word="thinking"]') ??
-                document.body,
-            ).color,
-        ),
-      )
-      .toBe(colours.accent);
-    expect(colours.listens).not.toBe(colours.accent);
+    // Words fade over 0.35 s, so poll both: the old word may still be mid-fade.
+    const wordColour = (phase: string) =>
+      page.evaluate(
+        (selector) =>
+          getComputedStyle(document.querySelector(selector) ?? document.body)
+            .color,
+        `[data-phase-word="${phase}"]`,
+      );
+    await expect.poll(() => wordColour("thinking")).toBe(accent);
+    await expect.poll(() => wordColour("listening")).not.toBe(accent);
   });
 
   test("pause stops drawing and play resumes it", async ({ page }) => {

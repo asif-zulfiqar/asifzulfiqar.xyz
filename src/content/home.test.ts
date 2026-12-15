@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { AGENT_PHASES } from "@/lib/agentMachine";
-import { headlineText, hero } from "./home";
+import { about, call, headlineText, hero, statementText } from "./home";
 
 describe("hero content", () => {
   it("reads as one sentence", () => {
@@ -21,5 +21,37 @@ describe("hero content", () => {
     expect(`${hero.sub.lead} ${hero.sub.rest}`).toBe(
       "Full-stack developer in Lahore. Next.js, Node and voice AI agents, built to run in production.",
     );
+  });
+});
+
+describe("about content", () => {
+  it("reads as the approved statement", () => {
+    expect(statementText()).toBe(
+      "I'm a self-taught full-stack developer. I build web apps in Next.js and Node, and voice agents that hold a conversation. So far that is 25+ MERN projects and 75+ WordPress sites.",
+    );
+  });
+
+  it("marks every count as supplied by the owner", () => {
+    const facts = about.statement.filter((piece) => typeof piece !== "string");
+    expect(facts.map((fact) => fact.text)).toEqual([
+      "25+ MERN projects",
+      "75+ WordPress sites",
+    ]);
+    for (const fact of facts) expect(fact.source).toBe("owner");
+  });
+});
+
+describe("call content", () => {
+  it("ties each line to a pipeline step, in order", () => {
+    expect(call.steps.map((step) => step.label)).toEqual([
+      "Speech to text",
+      "Language model",
+      "Text to speech",
+    ]);
+    expect(call.lines.map((line) => line.step)).toEqual([0, 1, 2]);
+  });
+
+  it("keeps the invented-dialogue caption", () => {
+    expect(call.caption).toMatch(/^Sample call with invented dialogue\./);
   });
 });

@@ -59,3 +59,16 @@ wrap, so pills become a row under the headline. The canvas rounds dot opacity to
 draws dots grouped by colour and level (counting sort into typed arrays), so canvas state changes
 about 26 times per frame instead of 5,400; measured p99 frame cost went from 18.6 to 13.3 ms.
 Path batching (`rect()` + one `fill()`) was tried and was not faster.
+
+**ADR-013 About fill and call story: 60% dim, lazy enhancers.** The task said to dim unread words
+to 20% (the reference used 28%), but text at that opacity is about 1.5:1 against its background,
+which fails AA. The owner chose 60% (`DIM_OPACITY` in `src/lib/scrollSteps.ts`). That keeps dimmed
+words and inactive call lines at 4.5:1 or better in both themes and on the inverted band (the
+lowest needed is 0.59, for ink on paper in light), so axe passes mid-scroll. The fill is gentler
+than in the reference. Speaker labels are full colour, set apart by weight and caps, because
+muted × 0.6 would fail. Both sections are Server Components with full content; each has a
+`next/dynamic` (`ssr: false`) client leaf that renders a hidden marker, finds its `<section>`
+(`useClosestSection`) and adds the motion with `useGSAP` + `gsap.matchMedia`, so GSAP stays out of
+initial JS (ADR-011). The decorative About pills show only from 1024 px: between 821 and 940 px
+they covered a word. Known cost: the call section only becomes 260vh after JS runs, so a reload
+deep in the page can restore to a shorter page and land higher than where it was left.

@@ -1,0 +1,125 @@
+/*
+ * "A call, step by step". Colours come from tokens only. By default the
+ * section has its natural height and every step and line is at full ink.
+ * The scroll story (tall section, sticky panel, step highlighting) exists
+ * only while JS has added .enhanced, which it does for wide screens that
+ * allow motion. --dim is set by JS from DIM_OPACITY (ADR-013).
+ */
+
+.call {
+  --dim: 0.6;
+  position: relative;
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.panel {
+  display: grid;
+  max-width: 1440px;
+  align-items: center;
+  gap: clamp(32px, 5vw, 80px);
+  margin: 0 auto;
+  padding: clamp(80px, 12vh, 140px) clamp(16px, 2vw, 28px);
+}
+
+.title {
+  font-size: clamp(2.4rem, 7vw, 6.8rem);
+  font-stretch: 75%;
+  font-weight: 800;
+  line-height: 0.88;
+  text-transform: uppercase;
+}
+
+.steps {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: clamp(24px, 4vh, 40px);
+}
+
+.chip {
+  padding: 8px 16px;
+  border: 1px solid color-mix(in srgb, var(--paper) 35%, transparent);
+  border-radius: 999px;
+  font-size: 0.9375rem;
+  line-height: 1.5;
+}
+
+.caption {
+  max-width: 60ch;
+  margin-top: clamp(20px, 3vh, 32px);
+  font-size: 0.875rem;
+  line-height: 1.55;
+}
+
+.transcript {
+  display: grid;
+  max-width: 880px;
+  gap: 20px;
+  font-size: clamp(0.95rem, 1.6vw, 1.2rem);
+  line-height: 1.5;
+}
+
+.line {
+  display: grid;
+  grid-template-columns: 7.5ch 1fr;
+  gap: 18px;
+}
+
+.speaker {
+  padding-top: 0.2em;
+  font-size: 0.78em;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+@media (min-width: 900px) {
+  .panel {
+    grid-template-columns: 1.05fr 1fr;
+  }
+}
+
+/* Scroll story, added by JS only. */
+.enhanced {
+  height: 260vh;
+}
+
+.enhanced .panel {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  padding-block: 0;
+}
+
+.enhanced .chip,
+.enhanced .line {
+  opacity: var(--dim);
+}
+
+/* The current step lights its chip; transcript lines stay lit once reached. */
+.enhanced[data-active-step="0"] .chip[data-step="0"],
+.enhanced[data-active-step="1"] .chip[data-step="1"],
+.enhanced[data-active-step="2"] .chip[data-step="2"] {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: var(--on-accent);
+  opacity: 1;
+}
+
+.enhanced[data-active-step="0"] .line[data-step="0"],
+.enhanced[data-active-step="1"] .line:is([data-step="0"], [data-step="1"]),
+.enhanced[data-active-step="2"] .line {
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .chip,
+  .line {
+    transition:
+      opacity 0.35s,
+      color 0.35s,
+      background-color 0.35s,
+      border-color 0.35s;
+  }
+}
