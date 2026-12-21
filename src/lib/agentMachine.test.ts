@@ -1,9 +1,13 @@
 import { describe, expect, it } from "vitest";
 import {
   AGENT_PHASES,
+  MAX_CLOCK_STEP,
+  MAX_MOTION_STEP,
   PHASE_DURATIONS,
   PHASE_TARGETS,
   advance,
+  clockStep,
+  motionStep,
   nextPhase,
   stepParams,
   type AgentClock,
@@ -107,5 +111,42 @@ describe("advance", () => {
       phase: "speaking",
       elapsed: 1,
     });
+  });
+});
+
+describe("frame steps", () => {
+  it("uses the real frame time when frames are quick", () => {
+    expect(motionStep(1016, 1000)).toBeCloseTo(0.016, 10);
+    expect(clockStep(1016, 1000)).toBeCloseTo(0.016, 10);
+  });
+
+  it("caps motion at 0.05 s but lets the clock follow slow frames", () => {
+    expect(motionStep(1300, 1000)).toBe(MAX_MOTION_STEP);
+    expect(clockStep(1300, 1000)).toBeCloseTo(0.3, 10);
+  });
+
+  it("caps the clock so a long stall cannot skip a phase", () => {
+    expect(clockStep(9000, 1000)).toBe(MAX_CLOCK_STEP);
+    expect(MAX_CLOCK_STEP).toBeLessThan(
+      Math.min(...Object.values(PHASE_DURATIONS)),
+    );
+  });
+
+  it("falls back to one 60 Hz frame for zero, negative or broken times", () => {
+    expect(motionStep(1000, 1000)).toBeCloseTo(1 / 60, 10);
+    expect(clockStep(900, 1000)).toBeCloseTo(1 / 60, 10);
+    expect(clockStep(Number.NaN, 1000)).toBeCloseTo(1 / 60, 10);
+  });
+
+  it("keeps phase length in real time at 5 frames a second", () => {
+    let clock: AgentClock = { phase: "listening", elapsed: 0 };
+    let now = 0;
+    for (let i = 0; i < 14; i++) {
+      const last = now;
+      now += 200;
+      clock = advance(clock, clockStep(now, last));
+    }
+    // 2.8 s of real time: past the 2.6 s listening phase.
+    expect(clock.phase).toBe("thinking");
   });
 });

@@ -90,3 +90,26 @@ export function advance(
   out.elapsed = elapsed;
   return out;
 }
+
+/** Longest motion step per frame, in seconds: a slow frame slows the animation instead of jumping it. */
+export const MAX_MOTION_STEP = 0.05;
+/** Longest phase-clock step per frame, in seconds: a long stall cannot skip a phase. */
+export const MAX_CLOCK_STEP = 0.5;
+
+function frameSeconds(nowMs: number, lastMs: number): number {
+  const seconds = (nowMs - lastMs) / 1000;
+  return Number.isFinite(seconds) && seconds > 0 ? seconds : 1 / 60;
+}
+
+/** Seconds to advance the drawing for a frame at `nowMs` after `lastMs`. */
+export function motionStep(nowMs: number, lastMs: number): number {
+  return Math.min(MAX_MOTION_STEP, frameSeconds(nowMs, lastMs));
+}
+
+/**
+ * Seconds to advance the phase clock. It follows real time, so phases keep
+ * their length when frames are slow (ADR-014).
+ */
+export function clockStep(nowMs: number, lastMs: number): number {
+  return Math.min(MAX_CLOCK_STEP, frameSeconds(nowMs, lastMs));
+}

@@ -1,6 +1,8 @@
 import {
   PHASE_TARGETS,
   advance,
+  clockStep,
+  motionStep,
   stepParams,
   type AgentClock,
   type AgentPhase,
@@ -20,7 +22,6 @@ import { watchAgentInputs } from "./agentInputs";
 import { drawAgent } from "./agentRenderer";
 
 const MAX_DPR = 2;
-const MAX_STEP = 0.05;
 
 export type AgentController = {
   setPaused(paused: boolean): void;
@@ -76,9 +77,10 @@ export function startAgent(
     if (host.dataset.phase !== phase) host.dataset.phase = phase;
   };
 
-  const frame = (dt: number) => {
+  /** `dt` drives motion (capped per frame); `clockDt` is real time for the phase clock. */
+  const frame = (dt: number, clockDt: number) => {
     const before = clock.phase;
-    advance(clock, dt, clock);
+    advance(clock, clockDt, clock);
     if (clock.phase !== before) showPhase(clock.phase);
     stepParams(view.params, PHASE_TARGETS[clock.phase], dt, view.params);
     inputs.step(dt);
@@ -94,9 +96,10 @@ export function startAgent(
   };
 
   const loop = (now: number) => {
-    const dt = Math.min(MAX_STEP, (now - last) / 1000 || 1 / 60);
+    const dt = motionStep(now, last);
+    const clockDt = clockStep(now, last);
     last = now;
-    frame(dt);
+    frame(dt, clockDt);
     frameId = window.requestAnimationFrame(loop);
   };
 

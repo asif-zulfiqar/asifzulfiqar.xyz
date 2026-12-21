@@ -72,3 +72,14 @@ muted × 0.6 would fail. Both sections are Server Components with full content; 
 initial JS (ADR-011). The decorative About pills show only from 1024 px: between 821 and 940 px
 they covered a word. Known cost: the call section only becomes 260vh after JS runs, so a reload
 deep in the page can restore to a shorter page and land higher than where it was left.
+
+**ADR-014 Header backdrop and real-time agent clock.** The header floats over every section, and
+over the inverted call band the bare clock (muted) and "AZ" (accent) dropped to about 2.9:1. Axe
+did not flag it, because it cannot see what is behind a fixed element. The clock and mark now sit on
+the same pill as the other header controls, at `bg-paper/92`: 82% (the button pills) leaves muted
+at about 4.0:1 over ink, while 92% keeps muted, accent and ink at 4.5:1 or better in both themes
+(a unit test mixes the colours in `contrast.test.ts`). This works without JS and over any future
+section, unlike switching header colours per section. Separately, the agent's phase clock now
+follows real time (`clockStep`, capped at 0.5 s per frame so a stall cannot skip a phase), while
+motion stays capped at 0.05 s per frame (`motionStep`) so slow frames slow the drawing instead of
+jumping it. Before, a slow device stretched every phase, which made the 4 s phase test fail under load.

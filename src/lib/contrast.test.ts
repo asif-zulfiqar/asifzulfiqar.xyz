@@ -1,7 +1,12 @@
 import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { describe, expect, it } from "vitest";
-import { contrastRatio, parseHexColour, relativeLuminance } from "./contrast";
+import {
+  contrastRatio,
+  mixHex,
+  parseHexColour,
+  relativeLuminance,
+} from "./contrast";
 import { THEME_SELECTORS, parseCustomPropertyBlocks } from "./cssTokens";
 
 const tokensCss = readFileSync(
@@ -31,6 +36,14 @@ describe("contrast maths", () => {
       contrastRatio("#e8eef6", "#2b3cff"),
     );
   });
+
+  it("mixes a translucent colour over another", () => {
+    expect(mixHex("#ffffff", "#000000", 1)).toBe("#ffffff");
+    expect(mixHex("#ffffff", "#000000", 0)).toBe("#000000");
+    expect(mixHex("#ffffff", "#000000", 0.5)).toBe("#808080");
+    expect(mixHex("#e8eef6", "#0a1226", 0.92)).toBe("#d6dce5");
+    expect(mixHex("#fff", "#000", 2)).toBe("#ffffff");
+  });
 });
 
 const pairs: ReadonlyArray<readonly [string, string]> = [
@@ -58,5 +71,30 @@ describe.each(Object.entries(THEME_SELECTORS))(
       }
       expect(contrastRatio(foreground, background)).toBeGreaterThanOrEqual(4.5);
     });
+  },
+);
+
+/**
+ * The header's clock and mark sit on a paper backdrop at 92% (SiteHeader,
+ * ADR-014). Worst case is that backdrop over the inverted call band (ink), so
+ * their text must pass AA over paper 92% on ink in both themes.
+ */
+const HEADER_BACKDROP_ALPHA = 0.92;
+
+describe.each(Object.entries(THEME_SELECTORS))(
+  "header backdrop in the %s theme",
+  (_name, selector) => {
+    it.each(["--muted", "--accent", "--ink"])(
+      "%s stays at least 4.5:1 over the ink band",
+      (fg) => {
+        const tokens = blocks.get(selector);
+        const foreground = tokens?.[fg];
+        const paper = tokens?.["--paper"];
+        const ink = tokens?.["--ink"];
+        if (!foreground || !paper || !ink) throw new Error("Missing tokens");
+        const backdrop = mixHex(paper, ink, HEADER_BACKDROP_ALPHA);
+        expect(contrastRatio(foreground, backdrop)).toBeGreaterThanOrEqual(4.5);
+      },
+    );
   },
 );

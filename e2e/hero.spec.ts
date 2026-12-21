@@ -71,9 +71,6 @@ test.describe("agent", () => {
     await expect(host(page)).toHaveAttribute("data-phase", "listening", {
       timeout: 10_000,
     });
-    await expect(host(page)).toHaveAttribute("data-phase", "thinking", {
-      timeout: 4000,
-    });
     const accent = await page.evaluate(() => {
       const probe = document.createElement("span");
       probe.style.color = "var(--accent)";
@@ -82,16 +79,37 @@ test.describe("agent", () => {
       probe.remove();
       return colour;
     });
-    // Words fade over 0.35 s, so poll both: the old word may still be mid-fade.
-    const wordColour = (phase: string) =>
-      page.evaluate(
-        (selector) =>
-          getComputedStyle(document.querySelector(selector) ?? document.body)
-            .color,
-        `[data-phase-word="${phase}"]`,
+    // Checked every frame in the page: thinking lasts 1.7 s, too short for
+    // two coarse pollers in a row.
+    const state = (check: "phase" | "lit") =>
+      page.waitForFunction(
+        ([wanted, colour]) => {
+          const host = document.querySelector("[data-agent-host]");
+          const word = document.querySelector('[data-phase-word="thinking"]');
+          const lit = word ? getComputedStyle(word).color === colour : false;
+          return (
+            host instanceof HTMLElement &&
+            host.dataset.phase === "thinking" &&
+            (wanted === "phase" || lit)
+          );
+        },
+        [check, accent] as const,
+        { polling: "raf", timeout: check === "phase" ? 4000 : 1700 },
       );
-    await expect.poll(() => wordColour("thinking")).toBe(accent);
-    await expect.poll(() => wordColour("listening")).not.toBe(accent);
+    await state("phase");
+    await state("lit");
+    // Words fade over 0.35 s, so the old word may still be mid-fade.
+    await expect
+      .poll(() =>
+        page.evaluate(
+          () =>
+            getComputedStyle(
+              document.querySelector('[data-phase-word="listening"]') ??
+                document.body,
+            ).color,
+        ),
+      )
+      .not.toBe(accent);
   });
 
   test("pause stops drawing and play resumes it", async ({ page }) => {

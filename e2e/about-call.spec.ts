@@ -208,3 +208,40 @@ test.describe("accessibility while the call is pinned", () => {
     });
   }
 });
+
+test.describe("header over the call band", () => {
+  for (const scheme of ["light", "dark"] as const) {
+    test(`clock and mark keep their backdrop in the ${scheme} theme`, async ({
+      page,
+    }) => {
+      test.skip(!isWide(page), "The clock shows on wide screens only.");
+      await page.emulateMedia({ colorScheme: scheme });
+      await page.goto("/");
+      await scrollCallTo(page, 0.4);
+      const alphas = await page.evaluate(() => {
+        const alpha = (el: Element | null) => {
+          const bg = el ? getComputedStyle(el).backgroundColor : "";
+          const slash = /\/\s*([\d.]+)\s*\)$/.exec(bg);
+          const rgba = /^rgba\(.*,\s*([\d.]+)\)$/.exec(bg);
+          const value = slash?.[1] ?? rgba?.[1];
+          return bg === "" || bg === "transparent" ? 0 : Number(value ?? 1);
+        };
+        return {
+          clock: alpha(
+            document.querySelector("header time")?.parentElement ?? null,
+          ),
+          mark: alpha(document.querySelector('header a[href="#top"]')),
+        };
+      });
+      expect(alphas.clock).toBeGreaterThanOrEqual(0.9);
+      expect(alphas.mark).toBeGreaterThanOrEqual(0.9);
+      // The band really is behind the header here.
+      const behind = await page.evaluate(() =>
+        document
+          .elementsFromPoint(window.innerWidth / 2, 30)
+          .some((el) => el.id === "call"),
+      );
+      expect(behind).toBe(true);
+    });
+  }
+});

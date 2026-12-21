@@ -43,3 +43,17 @@ export function contrastRatio(a: string, b: string): number {
   const lb = relativeLuminance(b);
   return (Math.max(la, lb) + 0.05) / (Math.min(la, lb) + 0.05);
 }
+
+/**
+ * The colour seen when `top` is drawn at `alpha` (0..1) over `bottom`, as
+ * 6-digit hex. Same sRGB mixing as the browser uses for a translucent fill.
+ */
+export function mixHex(top: string, bottom: string, alpha: number): string {
+  const a = Math.min(1, Math.max(0, alpha));
+  const t = parseHexColour(top);
+  const b = parseHexColour(bottom);
+  return `#${t
+    .map((channel, i) => Math.round(channel * a + (b[i] ?? 0) * (1 - a)))
+    .map((channel) => channel.toString(16).padStart(2, "0"))
+    .join("")}`;
+}
