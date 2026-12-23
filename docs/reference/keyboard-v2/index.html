@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Asif Zulfiqar, full-stack developer</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+@font-face{font-family:"Inter Tight";src:url(../../../src/assets/fonts/inter-tight-latin-wght-normal.woff2) format("woff2");font-weight:100 900;font-display:swap}
+:root{color-scheme:light;--bg:#e7e8ea;--ink:#17181a;--mute:#54575c;--hot:#ff4a12;--line:#17181a26;--pad:clamp(18px,4vw,64px)}
+*{box-sizing:border-box;min-width:0}html{scroll-padding-top:70px}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.5 "Inter Tight",Arial,sans-serif;letter-spacing:.004em;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3,h4,p,ul,ol,dl,dd,figure{margin:0;padding:0}ul,ol{list-style:none}a{color:inherit}img{display:block;max-width:100%}
+button,input,textarea{font:inherit;color:inherit}button{cursor:pointer}
+:focus-visible{outline:3px solid var(--hot);outline-offset:3px}
+.big{font-weight:600;line-height:.94;letter-spacing:-.052em;display:block;font-size:clamp(46px,8vw,138px);text-wrap:balance;max-width:11em}.big[data-fit]{white-space:nowrap;max-width:none;line-height:.86}
+.sec{position:relative;z-index:1;padding:clamp(72px,11vw,170px) var(--pad)}
+.lead{font-size:clamp(20px,1.9vw,28px);line-height:1.28;letter-spacing:-.012em;max-width:31em}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:50px;padding:0 24px;border-radius:12px;border:0;background:var(--hot);color:#170600;font-weight:700;text-decoration:none;box-shadow:0 5px 0 #b52d04;transition:transform .12s,box-shadow .12s}
+.btn:hover{transform:translateY(2px);box-shadow:0 3px 0 #b52d04}.btn:active{transform:translateY(5px);box-shadow:0 0 0 #b52d04}
+.btn.alt{background:#fff;color:#17181a;box-shadow:0 5px 0 #a9acb1}.btn.alt:hover{box-shadow:0 3px 0 #a9acb1}.btn.alt:active{box-shadow:0 0 0 #a9acb1}
+.js .rv{opacity:0;transform:translateY(34px);transition:opacity .8s,transform .9s cubic-bezier(.16,1,.3,1);transition-delay:calc(var(--i,0)*70ms)}.js .rv.in{opacity:1;transform:none}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+#gl{position:fixed;inset:0;width:100%;height:100%;z-index:0;background:var(--bg)}#gl.dark{background:#121315}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<canvas id="gl" aria-hidden="true"></canvas>
+
+<style>
+nav{position:fixed;z-index:20;top:14px;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:4px;background:#17181a;color:#fff;border-radius:15px;padding:6px;font-size:15px;box-shadow:0 10px 30px #0003}
+nav a{text-decoration:none;padding:0 14px;min-height:40px;display:flex;align-items:center;border-radius:10px;white-space:nowrap}nav a:hover{background:#ffffff1f}nav .me{font-weight:600;}nav .go{background:var(--hot);color:#170600;font-weight:700}nav .go:hover{background:#ff6a3a}
+@media(max-width:820px){nav .m{display:none}nav{width:calc(100% - 24px);justify-content:space-between}}
+</style>
+<nav aria-label="Main"><a class="me" href="#top">Asif Zulfiqar</a><a class="m" href="#services">Services</a><a class="m" href="#work">Work</a><a class="m" href="#stack">Stack</a><a class="m" href="#about">About</a><a class="m" href="#faq">Questions</a><a class="go" href="#contact">Start a project</a></nav>
+
+<main id="home">
+<style>
+.hero{position:relative;z-index:1;height:100svh;min-height:600px;padding:clamp(84px,12vh,120px) var(--pad) 30px;display:flex;flex-direction:column;pointer-events:none}
+.hero a{pointer-events:auto}
+.hero .top{display:flex;justify-content:space-between;align-items:end;gap:30px;margin-bottom:clamp(6px,1.4vh,16px)}
+.hero .top b{font-size:clamp(26px,2.7vw,42px);font-weight:400;letter-spacing:-.02em;line-height:1}
+.hero .top span{font-size:15px;color:var(--mute);text-align:right;max-width:20em;line-height:1.35}
+#word{margin-top:-.085em;white-space:nowrap;overflow:clip;overflow-clip-margin:.05em;line-height:1.02;margin-left:-.05em;letter-spacing:-.06em;padding-bottom:.08em}#word span{display:block}
+.hero .bot{margin-top:auto;margin-bottom:clamp(0px,5vh,60px);display:grid;gap:26px;max-width:330px}
+.hero .bot p{font-size:20px;line-height:1.32;letter-spacing:-.01em}.hero .cta{display:flex;gap:12px;flex-wrap:wrap}
+@media(max-width:700px){.hero .top span{display:none}.hero .bot{gap:16px;margin-bottom:0}.hero .bot p{font-size:16px}}
+</style>
+<header class="hero" id="top">
+<h1 class="vh">Asif Zulfiqar, full-stack developer. I build web apps, dashboards, websites and voice agents.</h1>
+<div class="top" aria-hidden="true"><b>I design and build</b><span>Full-stack developer in Lahore, Pakistan, working with clients anywhere</span></div>
+<div class="big" id="word" aria-hidden="true">web apps</div>
+<div class="bot"><p>Front end, back end and launch, from one person. You talk to the developer who writes the code.</p><div class="cta"><a class="btn" href="#contact">Start a project</a><a class="btn alt" href="#work">See the work</a></div></div>
+</header>
+
+<style>
+.serv{background:#fff}.sh{display:grid;grid-template-columns:1fr;gap:24px;margin-bottom:clamp(30px,5vw,80px)}
+.serv li.r{border-top:2px solid var(--ink);padding:clamp(22px,2.6vw,40px) 0 clamp(34px,4.6vw,72px);display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:24px clamp(24px,5vw,90px)}
+.serv h3{font-size:clamp(36px,5.6vw,92px);font-weight:600;line-height:.92;letter-spacing:-.05em;}
+.serv .d{display:grid;gap:18px;align-content:start}.serv .d p:first-child{font-size:20px;line-height:1.34;letter-spacing:-.01em}
+.serv .get{color:var(--mute);font-size:16px}.serv .get b{color:var(--ink);display:block}
+.serv .d a{font-weight:700;text-underline-offset:5px;text-decoration-thickness:2px;text-decoration-color:var(--hot);min-height:44px;display:inline-flex;align-items:center}
+@media(max-width:800px){.serv li.r{grid-template-columns:1fr}}
+</style>
+<section class="sec serv" id="services"><div class="sh"><h2 class="big" >What you can hire me for</h2><p class="lead">Pick the thing you need. Each one comes finished: designed for phones first, tested, launched, and handed over so you can run it.</p></div>
+<ul id="sv"></ul></section>
+
+<style>
+.wh{background:var(--ink);color:#fff;padding-bottom:clamp(40px,6vw,90px)}.wh .lead{margin-top:24px;color:#c9cbd0}
+.pj{position:relative;z-index:1;height:260vh;background:var(--c);color:var(--t)}
+.pin{position:sticky;top:0;height:100svh;min-height:620px;overflow:clip;padding:86px var(--pad) 34px;display:grid;grid-template-columns:minmax(0,.62fr) minmax(0,1fr);gap:clamp(24px,4vw,70px);align-items:center}
+.ti h3{font-size:clamp(46px,6.2vw,108px);font-weight:600;line-height:.92;letter-spacing:-.055em;}
+.ti .one{font-size:clamp(19px,1.6vw,24px);line-height:1.3;margin:22px 0 24px;max-width:24em;letter-spacing:-.01em}
+.ti dl{display:grid;gap:12px;font-size:15.5px;line-height:1.42;border-top:1px solid currentColor;padding-top:16px;max-width:30em}.ti dt{font-weight:700}
+.ti .ac{display:flex;gap:12px;flex-wrap:wrap;margin-top:24px}
+.stg{position:relative;height:100%;display:grid;align-items:center}
+.br{background:#0c0c0e;border-radius:14px;padding:30px 7px 7px;position:relative;box-shadow:0 50px 90px #0007;aspect-ratio:16/10.6}
+.br::before{content:"";position:absolute;left:14px;top:11px;width:9px;height:9px;border-radius:9px;background:#ffffff50;box-shadow:15px 0 #ffffff50,30px 0 #ffffff50}
+.br .u{position:absolute;top:5px;left:0;right:0;text-align:center;font-size:13px;color:#ffffffa0;line-height:20px}
+.br .v{height:100%;overflow:hidden;border-radius:8px;position:relative;background:#fff}.br .v img{width:100%}
+.ph{position:absolute;width:clamp(104px,25%,215px);aspect-ratio:390/800;background:#0c0c0e;border-radius:26px;padding:7px;box-shadow:0 30px 60px #0009;right:-10px;bottom:4%;transform:translateY(calc((1 - var(--p,1))*160px))}
+.ph div{height:100%;border-radius:20px;overflow:hidden}.ph img{width:100%}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}.tabs button{min-height:44px;padding:0 16px;border-radius:10px;border:1px solid #ffffff70;background:none;color:#fff;font-size:15px}.tabs button[aria-pressed=true]{background:#fff;color:#0b2fa8;font-weight:700}
+.sw img{position:absolute;inset:0;height:100%;object-fit:cover;object-position:top left;opacity:0;transform:translateY(34px) scale(1.03);transition:opacity .45s,transform .7s cubic-bezier(.16,1,.3,1)}.sw img.on{opacity:1;transform:none}
+.cap{min-height:3em;margin-top:12px;font-size:16px;max-width:36em}.demo{font-size:13px;opacity:.8}
+@media(max-width:900px){.pj{height:auto}.pin{position:relative;height:auto;min-height:0;grid-template-columns:1fr;padding:64px var(--pad) 72px}.stg{height:auto}.ph{right:-4px;bottom:-34px}}
+</style>
+<section class="sec wh" id="work"><h2 class="big" >Selected work</h2><p class="lead">Two products and three business sites. For each one: what was needed, what I built, and which part was mine.</p></section>
+
+<article class="pj" data-p style="--c:#5a07e0;--t:#fff"><div class="pin"><div class="ti"><h3>Legacy Trivia</h3><p class="one">A timed trivia game on the web, with sign-in, a waitlist and scores checked on the server.</p>
+<dl><div><dt>What was needed</dt><dd>A public site and a secure game server around a game built by another developer.</dd></div><div><dt>What I built</dt><dd>Landing page, accounts, onboarding, leaderboard, admin approval and the server that runs every round.</dd></div><div><dt>Built with</dt><dd>Next.js, React, TypeScript, Node.js, Express, MongoDB</dd></div></dl>
+<div class="ac"><a class="btn" href="#case-legacy-trivia">Read the case study</a><a class="btn alt" href="https://pairpel.com" target="_blank" rel="noopener">Visit pairpel.com</a></div></div>
+<div class="stg"><div><div class="br"><span class="u">Landing page</span><div class="v"><img class="scr" src="../../../public/work/lt-home.webp" alt="Legacy Trivia landing page, scrolling from the starry mountain hero to the gameplay sections"></div></div></div><div class="ph"><div><img class="scr" src="../../../public/work/lt-m-home.webp" alt="The same page on a phone"></div></div></div></div></article>
+
+<article class="pj" data-p id="arn" style="--c:#0b3fe0;--t:#fff"><div class="pin"><div class="ti"><h3>Arnio</h3><p class="one">One place for a business to text its customers, run campaigns and see what sold.</p>
+<dl><div><dt>What was needed</dt><dd>A Figma design turned into a full product interface.</dd></div><div><dt>What I built</dt><dd>The front end: live inbox, campaign builder, analytics, contacts, team roles and the admin area.</dd></div><div><dt>Built with</dt><dd>Next.js, React, Tailwind, Socket.io, TanStack Query, Zustand, Recharts</dd></div></dl>
+<div class="ac"><a class="btn" href="#case-arnio">Read the case study</a></div></div>
+<div class="stg"><div><div class="br"><span class="u">Dashboard</span><div class="v sw" id="sw"></div></div><div class="tabs" id="tabs"></div><p class="cap" id="cap" aria-live="polite"></p><p class="demo">Screens show demo data.</p></div></div></div></article>
+
+<style>
+.sites{background:var(--bg)}.sites>p{margin:22px 0 clamp(36px,5vw,80px)}
+.st{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:clamp(22px,4vw,64px);align-items:end;margin-bottom:clamp(60px,9vw,150px)}.st:nth-of-type(even){grid-template-columns:minmax(0,1fr) minmax(0,1.7fr)}.st:nth-of-type(even) .fr{order:2}
+.st:last-child{margin-bottom:0}.fr{position:relative;border-radius:20px;background:var(--c);padding:clamp(18px,5vw,74px) clamp(18px,5vw,74px) 0;overflow:hidden}
+.fr>img{border-radius:10px 10px 0 0;box-shadow:0 20px 50px #0005;transform:translateY(calc((1 - var(--p,1))*70px));width:100%}
+.fr .ph{width:23%;right:5%;bottom:-6%;border-radius:18px;padding:5px}.fr .ph div{border-radius:14px}
+.st h3{font-size:clamp(34px,4.3vw,72px);font-weight:600;line-height:.9;letter-spacing:-.04em;margin-bottom:18px}
+.st p{max-width:26em}.st .w{color:var(--mute);font-size:15px;margin-top:12px}.st a{font-weight:700;display:inline-flex;min-height:44px;align-items:center;margin-top:8px;text-underline-offset:5px;text-decoration-color:var(--hot);text-decoration-thickness:2px}
+@media(max-width:800px){.st,.st:nth-of-type(even){grid-template-columns:1fr}.st:nth-of-type(even) .fr{order:0}}
+</style>
+<section class="sec sites" id="sites"><h2 class="big" >Sites that bring in enquiries</h2><p class="lead">Local businesses and startups need a page that explains the offer fast and makes the next step obvious.</p><div id="stl"></div></section>
+
+<style>
+.stack{position:relative;z-index:1;height:520vh;color:#fff}.stack .hold{position:sticky;top:0;height:100svh;padding:90px var(--pad) 40px;pointer-events:none}
+.stack h2{font-size:clamp(20px,1.9vw,28px);font-weight:400;letter-spacing:-.01em}
+.grp{position:absolute;right:var(--pad);top:50%;width:min(44%,600px);transform:translateY(calc(-50% + 40px));opacity:0;transition:opacity .4s,transform .7s cubic-bezier(.16,1,.3,1);visibility:hidden}.grp.on{opacity:1;transform:translateY(-50%);visibility:visible}
+.grp h3{font-size:clamp(44px,5.8vw,96px);font-weight:600;line-height:.84;letter-spacing:-.035em;}
+.grp>p{font-size:19px;line-height:1.35;margin:18px 0 20px;color:#d2d4d8;max-width:27em}
+.grp li{display:grid;grid-template-columns:9.2em 1fr;gap:16px;border-top:1px solid #ffffff30;padding:10px 0;font-size:15.5px;line-height:1.36}.grp li b{font-size:17px}.grp li span{color:#b9bcc2}
+.dots{position:absolute;left:var(--pad);bottom:36px;display:flex;gap:8px}.dots i{width:44px;height:5px;border-radius:5px;background:#ffffff35}.dots i.on{background:var(--hot)}
+@media(max-width:820px){.grp{width:auto;left:var(--pad);top:auto;bottom:58px;transform:translateY(40px)}.grp.on{transform:none}.grp>p{font-size:15px;margin:10px 0}.grp li{grid-template-columns:7.2em 1fr;font-size:13.5px;padding:6px 0;gap:10px}.grp li b{font-size:14.5px}.dots{bottom:26px}.stack h2{font-size:17px}.stack .hold{padding-top:78px}}
+</style>
+<section class="stack" id="stack" data-stage="stack"><div class="hold"><h2>The stack, and what each part does for you</h2><div id="gr"></div><div class="dots" id="dots" aria-hidden="true"></div></div></section>
+
+<style>
+.proc{background:var(--hot);color:#170600}.proc ol{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(20px,3vw,48px);margin-top:clamp(40px,6vw,100px)}
+.proc li{border-top:3px solid #170600;padding-top:18px}.proc h3{font-size:clamp(34px,3.7vw,60px);font-weight:600;letter-spacing:-.035em;line-height:.9;margin-bottom:16px}.proc li p+p{margin-top:12px;font-weight:700}
+@media(max-width:900px){.proc ol{grid-template-columns:1fr 1fr}}@media(max-width:520px){.proc ol{grid-template-columns:1fr}}
+</style>
+<section class="sec proc" id="process"><h2 class="big" >How it goes</h2><ol id="pr"></ol></section>
+
+<style>
+.about{background:var(--bg)}.ab{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(28px,6vw,110px);margin-top:clamp(36px,5vw,80px)}
+.pic{aspect-ratio:4/5;border-radius:26px;background:#26282b;color:#fff;box-shadow:0 14px 0 #0b0c0d,0 40px 60px #0004;position:relative;overflow:hidden;display:flex;align-items:end;padding:26px;max-width:480px}.pic span{font-size:clamp(34px,3.8vw,60px);font-weight:600;line-height:.86;letter-spacing:-.03em}.pic small{position:absolute;top:24px;left:26px;font-size:15px;color:#c9cbd0}
+.ab .lead+.t{margin-top:22px}.t{max-width:36em;color:#33363a}
+.nums{display:flex;gap:clamp(24px,4vw,70px);margin:clamp(30px,4vw,60px) 0;flex-wrap:wrap}.nums b{display:block;font-size:clamp(76px,10vw,168px);font-weight:600;letter-spacing:-.06em;line-height:.86}.nums span{display:block;margin-top:14px;font-size:16px}
+.path li{display:grid;grid-template-columns:minmax(0,11em) 1fr;gap:20px;border-top:1px solid var(--line);padding:14px 0}.path b{font-size:19px;letter-spacing:-.01em}
+.tz{margin-top:clamp(40px,6vw,90px);background:var(--ink);color:#fff;border-radius:22px;padding:clamp(22px,3vw,44px);display:grid;grid-template-columns:auto 1fr;gap:16px clamp(24px,5vw,80px);align-items:center}.tz strong{font-size:clamp(60px,9.4vw,150px);letter-spacing:-.04em;line-height:.85;font-variant-numeric:tabular-nums}.tz p{font-size:clamp(18px,1.6vw,23px);line-height:1.34;max-width:26em}
+@media(max-width:800px){.ab,.tz{grid-template-columns:1fr}.path li{grid-template-columns:1fr;gap:2px}}
+</style>
+<section class="sec about" id="about"><h2 class="big" >I taught myself this</h2><div class="ab"><figure class="pic" style="background:url(../../../public/about/asif.webp) center/cover"><span>Asif Zulfiqar</span></figure><div>
+<p class="lead">I started with plain HTML and CSS, built WordPress sites for small businesses, then learned to build the whole product: the interface, the server and the database behind it.</p>
+<p class="t">That order helps clients. I know what a shop owner needs from a five-page site, and I know what breaks when a real app gets real users. These days I also work on voice agents, software that answers a call and holds a conversation.</p>
+<div class="nums"><div><b>25+</b><span>React and Node projects</span></div><div><b>70+</b><span>WordPress sites</span></div></div>
+<ul class="path"><li><b>HTML, CSS, JS</b><span>Self-taught, by building pages and fixing what broke</span></li><li><b>WordPress</b><span>Business sites and landing pages in Elementor</span></li><li><b>React and Next.js</b><span>Product interfaces, dashboards and multi-step flows</span></li><li><b>Node and databases</b><span>APIs, sign-in, permissions and data models</span></li><li><b>Voice agents</b><span>Speech in, a language model in the middle, speech out</span></li></ul></div></div>
+<div class="tz"><strong id="clk">00:00</strong><p id="tzt">That is the time in Lahore, UTC+5.</p></div></section>
+
+<style>
+.faq{background:#fff}.fh{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:24px 60px;align-items:end;margin-bottom:clamp(34px,5vw,76px)}
+.fq{position:relative;display:grid;gap:14px;align-content:start}
+.fq button{width:41%;text-align:left;border:0;border-radius:14px;background:var(--bg);box-shadow:0 6px 0 #b7babf;padding:17px 22px;min-height:58px;font-size:19px;line-height:1.25;letter-spacing:-.015em;font-weight:500;transition:transform .13s,box-shadow .13s,background .13s}
+.fq button:hover{transform:translateY(2px);box-shadow:0 4px 0 #b7babf}.fq button[aria-expanded=true]{background:var(--hot);color:#170600;transform:translateY(6px);box-shadow:none}
+.fq .an{position:absolute;right:0;top:0;bottom:-6px;width:55%;background:var(--ink);color:#fff;border-radius:26px;padding:clamp(28px,3.6vw,58px);display:flex;flex-direction:column;justify-content:space-between;gap:30px;visibility:hidden;opacity:0;transition:opacity .25s}
+.fq .an.on{visibility:visible;opacity:1}.fq .an strong{font-size:clamp(34px,4.3vw,74px);line-height:1;letter-spacing:-.045em;font-weight:500;text-wrap:balance}.fq .an p{font-size:18px;line-height:1.45;max-width:32em;color:#d2d4d8}.fq .an a{display:inline-flex;min-height:44px;align-items:center;margin-top:10px;color:#fff;font-weight:600;text-underline-offset:5px;text-decoration-color:var(--hot);text-decoration-thickness:2px}
+@media(max-width:860px){.fh{grid-template-columns:1fr}.fq button{width:100%}.fq .an{position:static;width:auto;display:none;border-radius:18px;margin-top:4px;gap:16px;padding:24px 22px}.fq .an.on{display:flex}.fq .an strong{font-size:32px}.fq .an p{font-size:16px}}
+</style>
+<section class="sec faq" id="faq"><div class="fh"><h2 class="big">Before you hire me</h2><p class="lead">The eight things clients ask first. Press one.</p></div><div class="fq" id="fq"></div></section>
+
+<style>
+.ask{background:var(--bg);padding-bottom:clamp(24px,3vw,44px)}.ask .lead{margin-top:24px}
+.con{position:relative;z-index:1;min-height:100svh;padding:70px var(--pad) 90px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,70px);align-items:center;pointer-events:none}
+form{pointer-events:auto;isolation:isolate;background:#fff;border-radius:24px;padding:clamp(20px,2.6vw,40px);box-shadow:0 9px 0 #b7babf;display:grid;gap:22px}
+fieldset{border:0;margin:0;padding:0}legend,label.l{font-weight:700;padding:0;margin-bottom:10px;display:block}.ch{display:flex;flex-wrap:wrap;gap:8px}.ch input{position:absolute;opacity:0}.ch span{display:flex;align-items:center;min-height:44px;padding:0 15px;border-radius:10px;background:var(--bg);box-shadow:0 3px 0 #b7babf;cursor:pointer;font-size:15.5px;transition:transform .1s,box-shadow .1s}.ch input:checked+span{background:var(--ink);color:#fff;transform:translateY(3px);box-shadow:none}.ch input:focus-visible+span{outline:3px solid var(--hot);outline-offset:3px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:16px}form input[type=text],textarea{width:100%;border:0;border-bottom:2px solid var(--ink);background:none;padding:8px 0;font-size:17px;border-radius:0}textarea{min-height:74px;resize:vertical}
+.mail{background:var(--bg);border-radius:14px;padding:18px;font-size:15.5px;line-height:1.45;white-space:pre-wrap;overflow-wrap:anywhere}.mail b{display:block;margin-bottom:8px;border-bottom:1px solid var(--line);padding-bottom:8px}.fa .alt{background:var(--bg)}.fa{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+footer{position:relative;z-index:1;background:var(--ink);color:#fff;padding:clamp(40px,6vw,90px) var(--pad) 40px}footer ul{display:flex;flex-wrap:wrap;gap:6px 30px;margin-bottom:clamp(34px,6vw,90px)}footer a{min-height:44px;display:inline-flex;align-items:center;text-underline-offset:5px}
+@media(max-width:820px){.con{grid-template-columns:1fr;padding-top:20px}.con .k{min-height:58svh}.two{grid-template-columns:1fr}}
+</style>
+<div class="sec ask" id="contact"><h2 class="big" >Tell me what you need</h2><p class="lead">Pick a few answers and your email writes itself. It comes straight to me.</p></div>
+<section class="con" id="brief" aria-label="Project brief"><div class="k"></div>
+<form id="fm"><fieldset><legend>What are we building?</legend><div class="ch" id="c1"></div></fieldset><fieldset><legend>Where are you now?</legend><div class="ch" id="c2"></div></fieldset>
+<div class="two"><div><label class="l" for="nm">Your name</label><input type="text" id="nm" autocomplete="name"></div><div><label class="l" for="lk">A link, if you have one</label><input type="text" id="lk" inputmode="url"></div></div>
+<div><label class="l" for="ms">Anything else I should know?</label><textarea id="ms"></textarea></div><div class="mail" id="ml"></div>
+<div class="fa"><a class="btn" id="snd" href="mailto:hello@asifzulfiqar.xyz">Open in your email app</a><button class="btn alt" type="button" id="cp">Copy the email</button></div><p>Or write to hello@asifzulfiqar.xyz</p></form></section>
+<footer><ul><li><a href="mailto:hello@asifzulfiqar.xyz">hello@asifzulfiqar.xyz</a></li><li><a href="https://github.com/asif-zulfiqar" target="_blank" rel="noopener">GitHub</a></li><li><a href="https://linkedin.com/in/asif-zulfiqar" target="_blank" rel="noopener">LinkedIn</a></li><li><a href="#top">Back to top</a></li></ul><span class="big" data-fit aria-hidden="true">Asif Zulfiqar</span></footer>
+</main>
+
+<style>
+.case{position:relative;z-index:2;background:#fff}.case[hidden]{display:none}
+.ct{background:var(--c);color:#fff;padding:110px var(--pad) 0}.ct .bk{display:inline-flex;min-height:44px;align-items:center;font-weight:700;text-underline-offset:5px;margin-bottom:24px}.ct .lead{margin:clamp(26px,3.6vw,56px) 0 34px}
+.ct dl{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;border-top:1px solid #ffffff80;padding:18px 0 clamp(36px,5vw,70px);font-size:16px}.ct dt{font-weight:700}.ct>img{width:100%;border-radius:16px 16px 0 0;box-shadow:0 -10px 60px #0004}
+.cb{padding:clamp(60px,9vw,140px) var(--pad);display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:20px clamp(28px,6vw,110px)}.cb.g{background:var(--bg)}.cb h2{font-size:clamp(36px,4.2vw,70px);font-weight:600;letter-spacing:-.04em;line-height:.86}
+.cb .tx{display:grid;gap:18px;max-width:40em}.de li{border-top:2px solid var(--ink);padding:18px 0 30px}.de h3{font-size:clamp(23px,2.2vw,32px);letter-spacing:-.025em;line-height:1.12;margin-bottom:8px}
+.fl{grid-column:1/-1;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin-top:24px}.fl li{background:#fff;border-radius:16px;padding:20px;box-shadow:0 6px 0 #b7babf;transition:.25s}.fl li.on{background:var(--c);color:#fff;transform:translateY(6px);box-shadow:none}.fl b{display:block;font-size:20px;line-height:1.1;letter-spacing:-.02em}.fl small{display:block;font-size:14px;margin-bottom:26px;opacity:.85}.fl p{font-size:15px;line-height:1.4;margin-top:8px}
+.ga{background:var(--c);padding:clamp(24px,5vw,80px) var(--pad);display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:clamp(14px,2vw,30px);align-items:center;color:#fff}.ga img{border-radius:12px;box-shadow:0 24px 50px #0005;width:100%}.ga figcaption{margin-top:12px;font-size:15px}
+.nx{display:block;background:var(--ink);color:#fff;text-decoration:none;padding:clamp(50px,8vw,120px) var(--pad)}.nx span:first-child{font-size:18px;display:block;margin-bottom:14px}
+@media(max-width:800px){.cb{grid-template-columns:1fr}.ct dl{grid-template-columns:1fr 1fr}.fl{grid-template-columns:1fr}.fl small{margin-bottom:6px}.ga figure{grid-column:1/-1!important}.ga figure.pn{grid-column:3/11!important}}
+</style>
+<article class="case" id="case-legacy-trivia" hidden style="--c:#5a07e0"><div class="ct"><a class="bk" href="#work">Back to all work</a><h1 class="big" data-fit>Legacy Trivia</h1><p class="lead">A trivia game people play in the browser. I built everything around the game: the site that sells it, the accounts, and the server that decides who really won.</p><dl><div><dt>My part</dt><dd>Landing page, front end, back end</dd></div><div><dt>Not my part</dt><dd>The game itself, a Unity build by another developer</dd></div><div><dt>Built with</dt><dd>Next.js, TypeScript, Node.js, Express, MongoDB</dd></div><div><dt>Live</dt><dd><a href="https://pairpel.com" target="_blank" rel="noopener">pairpel.com</a></dd></div></dl><img src="../../../public/work/lt-hero.webp" alt="Legacy Trivia landing page hero"></div>
+<section class="cb"><h2>The problem</h2><div class="tx"><p class="lead">Anything that runs in a player's browser can be changed by that player.</p><p>Timers, answers and scores all sit on their machine. If the game simply told the server "I scored 15", anyone could send that message. The leaderboard would mean nothing within a day.</p><p>The game also opens in seasons. New players join a queue, an admin lets them in, and they need a clean path from the first visit to the first question.</p></div></section>
+<section class="cb g"><h2>How one answer travels</h2><div class="tx"><p>The game only draws the question. Every decision happens on the server.</p></div><ol class="fl" id="fl"></ol></section>
+<section class="cb"><h2>What I decided, and why</h2><ul class="de"><li><h3>Each round is dealt fresh</h3><p>Questions and answer order are shuffled per session, so sharing answers in a group chat gives no advantage.</p></li><li><h3>The clock lives on the server</h3><p>The server records when a question was sent and rejects a late reply, with a small allowance for slow connections. Changing the clock on a phone does nothing.</p></li><li><h3>A stolen login stops working</h3><p>Sign-in tokens are short-lived and replaced on every refresh. If an old one is used again, the whole session is closed.</p></li><li><h3>Sign-up that does not leak</h3><p>Google sign-in or an emailed code, with attempt limits. The reset form gives the same answer whether or not an account exists.</p></li><li><h3>One clear bridge to the game</h3><p>The Unity game sits in a frame and exchanges a few named messages with the page: who is playing, ready, score. Either side can change without breaking the other.</p></li></ul></section>
+<section class="ga"><figure style="grid-column:1/9"><img loading="lazy" src="../../../public/work/lt-access.webp" alt="Join the Queue screen"><figcaption>The queue: one field, one button, and a way in for people with a code</figcaption></figure><figure class="pn" style="grid-column:9/13"><img loading="lazy" src="../../../public/work/lt-m-access.webp" alt="The queue on a phone"></figure><figure class="pn" style="grid-column:1/5"><img loading="lazy" src="../../../public/work/lt-m-onboard.webp" alt="Welcome screen on a phone"></figure><figure style="grid-column:5/13"><img loading="lazy" src="../../../public/work/lt-onboard.webp" alt="Welcome screen after approval"><figcaption>First visit after approval, before the tutorial. Shown with a demo account.</figcaption></figure></section>
+<section class="cb"><h2>What was delivered</h2><div class="tx"><p class="lead">A live site and a working game server, with the landing page, queue, access codes, accounts, tutorial, two game levels, lifelines, leaderboard, admin approval and emails.</p><p>If you need accounts, scores, or anything else people have a reason to cheat, this is the kind of back end I would build for you.</p><div><a class="btn" href="#contact">Start a project like this</a></div></div></section>
+<a class="nx" href="#case-arnio"><span>Next case study</span><span class="big" data-fit>Arnio</span></a></article>
+
+<article class="case" id="case-arnio" hidden style="--c:#0b3fe0"><div class="ct"><a class="bk" href="#work">Back to all work</a><h1 class="big" data-fit data-max="38">Arnio</h1><p class="lead">A messaging platform for businesses: talk to customers, send campaigns, and see which ones led to sales. I built the front end from a Figma design.</p><dl><div><dt>My part</dt><dd>The complete front end</dd></div><div><dt>Started from</dt><dd>Figma screens and an API</dd></div><div><dt>Built with</dt><dd>Next.js, React, Tailwind, Socket.io, TanStack Query, Zustand</dd></div><div><dt>Screens here</dt><dd>Real interface, demo data</dd></div></dl><img src="../../../public/work/ar-chat.webp" alt="Arnio inbox with a customer conversation"></div>
+<section class="cb"><h2>The problem</h2><div class="tx"><p class="lead">A message inbox, a campaign tool and a sales report are three different products. Here they had to feel like one.</p><p>A support person lives in the inbox all day. A marketer builds a campaign once a week. An owner opens the numbers for two minutes. Each needs the same app to be simple in a different way.</p></div></section>
+<section class="cb g"><h2>What I decided, and why</h2><ul class="de"><li><h3>Messages arrive without a refresh</h3><p>New messages and typing indicators come over a live connection, so two people can work the same inbox and see the same thing.</p></li><li><h3>Server data and screen state are kept apart</h3><p>Lists, contacts and campaigns are cached and refreshed on their own. Which panel is open or which chat is selected lives separately. Fewer bugs, faster screens.</p></li><li><h3>Campaigns are built in steps</h3><p>Audience, message, agent tone and schedule are separate steps, and each is checked before the next opens. Nobody meets a thirty-field form.</p></li><li><h3>Numbers can leave the app</h3><p>Charts for reading on screen, plus export for the people who live in spreadsheets and PDFs.</p></li><li><h3>One app, different roles</h3><p>Team members, workspace owners and platform admins each see only their own part.</p></li></ul></section>
+<section class="ga"><figure style="grid-column:1/8"><img loading="lazy" src="../../../public/work/ar-analytics.webp" alt="Analytics screen"><figcaption>Analytics: engagement first, then sent, read and reply rates</figcaption></figure><figure style="grid-column:8/13"><img loading="lazy" src="../../../public/work/ar-campaigns.webp" alt="Campaign list"><figcaption>Campaigns: progress and revenue in one row</figcaption></figure><figure style="grid-column:3/11"><img loading="lazy" src="../../../public/work/ar-admin.webp" alt="Admin dashboard"><figcaption>Admin: companies, phone lines and server health</figcaption></figure></section>
+<section class="cb"><h2>What was delivered</h2><div class="tx"><p class="lead">Inbox, campaigns, analytics, contacts import, FAQ manager, team roles, phone lines, API keys, onboarding and the admin area.</p><p>If you have a design and need it turned into a product that holds up under daily use, this is the closest example.</p><div><a class="btn" href="#contact">Start a project like this</a></div></div></section>
+<a class="nx" href="#case-legacy-trivia"><span>Next case study</span><span class="big" data-fit>Legacy Trivia</span></a></article>
+<script src="content.js"></script><script src="page.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/three@0.147.0/build/three.min.js"></script><script defer src="https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/geometries/RoundedBoxGeometry.js"></script><script defer src="keyboard.js"></script>
+</body></html>

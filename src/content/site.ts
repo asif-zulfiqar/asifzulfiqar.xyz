@@ -1,0 +1,54 @@
+/** Site-wide copy: name, metadata, navigation and contact details. */
+
+/** Every homepage section the navigation can jump to, in page order. */
+export const sectionIds = [
+  "services",
+  "work",
+  "stack",
+  "about",
+  "faq",
+  "contact",
+] as const;
+
+export type SectionId = (typeof sectionIds)[number];
+
+export type SiteLink = {
+  readonly label: string;
+  readonly href: string;
+};
+
+/** `/#id` rather than `#id`, so the links also work from case study pages. */
+function sectionHref(id: SectionId | "top"): string {
+  return `/#${id}`;
+}
+
+export const site = {
+  name: "Asif Zulfiqar",
+  title: "Asif Zulfiqar, full-stack developer",
+  description:
+    "I design and build web apps, dashboards, websites and voice agents. Full-stack developer in Lahore, working with clients anywhere.",
+  url: "https://asifzulfiqar.xyz",
+  homeHref: sectionHref("top"),
+  nav: [
+    { label: "Services", href: sectionHref("services") },
+    { label: "Work", href: sectionHref("work") },
+    { label: "Stack", href: sectionHref("stack") },
+    { label: "About", href: sectionHref("about") },
+    { label: "Questions", href: sectionHref("faq") },
+  ],
+  cta: { label: "Start a project", href: sectionHref("contact") },
+  menuLabel: "Menu",
+  email: "hello@asifzulfiqar.xyz",
+  profiles: [
+    { label: "GitHub", href: "https://github.com/asif-zulfiqar" },
+    { label: "LinkedIn", href: "https://linkedin.com/in/asif-zulfiqar" },
+  ],
+  backToTop: { label: "Back to top", href: "#top" },
+  newTabHint: "(opens in a new tab)",
+} as const satisfies {
+  nav: readonly SiteLink[];
+  cta: SiteLink;
+  profiles: readonly SiteLink[];
+  backToTop: SiteLink;
+  [key: string]: unknown;
+};

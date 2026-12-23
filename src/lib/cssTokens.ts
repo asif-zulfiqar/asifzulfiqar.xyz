@@ -26,13 +26,6 @@ export function parseCustomPropertyBlocks(css: string): Map<string, TokenMap> {
   return blocks;
 }
 
-/** The selectors `tokens.css` uses for each theme. */
-export const THEME_SELECTORS = {
-  light: ":root",
-  darkSystem: ':root:not([data-theme="light"])',
-  darkChosen: ':root[data-theme="dark"]',
-} as const;
-
 /**
  * Reads colour tokens through a getter (in the browser:
  * `(name) => getComputedStyle(root).getPropertyValue(name)`), trimmed.

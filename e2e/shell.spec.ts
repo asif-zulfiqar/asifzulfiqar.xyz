@@ -1,136 +1,261 @@
 import AxeBuilder from "@axe-core/playwright";
-import { expect, test, type Page } from "@playwright/test";
+import { expect, test, type Locator, type Page } from "@playwright/test";
 
 const WCAG_TAGS = ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"];
+const NAV_LABELS = ["Services", "Work", "Stack", "About", "Questions"];
+const WHITE = "rgb(255, 255, 255)";
 
-function colorScheme(page: Page) {
-  return page.evaluate(
-    () => getComputedStyle(document.documentElement).colorScheme,
+function nav(page: Page): Locator {
+  return page.getByRole("navigation", { name: "Main" });
+}
+function menuButton(page: Page): Locator {
+  return nav(page).getByRole("button", { name: "Menu" });
+}
+function menuPanel(page: Page): Locator {
+  return page.locator("nav ul");
+}
+
+/**
+ * Waits until a section rests just under the bar (scroll-padding-top is
+ * 4.5rem, 72 px), then checks it stays there once any smooth scroll settles.
+ */
+async function expectSectionAtTop(page: Page, id: string) {
+  const top = () =>
+    page.evaluate(
+      (sectionId) =>
+        document.getElementById(sectionId)?.getBoundingClientRect().top ?? -1,
+      id,
+    );
+  const underBar = async () => {
+    const value = await top();
+    return value >= 70 && value <= 74;
+  };
+  await expect.poll(underBar, { timeout: 5_000 }).toBe(true);
+  await page.waitForTimeout(400);
+  expect(await underBar()).toBe(true);
+}
+
+async function boxes(locator: Locator) {
+  return locator.evaluateAll((elements) =>
+    elements.map((el) => el.getBoundingClientRect().toJSON() as DOMRect),
   );
 }
 
-test.describe("theme", () => {
-  test("follows the OS when nothing is stored", async ({ page }) => {
-    await page.emulateMedia({ colorScheme: "dark" });
-    await page.goto("/");
-    expect(await colorScheme(page)).toBe("dark");
-    await expect(page.locator("html")).not.toHaveAttribute("data-theme", /.*/);
+async function expectTargetsAtLeast44(locator: Locator) {
+  const all = await boxes(locator);
+  expect(all.length).toBeGreaterThan(0);
+  for (const box of all) {
+    expect(box.height).toBeGreaterThanOrEqual(44);
+    expect(box.width).toBeGreaterThanOrEqual(44);
+  }
+}
 
-    await page.emulateMedia({ colorScheme: "light" });
-    expect(await colorScheme(page)).toBe("light");
-    await expect(
-      page.getByRole("button", { name: "Dark theme" }),
-    ).toHaveAttribute("aria-pressed", "false");
+test.describe("header on wide screens", () => {
+  test.beforeEach(async ({ page }) => {
+    await page.setViewportSize({ width: 1440, height: 900 });
   });
 
-  test("toggle switches, persists and overrides the OS", async ({ page }) => {
-    await page.emulateMedia({ colorScheme: "light" });
-    await page.goto("/");
-    const toggle = page.getByRole("button", { name: "Dark theme" });
-    await expect(toggle).toHaveAttribute("aria-pressed", "false");
-
-    const event = page.evaluate(
-      () =>
-        new Promise<string>((resolve) =>
-          document.addEventListener(
-            "theme-change",
-            (e) => resolve((e as CustomEvent<{ theme: string }>).detail.theme),
-            { once: true },
-          ),
-        ),
-    );
-    await toggle.click();
-    expect(await event).toBe("dark");
-    await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
-    await expect(toggle).toHaveAttribute("aria-pressed", "true");
-    expect(await colorScheme(page)).toBe("dark");
-
-    await page.reload();
-    await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
-    await expect(toggle).toHaveAttribute("aria-pressed", "true");
-
-    await toggle.click();
-    await expect(page.locator("html")).toHaveAttribute("data-theme", "light");
-    await page.emulateMedia({ colorScheme: "dark" });
-    expect(await colorScheme(page)).toBe("light");
-  });
-
-  test("stored choice applies before any app JavaScript runs (no flash)", async ({
+  test("centred ink bar with name, five links and the orange key", async ({
     page,
   }) => {
     await page.goto("/");
-    await page.evaluate(() => localStorage.setItem("theme", "dark"));
-    await page.route("**/_next/static/chunks/**/*.js", (route) =>
-      route.abort(),
-    );
-    await page.reload();
-    await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
-    expect(await colorScheme(page)).toBe("dark");
+    const links = nav(page).getByRole("link");
+    await expect(links).toHaveText([
+      "Asif Zulfiqar",
+      ...NAV_LABELS,
+      "Start a project",
+    ]);
+    await expect(menuButton(page)).toHaveCount(0);
+    const bar = await nav(page).boundingBox();
+    expect(bar).not.toBeNull();
+    if (bar) {
+      expect(Math.abs(bar.x + bar.width / 2 - 720)).toBeLessThan(1);
+      expect(bar.y).toBe(14);
+    }
+    await expectTargetsAtLeast44(links);
+  });
+
+  for (const motion of ["no-preference", "reduce"] as const) {
+    test(`links land on their section (motion: ${motion})`, async ({
+      page,
+    }) => {
+      await page.emulateMedia({ reducedMotion: motion });
+      await page.goto("/");
+      await page.waitForLoadState("networkidle");
+      await nav(page).getByRole("link", { name: "Stack" }).click();
+      await expect(page).toHaveURL(/\/#stack$/);
+      await expectSectionAtTop(page, "stack");
+      if (motion === "no-preference") {
+        // Lenis took the jump: it moves focus like a native anchor jump.
+        await expect(page.locator("section#stack")).toBeFocused();
+      }
+    });
+  }
+
+  test("modified clicks are left to the browser", async ({
+    page,
+    context,
+    isMobile,
+  }) => {
+    test.skip(isMobile, "Modifier keys are a desktop concern");
+    await page.emulateMedia({ reducedMotion: "no-preference" });
+    await page.goto("/");
+    await expect(page.locator("html")).toHaveClass(/\blenis\b/);
+    for (const modifier of ["ControlOrMeta", "Shift"] as const) {
+      const opened = context.waitForEvent("page");
+      await nav(page)
+        .getByRole("link", { name: "Work" })
+        .click({ modifiers: [modifier] });
+      const other = await opened;
+      await other.close();
+    }
+    expect(page.url()).not.toContain("#");
+    expect(await page.evaluate(() => window.scrollY)).toBe(0);
   });
 });
 
-test.describe("layout", () => {
-  test("display heading is condensed by the font's width axis", async ({
-    page,
-  }) => {
-    await page.goto("/");
-    await page.evaluate(() => document.fonts.ready);
-    // Measure one unwrapped line in the h1's own font, at 75% and at 100% width.
-    const widths = await page.locator("h1").evaluate((h1) => {
-      const probe = document.createElement("span");
-      probe.textContent = h1.textContent;
-      probe.style.cssText =
-        "position:absolute;white-space:nowrap;visibility:hidden";
-      h1.append(probe);
-      const condensed = probe.getBoundingClientRect().width;
-      probe.style.fontStretch = "100%";
-      const normal = probe.getBoundingClientRect().width;
-      probe.remove();
-      return { condensed, normal };
-    });
-    expect(widths.condensed).toBeLessThan(widths.normal * 0.9);
+test.describe("header on phones", () => {
+  test.beforeEach(async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
   });
 
-  test("desktop header shows About, the PKT clock and a centred mark", async ({
+  test("menu opens, and Escape closes it and returns focus", async ({
     page,
   }) => {
-    await page.setViewportSize({ width: 1440, height: 900 });
     await page.goto("/");
-    const header = page.getByRole("banner");
-    await expect(header.getByRole("link", { name: "About" })).toBeVisible();
-    await expect(header.locator("time")).toHaveText(/^\d\d:\d\d$/);
-    await expect(header).toContainText("PKT");
-    const mark = await header
-      .getByRole("link", { name: "AZ, Asif Zulfiqar, home" })
-      .boundingBox();
-    expect(mark).not.toBeNull();
-    if (mark) expect(Math.abs(mark.x + mark.width / 2 - 720)).toBeLessThan(2);
+    const button = menuButton(page);
+    await expect(button).toHaveAttribute("aria-expanded", "false");
+    await expect(menuPanel(page)).toBeHidden();
+    for (const label of NAV_LABELS) {
+      await expect(
+        nav(page).getByRole("link", { name: label, exact: true }),
+      ).toBeHidden();
+    }
+
+    await button.click();
+    await expect(button).toHaveAttribute("aria-expanded", "true");
+    await expect(menuPanel(page).getByRole("link")).toHaveText(NAV_LABELS);
+    await expectTargetsAtLeast44(menuPanel(page).getByRole("link"));
+
+    await page.keyboard.press("Escape");
+    await expect(menuPanel(page)).toBeHidden();
+    await expect(button).toHaveAttribute("aria-expanded", "false");
+    await expect(button).toBeFocused();
+  });
+
+  for (const motion of ["no-preference", "reduce"] as const) {
+    test(`choosing a link closes the menu and jumps (motion: ${motion})`, async ({
+      page,
+    }) => {
+      await page.emulateMedia({ reducedMotion: motion });
+      await page.goto("/");
+      await page.waitForLoadState("networkidle");
+      await menuButton(page).click();
+      await menuPanel(page).getByRole("link", { name: "About" }).click();
+      await expect(menuPanel(page)).toBeHidden();
+      await expect(menuButton(page)).toHaveAttribute("aria-expanded", "false");
+      await expect(page).toHaveURL(/\/#about$/);
+      await expectSectionAtTop(page, "about");
+    });
+  }
+
+  test("a press outside closes the menu", async ({ page }) => {
+    await page.goto("/");
+    await menuButton(page).click();
+    await expect(menuPanel(page)).toBeVisible();
+    // Below the open panel, on the page itself.
+    await page.mouse.click(195, 760);
+    await expect(menuPanel(page)).toBeHidden();
+    await expect(menuButton(page)).toHaveAttribute("aria-expanded", "false");
+  });
+
+  test("without JavaScript: name and orange key, in the same places", async ({
+    browser,
+    page,
+  }) => {
+    const noJs = await browser.newContext({
+      javaScriptEnabled: false,
+      viewport: { width: 390, height: 844 },
+    });
+    const staticPage = await noJs.newPage();
+    await staticPage.goto("/");
+    const staticNav = nav(staticPage);
+    await expect(staticNav.getByRole("button")).toHaveCount(0);
+    const name = staticNav.getByRole("link", { name: "Asif Zulfiqar" });
+    const cta = staticNav.getByRole("link", { name: "Start a project" });
+    await expect(name).toBeVisible();
+    await expect(cta).toBeVisible();
+    const before = [await name.boundingBox(), await cta.boundingBox()];
+    await noJs.close();
+
+    await page.goto("/");
+    await expect(menuButton(page)).toBeVisible();
+    const after = [
+      await nav(page)
+        .getByRole("link", { name: "Asif Zulfiqar" })
+        .boundingBox(),
+      await nav(page)
+        .getByRole("link", { name: "Start a project" })
+        .boundingBox(),
+    ];
+    expect(after).toEqual(before);
   });
 
   for (const width of [320, 390]) {
-    test(`nothing overflows at ${width}px and controls are 44px tall`, async ({
+    test(`nothing overflows at ${width}px, menu closed and open`, async ({
       page,
     }) => {
       await page.setViewportSize({ width, height: 800 });
       await page.goto("/");
-      const header = page.getByRole("banner");
-      await expect(header.getByRole("link", { name: "About" })).toBeHidden();
-      await expect(header.locator("time")).toBeHidden();
+      const overflow = () =>
+        page.evaluate(
+          () => document.documentElement.scrollWidth - window.innerWidth,
+        );
+      const controls = nav(page).locator("a:visible, button:visible");
 
-      const overflow = await page.evaluate(
-        () => document.documentElement.scrollWidth - window.innerWidth,
-      );
-      expect(overflow).toBeLessThanOrEqual(0);
-
-      const controls = header.locator("a:visible, button:visible");
-      expect(await controls.count()).toBe(4);
-      for (const box of await controls.evaluateAll((els) =>
-        els.map((el) => el.getBoundingClientRect().toJSON() as DOMRect),
-      )) {
-        expect(box.height).toBeGreaterThanOrEqual(44);
-        expect(box.left).toBeGreaterThanOrEqual(0);
-        expect(box.right).toBeLessThanOrEqual(width);
+      expect(await overflow()).toBeLessThanOrEqual(0);
+      expect(await controls.count()).toBe(3);
+      await expectTargetsAtLeast44(controls);
+      for (const box of await boxes(controls)) {
+        expect(box.left).toBeGreaterThanOrEqual(12);
+        expect(box.right).toBeLessThanOrEqual(width - 12);
       }
+
+      await menuButton(page).click();
+      expect(await overflow()).toBeLessThanOrEqual(0);
+      for (const box of await boxes(menuPanel(page).getByRole("link"))) {
+        expect(box.right).toBeLessThanOrEqual(width - 12);
+      }
+    });
+  }
+});
+
+test.describe("footer", () => {
+  for (const width of [1440, 820, 390, 320]) {
+    test(`the name fills the row without overflow at ${width}px`, async ({
+      page,
+    }) => {
+      await page.setViewportSize({ width, height: 900 });
+      await page.goto("/");
+      await page.evaluate(() => document.fonts.ready);
+      const footer = page.getByRole("contentinfo");
+      const fit = await footer.locator("[aria-hidden=true]").evaluate((el) => {
+        const range = document.createRange();
+        range.selectNodeContents(el);
+        return {
+          text: range.getBoundingClientRect().width,
+          row: el.getBoundingClientRect().width,
+        };
+      });
+      expect(fit.text).toBeLessThanOrEqual(fit.row);
+      expect(fit.text).toBeGreaterThan(fit.row * 0.97);
+      await expectTargetsAtLeast44(footer.getByRole("link"));
+      await expect(footer.getByRole("link")).toHaveText([
+        "hello@asifzulfiqar.xyz",
+        /^GitHub/,
+        /^LinkedIn/,
+        "Back to top",
+      ]);
     });
   }
 });
@@ -153,46 +278,76 @@ test.describe("keyboard", () => {
     await expect(page.locator("main#top")).toBeFocused();
   });
 
-  test("every control shows a focus ring", async ({ page }) => {
+  async function focusedRing(page: Page) {
+    return page.evaluate(() => {
+      const el = document.activeElement;
+      if (!(el instanceof HTMLElement)) return null;
+      const style = getComputedStyle(el);
+      // Resolve the ink token to the same rgb() form as the computed colour.
+      const probe = document.createElement("span");
+      probe.style.color = "var(--ink)";
+      document.body.append(probe);
+      const ink = getComputedStyle(probe).color;
+      probe.remove();
+      return {
+        name: el.textContent?.trim() ?? "",
+        inBar: el.closest("nav") !== null,
+        outline: style.outlineStyle,
+        width: parseFloat(style.outlineWidth),
+        colour: style.outlineColor,
+        ink,
+      };
+    });
+  }
+
+  test("every control shows a ring that contrasts with what is behind it", async ({
+    page,
+  }) => {
     await page.setViewportSize({ width: 1440, height: 900 });
     await page.goto("/");
     const names: string[] = [];
-    for (let i = 0; i < 6; i += 1) {
+    for (let i = 0; i < 12; i += 1) {
       await page.keyboard.press("Tab");
-      const focused = await page.evaluate(() => {
-        const el = document.activeElement;
-        if (!(el instanceof HTMLElement)) return null;
-        const style = getComputedStyle(el);
-        // Resolve --accent to the same rgb() form as the computed outline colour.
-        const probe = document.createElement("span");
-        probe.style.color = "var(--accent)";
-        document.body.append(probe);
-        const accent = getComputedStyle(probe).color;
-        probe.remove();
-        return {
-          name: el.getAttribute("aria-label") ?? el.textContent?.trim() ?? "",
-          outline: style.outlineStyle,
-          width: parseFloat(style.outlineWidth),
-          colour: style.outlineColor,
-          accent,
-        };
-      });
-      expect(focused).not.toBeNull();
-      if (!focused) continue;
-      names.push(focused.name);
-      expect(focused.outline, focused.name).toBe("solid");
-      expect(focused.width, focused.name).toBeGreaterThanOrEqual(2);
-      // Checked immediately after focus: the ring must not fade in from another colour.
-      expect(focused.colour, focused.name).toBe(focused.accent);
+      const ring = await focusedRing(page);
+      expect(ring).not.toBeNull();
+      if (!ring) continue;
+      names.push(ring.name);
+      expect(ring.outline, ring.name).toBe("solid");
+      expect(ring.width, ring.name).toBeGreaterThanOrEqual(3);
+      // Bar and footer are ink: white ring. The skip link sits on the ground: ink ring.
+      expect(ring.colour, ring.name).toBe(
+        ring.name === "Skip to content" ? ring.ink : WHITE,
+      );
     }
     expect(names).toEqual([
       "Skip to content",
-      "Work",
-      "About",
-      "AZ, Asif Zulfiqar, home",
-      "Dark theme",
-      "Let's talk↗",
+      "Asif Zulfiqar",
+      ...NAV_LABELS,
+      "Start a project",
+      "hello@asifzulfiqar.xyz",
+      "GitHub (opens in a new tab)",
+      "LinkedIn (opens in a new tab)",
+      "Back to top",
     ]);
+  });
+
+  test("phone menu controls show a white ring", async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.goto("/");
+    await menuButton(page).focus();
+    await page.keyboard.press("Enter");
+    await expect(menuButton(page)).toHaveAttribute("aria-expanded", "true");
+    const seen: string[] = [];
+    for (let i = 0; i < 6; i += 1) {
+      const ring = await focusedRing(page);
+      if (ring) {
+        seen.push(ring.name);
+        expect(ring.outline, ring.name).toBe("solid");
+        expect(ring.colour, ring.name).toBe(WHITE);
+      }
+      await page.keyboard.press("Tab");
+    }
+    expect(seen).toEqual(["Menu", ...NAV_LABELS]);
   });
 });
 
@@ -224,18 +379,27 @@ test.describe("motion", () => {
 });
 
 test.describe("accessibility", () => {
-  for (const scheme of ["light", "dark"] as const) {
-    test(`axe: zero violations in the ${scheme} theme`, async ({ page }) => {
-      // The agent canvas animates while axe runs; give slow CI runners room.
-      test.slow();
-      await page.emulateMedia({ colorScheme: scheme });
-      await page.goto("/");
-      await page.waitForLoadState("networkidle");
-      expect(await colorScheme(page)).toBe(scheme);
-      const results = await new AxeBuilder({ page })
-        .withTags(WCAG_TAGS)
-        .analyze();
-      expect(results.violations).toEqual([]);
-    });
-  }
+  test("axe: zero violations on a wide screen", async ({ page }) => {
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await page.goto("/");
+    await page.waitForLoadState("networkidle");
+    const results = await new AxeBuilder({ page })
+      .withTags(WCAG_TAGS)
+      .analyze();
+    expect(results.violations).toEqual([]);
+  });
+
+  test("axe: zero violations on a phone with the menu open", async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.goto("/");
+    await page.waitForLoadState("networkidle");
+    await menuButton(page).click();
+    await expect(menuPanel(page)).toBeVisible();
+    const results = await new AxeBuilder({ page })
+      .withTags(WCAG_TAGS)
+      .analyze();
+    expect(results.violations).toEqual([]);
+  });
 });

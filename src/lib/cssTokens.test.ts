@@ -21,13 +21,13 @@ describe("readColourTokens", () => {
   it("reads and trims each token through the getter", () => {
     const values: Record<string, string> = {
       "--ink": " #0a1226",
-      "--accent": "#2b3cff ",
+      "--hot": "#2b3cff ",
     };
     expect(
-      readColourTokens(["--ink", "--accent"], (name) => values[name] ?? ""),
+      readColourTokens(["--ink", "--hot"], (name) => values[name] ?? ""),
     ).toEqual({
       "--ink": "#0a1226",
-      "--accent": "#2b3cff",
+      "--hot": "#2b3cff",
     });
   });
 

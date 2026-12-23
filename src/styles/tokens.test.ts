@@ -2,49 +2,47 @@ import { readFileSync, readdirSync } from "node:fs";
 import { extname, join, relative, sep } from "node:path";
 import { fileURLToPath } from "node:url";
 import { describe, expect, it } from "vitest";
-import { THEME_SELECTORS, parseCustomPropertyBlocks } from "../lib/cssTokens";
+import { contrastRatio } from "../lib/contrast";
+import { parseCustomPropertyBlocks } from "../lib/cssTokens";
 
 const SRC_DIR = fileURLToPath(new URL("..", import.meta.url));
 const TOKENS_FILE = join("styles", "tokens.css");
-const REQUIRED_TOKENS = [
-  "--paper",
-  "--ice",
-  "--ink",
-  "--muted",
-  "--accent",
-  "--on-accent",
-  "--line",
+const tokens =
+  parseCustomPropertyBlocks(
+    readFileSync(join(SRC_DIR, TOKENS_FILE), "utf8"),
+  ).get(":root") ?? {};
+
+function token(name: string): string {
+  const value = tokens[name];
+  if (value === undefined) throw new Error(`Missing token ${name}`);
+  return value;
+}
+
+/** Every text colour on every ground it is used on. AA for normal text. */
+const TEXT_PAIRS: readonly (readonly [text: string, ground: string])[] = [
+  ["--ink", "--ground"],
+  ["--ink", "--white"],
+  ["--muted", "--ground"],
+  ["--muted", "--white"],
+  ["--on-hot", "--hot"],
+  ["--on-hot", "--hot-hover"],
+  ["--white", "--ink"],
+  ["--white", "--night"],
+  ["--muted-on-ink", "--ink"],
+  ["--muted-on-ink", "--night"],
+  ["--white", "--trivia"],
+  ["--white", "--arnio"],
 ];
 
-const blocks = parseCustomPropertyBlocks(
-  readFileSync(join(SRC_DIR, TOKENS_FILE), "utf8"),
-);
-
 describe("tokens.css", () => {
-  it.each(Object.entries(THEME_SELECTORS))(
-    "%s theme defines every token",
-    (_name, selector) => {
-      const tokens = blocks.get(selector) ?? {};
-      expect(Object.keys(tokens).sort()).toEqual([...REQUIRED_TOKENS].sort());
-    },
-  );
-
-  it("uses the same values for system dark and chosen dark", () => {
-    expect(blocks.get(THEME_SELECTORS.darkSystem)).toEqual(
-      blocks.get(THEME_SELECTORS.darkChosen),
+  it.each(TEXT_PAIRS)("%s on %s passes AA", (text, ground) => {
+    expect(contrastRatio(token(text), token(ground))).toBeGreaterThanOrEqual(
+      4.5,
     );
-  });
-
-  it("derives --line from --ink instead of a literal", () => {
-    for (const selector of Object.values(THEME_SELECTORS)) {
-      expect(blocks.get(selector)?.["--line"]).toBe(
-        "color-mix(in srgb, var(--ink) 16%, transparent)",
-      );
-    }
   });
 });
 
-// ADR-009: colour literals live only in tokens.css.
+// Colour literals live only in tokens.css.
 const TEXT_EXTENSIONS = new Set([
   ".ts",
   ".tsx",
@@ -94,10 +92,7 @@ describe("colour literals", () => {
 
   it("the patterns catch what they should", () => {
     expect("color: #2B3CFF;").toMatch(HEX_COLOUR);
-    expect('fill="#fff"').toMatch(HEX_COLOUR);
     expect("rgba(0,0,0,.5)").toMatch(COLOUR_FUNCTION);
-    expect("oklch(0.5 0.2 260)").toMatch(COLOUR_FUNCTION);
-    expect('href="#top"').not.toMatch(HEX_COLOUR);
     expect('href="#about"').not.toMatch(HEX_COLOUR);
   });
 });

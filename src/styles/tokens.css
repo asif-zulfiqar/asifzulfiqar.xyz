@@ -1,42 +1,45 @@
 /*
- * The only file with colour values (ADR-009). Everything else uses these
- * variables, through Tailwind (`bg-paper`, `text-ink`) or `var(--accent)`.
- * Light is the default. Dark applies when the OS prefers dark and the user
- * has not chosen light, or when the user has chosen dark. The two dark
- * blocks must stay identical (a test checks it). Contrast is tested too.
+ * The only file with colour values. Everything else uses these variables,
+ * through Tailwind (`bg-ground`, `text-ink`) or `var(--hot)`. One light
+ * palette: the site has no dark theme. Contrast is tested in tokens.test.ts.
  */
 
 :root {
   color-scheme: light;
-  --paper: #e8eef6;
-  --ice: #d2dfee;
-  --ink: #0a1226;
-  --muted: #4d5b75;
-  --accent: #2b3cff;
-  --on-accent: #f4f7ff;
-  --line: color-mix(in srgb, var(--ink) 16%, transparent);
-}
 
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
-    color-scheme: dark;
-    --paper: #070c1b;
-    --ice: #101a33;
-    --ink: #e6ecf8;
-    --muted: #9aa8c4;
-    --accent: #7184ff;
-    --on-accent: #070c1b;
-    --line: color-mix(in srgb, var(--ink) 16%, transparent);
-  }
-}
+  /* Page */
+  --ground: #e7e8ea;
+  --white: #ffffff;
+  --ink: #17181a;
+  --muted: #54575c;
+  --muted-on-ink: #c9cbd0;
+  --night: #121315;
 
-:root[data-theme="dark"] {
-  color-scheme: dark;
-  --paper: #070c1b;
-  --ice: #101a33;
-  --ink: #e6ecf8;
-  --muted: #9aa8c4;
-  --accent: #7184ff;
-  --on-accent: #070c1b;
-  --line: color-mix(in srgb, var(--ink) 16%, transparent);
+  /* The orange key. Text on it is --on-hot, never white. */
+  --hot: #ff4a12;
+  --hot-hover: #ff6a3a;
+  --hot-edge: #b52d04;
+  --on-hot: #170600;
+
+  /* Keycap edges (the hard shadow under buttons and chips) */
+  --edge: #b7babf;
+  --edge-ink: #0b0c0d;
+
+  /* 3D keyboard */
+  --key-light: #f4f4f2;
+  --key-mid: #c4c7cc;
+  --key-dark: #303338;
+  --key-case: #b9bcc1;
+  --key-well: #1b1c1f;
+
+  /* One colour per project */
+  --trivia: #5a07e0;
+  --arnio: #0b3fe0;
+  --ufm: #3a2418;
+  --fence: #4fae2a;
+  --wappr: #1b5cf0;
+
+  /* Hairlines */
+  --line: color-mix(in srgb, var(--ink) 15%, transparent);
+  --line-on-dark: color-mix(in srgb, var(--white) 22%, transparent);
 }
