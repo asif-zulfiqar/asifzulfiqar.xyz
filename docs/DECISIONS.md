@@ -70,3 +70,20 @@ engine ignores resize events that change nothing, because `setSize` clears the c
 **ADR-024 E2E tests run without 3D unless they are about it.** With no GPU one keyboard keeps every core
 busy, and unrelated tests time out. `keyboard` and `smoke` run in the `webgl` project: one worker, a
 small window, five frames a second (`e2e/slowFrames.ts`). The rest start Chromium with 3D switched off.
+
+**ADR-025 Shaders compile before the first frame, with a rehearsal.** `compileAsync` covers the scene
+only. `PMREMGenerator` and the shadow pass own their shaders, and the first draw with each waits for the
+graphics driver (over 2 s on an old laptop). The generator is given a proxy of the renderer: the first
+run only starts compiling what it would draw, the second run draws. The shadow shader is compiled
+through an identical material. Check both when three.js is upgraded: if it draws differently, the page
+still works but blocks again at the start.
+
+**ADR-026 The keyboard draws on demand.** Pose, keys and light land exactly on their target, and then the
+loop ends. Which key is under the pointer is looked up only when the pointer or the pose moved: a pointer
+on the edge of a key would otherwise push it away and let it return forever. The shadow map is drawn only
+on frames where something moved.
+
+**ADR-027 Quality only goes down, from measured frame times.** Pixel ratio to 1 in steps of 0.25, then a
+1024 shadow map. The median of 30 moving frames must be over 20 ms and 15% over the frame time of the page
+without drawing, which is measured at the first rest, so a 30 Hz screen or a power saver is left alone.
+The level is kept for the visit. Never going up means it cannot flip back and forth.

@@ -158,6 +158,112 @@ test.describe("keyboard", () => {
   });
 });
 
+test.describe("drawing only when needed", () => {
+  type Counters = { draws: number; frames: number };
+
+  /** Counts WebGL draws and requested animation frames. */
+  async function count(page: Page) {
+    await page.addInitScript(() => {
+      const counters = { draws: 0, frames: 0 };
+      Object.assign(window, { counters });
+      const gl = WebGL2RenderingContext.prototype;
+      const { drawElements, drawArrays } = gl;
+      gl.drawElements = function (...args) {
+        counters.draws += 1;
+        drawElements.apply(this, args);
+      };
+      gl.drawArrays = function (...args) {
+        counters.draws += 1;
+        drawArrays.apply(this, args);
+      };
+      const request = window.requestAnimationFrame;
+      window.requestAnimationFrame = (callback) => {
+        counters.frames += 1;
+        return request(callback);
+      };
+    });
+  }
+  const read = (page: Page) =>
+    page.evaluate(() => ({
+      ...(window as unknown as { counters: Counters }).counters,
+    }));
+
+  /** Waits for a full second in which nothing was drawn. */
+  async function expectIdle(page: Page) {
+    await expect(async () => {
+      const before = await read(page);
+      await page.waitForTimeout(1_000);
+      expect((await read(page)).draws).toBe(before.draws);
+    }).toPass({ timeout: 60_000 });
+  }
+
+  test("sleeps after the keys land, and the pointer wakes it", async ({
+    page,
+  }) => {
+    await count(page);
+    await page.goto("/");
+    await pause(page).click();
+    await live(page);
+    await expectIdle(page);
+
+    const asleep = await read(page);
+    await page.mouse.move(300, 300);
+    await expect
+      .poll(async () => (await read(page)).draws, WEBGL)
+      .toBeGreaterThan(asleep.draws);
+    await expectIdle(page);
+  });
+
+  test("asleep, it does not even ask for frames; a press and scrolling wake it", async ({
+    page,
+  }) => {
+    await count(page);
+    // Without motion nothing else on the page asks for frames.
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    await page.goto("/");
+    await live(page);
+    await expect(async () => {
+      const before = await read(page);
+      await page.waitForTimeout(1_000);
+      expect(await read(page)).toEqual(before);
+    }).toPass(WEBGL);
+
+    const asleep = await read(page);
+    await page.mouse.click(533, 340);
+    await expect
+      .poll(async () => (await read(page)).draws, WEBGL)
+      .toBeGreaterThan(asleep.draws);
+    await expectIdle(page);
+
+    const again = await read(page);
+    await page.evaluate(() =>
+      window.scrollTo({ top: 60, behavior: "instant" }),
+    );
+    await expect
+      .poll(async () => (await read(page)).draws, WEBGL)
+      .toBeGreaterThan(again.draws);
+  });
+});
+
+test("destroying it while it compiles is safe", async ({ page }) => {
+  const errors = collectErrors(page);
+  await page.goto("/");
+  // Every change of the motion setting destroys it and starts another one.
+  const waits = [0, 100, 300, 800];
+  for (const [index, wait] of waits.entries()) {
+    await expect(canvas(page)).toHaveCount(1, WEBGL);
+    await page.waitForTimeout(wait);
+    await page.emulateMedia({
+      reducedMotion: index % 2 === 0 ? "reduce" : "no-preference",
+    });
+  }
+  await live(page);
+  await expect(canvas(page)).toHaveCount(1);
+  await expect(canvas(page)).toBeVisible();
+  await expect(poster(page)).toHaveCount(0);
+  expect(errors).toEqual([]);
+});
+
 test.describe("lost WebGL context", () => {
   /** Records every status, marks the canvas, and keeps the extension: it cannot be read once lost. */
   async function prepare(page: Page) {

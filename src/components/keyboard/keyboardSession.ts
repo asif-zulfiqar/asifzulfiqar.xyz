@@ -82,13 +82,15 @@ function mountKeyboard(
   create: typeof createKeyboard,
   options: KeyboardOptions,
   { onLost, onRestored }: ContextEvents,
-): () => void {
+): { ready: Promise<boolean>; unmount: () => void } {
   const canvas = document.createElement("canvas");
   // Taller than the lvh host by the height of a phone's address bar, half of
   // it above the screen: the middle of the canvas, where the keyboard sits, is
   // then the middle of the hero (svh). On a desktop both units are the same.
   canvas.className =
     "absolute left-0 top-[calc(100svh-100lvh)] h-[calc(200lvh-100svh)] w-full";
+  // Until its first frame a canvas can be black.
+  canvas.style.visibility = "hidden";
   host.append(canvas);
   let handle;
   try {
@@ -100,7 +102,9 @@ function mountKeyboard(
 
   const disconnect = connectKeyboard(handle);
   const release = controlKeyboard(host, handle);
+  let isLost = false;
   const lost = (event: Event) => {
+    isLost = true;
     event.preventDefault(); // Without this the browser never restores it.
     disconnect();
     release();
@@ -110,7 +114,12 @@ function mountKeyboard(
   canvas.addEventListener("webglcontextlost", lost);
   canvas.addEventListener("webglcontextrestored", onRestored);
 
-  return () => {
+  const ready = handle.ready.then((drawn) => {
+    if (!drawn || isLost) return false;
+    canvas.style.visibility = "";
+    return true;
+  });
+  const unmount = () => {
     // Listeners go first, so that releasing the context below is not "lost".
     canvas.removeEventListener("webglcontextlost", lost);
     canvas.removeEventListener("webglcontextrestored", onRestored);
@@ -123,6 +132,7 @@ function mountKeyboard(
       ?.loseContext();
     canvas.remove();
   };
+  return { ready, unmount };
 }
 
 /**
@@ -157,16 +167,22 @@ export function startKeyboardSession(
         // Rejects if any font in the list fails; build either way (ADR-018).
         document.fonts.load(`600 68px ${fontFamily}`).catch(() => []),
       ]);
+      // Running three.js for the first time is one task, WebGL the next.
+      await new Promise((resolve) => setTimeout(resolve));
       if (thisRun !== run) return;
-      unmount = mountKeyboard(
+      const keyboard = mountKeyboard(
         host,
         engine.createKeyboard,
         readOptions(fontFamily),
         { onLost, onRestored: reopen },
       );
-      onStatus("live");
+      unmount = keyboard.unmount;
+      const drawn = await keyboard.ready;
+      if (drawn && thisRun === run) onStatus("live");
     } catch {
-      if (thisRun === run) onStatus("failed");
+      if (thisRun !== run) return;
+      close();
+      onStatus("failed");
     }
   };
   const reopen = () => void open();

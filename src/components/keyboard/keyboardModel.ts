@@ -9,11 +9,8 @@ import {
   MeshBasicMaterial,
   MeshStandardMaterial,
   PlaneGeometry,
-  PMREMGenerator,
   Scene,
   SRGBColorSpace,
-  type Texture,
-  type WebGLRenderer,
 } from "three";
 import { RoundedBoxGeometry } from "three/examples/jsm/geometries/RoundedBoxGeometry.js";
 import { KEYBOARD_WIDTH, keyRows, type KeyTone } from "@/content/keys";
@@ -100,13 +97,16 @@ function shadowTexture(ink: string): CanvasTexture {
   return new CanvasTexture(canvas);
 }
 
-/** Case, key well, floor shadow and all keycaps. */
-export function buildKeyboard(
+/**
+ * Adds the case, key well, floor shadow and all keycaps to `root`, one part
+ * per step: drawing every legend at once would block the page.
+ */
+export function* buildKeyboard(
+  root: Group,
+  keys: Key[],
   colours: KeyboardColours,
   fontFamily: string,
-): { root: Group; keys: Key[] } {
-  const root = new Group();
-
+): Generator<void> {
   const body = new Mesh(
     new RoundedBoxGeometry(7, 0.62, 4.66, 5, 0.24),
     new MeshStandardMaterial({
@@ -142,9 +142,9 @@ export function buildKeyboard(
   floor.rotation.x = -Math.PI / 2;
   floor.position.y = -1.4;
   root.add(body, well, floor);
+  yield;
 
-  const keys: Key[] = [];
-  keyRows.forEach((row, rowIndex) => {
+  for (const [rowIndex, row] of keyRows.entries()) {
     let x = -KEYBOARD_WIDTH / 2;
     for (const { label, width, tone } of row) {
       const colour = new Color(colours[tone]);
@@ -192,13 +192,13 @@ export function buildKeyboard(
         colour: colour.clone(),
         reflect: hot ? 0.3 : 0.55,
       });
+      yield;
     }
-  });
-  return { root, keys };
+  }
 }
 
-/** Three soft studio panels in a grey room, baked to an environment map. */
-export function studioEnvironment(renderer: WebGLRenderer): Texture {
+/** Three soft studio panels in a grey room, to be baked to an environment map. */
+export function studioRoom(): Scene {
   const room = new Scene();
   const walls = new Mesh(
     new BoxGeometry(20, 20, 20),
@@ -224,12 +224,7 @@ export function studioEnvironment(renderer: WebGLRenderer): Texture {
   panel([10, 5], [0, 9, 2], 2.6);
   panel([3, 9], [-9, 3, 2], 3);
   panel([3, 9], [9, 1, 4], 1.6);
-
-  const generator = new PMREMGenerator(renderer);
-  const { texture } = generator.fromScene(room, 0.03);
-  generator.dispose();
-  disposeTree(room);
-  return texture;
+  return room;
 }
 
 /** Frees every geometry, material and texture under a node. */

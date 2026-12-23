@@ -1,6 +1,6 @@
 # State (replace this file at the end of every task)
 
-- **Last updated:** 2026-12-24, after K02.
+- **Last updated:** 2026-12-24, after K02 and the keyboard performance pass.
 - **Next task:** K03 (services section); its spec is not written yet.
 
 ## What exists
@@ -10,6 +10,10 @@
 - Keyboard (`src/components/keyboard/`): `KeyboardCanvas` is mounted once in `page.tsx`, before the
   sections. `keyboardSession.ts` creates and destroys it, `keyboardController.ts` ties it to scroll,
   clicks and pointer, `keyboardControl.ts` has `pressKeys(labels)` for other components.
+- The engine draws only while something moves (`src/lib/frameLoop.ts`, `keyMotion.ts`), compiles its
+  shaders in the background (`keyboardWarmUp.ts`) and lowers its quality on slow devices
+  (`renderQuality.ts`). `handle.ready` resolves when the first frame is drawn. A new handle method
+  that changes the picture must call `wake()`.
 - A section shows the keyboard with `data-keyboard="hero" | "stack" | "contact"` and no ground. All
   others need an opaque ground and `relative z-1`. `peer-data-[status=live]:` tells a section that
   the keyboard is running; the stack uses it to keep its night ground without one.
@@ -20,9 +24,10 @@
   both loaded after hydration.
 
 ## Known issues
-- First draw blocks the main thread while the GPU driver compiles shaders: 2.4 s on an Intel HD 5500.
-  `renderer.compileAsync` in the engine before the first frame should fix it. Not done: needs a task.
-- Same GPU, 1440 x 900: about 42 fps (target 50). The cost is pixels and antialiasing, not the CPU.
+- Intel HD 5500, 1440 x 900, while the keyboard moves: about 42 fps (target 50) at the lowest quality
+  step. Antialiasing is what is left: 57 fps without it. It is fixed when the canvas is created and
+  changes the look, so it is the owner's decision.
+- The quality steps start after the first moment of rest, so a pointer that never stops delays them.
 - Lighthouse has not been run yet.
 - Vitest fails from a lowercase `d:\` working directory. Run it from `D:\`.
 - Under reduced motion, header links are handled by Next, which scrolls but does not move focus to
