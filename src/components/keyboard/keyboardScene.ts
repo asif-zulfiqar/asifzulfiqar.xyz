@@ -203,12 +203,17 @@ export function createKeyboard(
     renderer.render(scene, camera);
   };
 
+  let lastSize = "";
   const resize = () => {
     const { clientWidth: width, clientHeight: height } = canvas;
     if (width === 0 || height === 0) return;
-    renderer.setPixelRatio(
-      Math.min(window.devicePixelRatio, width < 700 ? 2 : 1.75),
-    );
+    const ratio = Math.min(window.devicePixelRatio, width < 700 ? 2 : 1.75);
+    // setSize clears the canvas even for the same size, and a phone's address
+    // bar fires resize while scrolling.
+    const size = `${width} ${height} ${ratio}`;
+    if (size === lastSize) return;
+    lastSize = size;
+    renderer.setPixelRatio(ratio);
     renderer.setSize(width, height, false);
     camera.aspect = width / height;
     camera.updateProjectionMatrix();

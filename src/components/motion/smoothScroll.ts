@@ -2,6 +2,7 @@ import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import Lenis from "lenis";
 import { sameDocumentHashTarget } from "@/lib/sameDocumentHash";
+import { jumpToElement, registerScroller } from "./sectionJump";
 
 /** GSAP's default lag smoothing, restored on teardown. */
 const DEFAULT_LAG_THRESHOLD = 500;
@@ -15,7 +16,7 @@ const CAPTURE = { capture: true } as const;
  * moves focus to the target, like a native jump. Modified and middle clicks,
  * new tabs and downloads are left to the browser.
  */
-function handleAnchorClick(lenis: Lenis, event: MouseEvent): void {
+function handleAnchorClick(event: MouseEvent): void {
   if (!(event.target instanceof Element)) return;
   const link = event.target.closest("a[href]");
   if (!(link instanceof HTMLAnchorElement)) return;
@@ -36,13 +37,7 @@ function handleAnchorClick(lenis: Lenis, event: MouseEvent): void {
   if (target === null) return;
 
   event.preventDefault();
-  lenis.scrollTo(target);
-  const hash = `#${encodeURIComponent(target.id)}`;
-  if (window.location.hash !== hash) window.history.pushState(null, "", hash);
-  if (target.tabIndex < 0 && !target.hasAttribute("tabindex")) {
-    target.setAttribute("tabindex", "-1");
-  }
-  target.focus({ preventScroll: true });
+  jumpToElement(target);
 }
 
 /**
@@ -59,11 +54,12 @@ export function startSmoothScroll(): () => void {
   gsap.ticker.add(tick);
   gsap.ticker.lagSmoothing(0);
 
-  const onClick = (event: MouseEvent) => handleAnchorClick(lenis, event);
-  document.addEventListener("click", onClick, CAPTURE);
+  const unregister = registerScroller((target) => lenis.scrollTo(target));
+  document.addEventListener("click", handleAnchorClick, CAPTURE);
 
   return () => {
-    document.removeEventListener("click", onClick, CAPTURE);
+    document.removeEventListener("click", handleAnchorClick, CAPTURE);
+    unregister();
     gsap.ticker.remove(tick);
     gsap.ticker.lagSmoothing(DEFAULT_LAG_THRESHOLD, DEFAULT_LAG_ADJUSTED);
     stopScrollSync();

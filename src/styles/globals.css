@@ -63,6 +63,7 @@
   body {
     font-size: var(--text-body);
     line-height: var(--text-body--line-height);
+    letter-spacing: 0.004em;
     overflow-x: clip;
   }
 

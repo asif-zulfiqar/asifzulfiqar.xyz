@@ -51,7 +51,8 @@ export function poseFor({
         }
       : {
           x: width * 0.155,
-          y: -1.62 + p * 1.1,
+          // Wide, low screens: stay clear of the "g" in the large hero word.
+          y: -1.62 - Math.min(0.6, Math.max(0, aspect - 1.5) * 2) + p * 1.1,
           z: 0,
           scale: Math.min(1, width / 12.6),
           rx: 0.74 - p * 0.3,

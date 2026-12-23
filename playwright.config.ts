@@ -4,6 +4,9 @@ const PORT = 3000;
 const baseURL = `http://localhost:${PORT}`;
 const isCI = Boolean(process.env.CI);
 
+/** Specs that draw the real keyboard. The others switch 3D off. */
+const WEBGL_SPECS = /(keyboard|smoke)\.spec\.ts/;
+
 export default defineConfig({
   testDir: "./e2e",
   fullyParallel: true,
@@ -15,8 +18,28 @@ export default defineConfig({
     trace: "on-first-retry",
   },
   projects: [
-    { name: "chromium", use: { ...devices["Desktop Chrome"] } },
-    { name: "mobile-chromium", use: { ...devices["Pixel 7"] } },
+    {
+      name: "chromium",
+      testIgnore: WEBGL_SPECS,
+      use: { ...devices["Desktop Chrome"] },
+    },
+    {
+      name: "mobile-chromium",
+      testIgnore: WEBGL_SPECS,
+      use: { ...devices["Pixel 7"] },
+    },
+    {
+      // Without a GPU one keyboard keeps every core busy: small window, one
+      // test at a time, and only after the other projects are done.
+      name: "webgl",
+      testMatch: WEBGL_SPECS,
+      workers: 1,
+      dependencies: ["chromium", "mobile-chromium"],
+      use: {
+        ...devices["Desktop Chrome"],
+        viewport: { width: 640, height: 400 },
+      },
+    },
   ],
   webServer: {
     command: "npm run build && npm run start",

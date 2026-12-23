@@ -53,3 +53,20 @@ does the jump itself (no focus move).
 container. 4.82 is the name's measured width in em (Inter Tight 600, -0.052em) divided by the
 reference's 0.985 margin. If the font, weight, tracking or name changes, measure again; the e2e
 test fails if the name overflows or fills less than 97% of the row.
+
+**ADR-021 The rotating word uses the Web Animations API.** `useGSAP` imports GSAP statically, which
+would put it in the initial JS (ADR-011). One transform on one element does not need it.
+
+**ADR-022 A new canvas for every keyboard.** `renderer.dispose()` keeps the WebGL context, so a second
+renderer on the same canvas would inherit its state. Each keyboard gets its own canvas, and destroying
+it releases the context. The lost-context listeners are removed first, so our own release is never
+taken for a lost context.
+
+**ADR-023 The canvas is sized in `lvh` and `svh`, never by the visible viewport.** The host is `100lvh`,
+which a phone's address bar does not change. The canvas inside is `200lvh - 100svh` tall and starts
+above the screen by the height of the bar, so its middle is the middle of the hero (`100svh`). The
+engine ignores resize events that change nothing, because `setSize` clears the canvas.
+
+**ADR-024 E2E tests run without 3D unless they are about it.** With no GPU one keyboard keeps every core
+busy, and unrelated tests time out. `keyboard` and `smoke` run in the `webgl` project: one worker, a
+small window, five frames a second (`e2e/slowFrames.ts`). The rest start Chromium with 3D switched off.

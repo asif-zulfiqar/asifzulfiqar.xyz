@@ -1,4 +1,10 @@
 import { expect, test } from "@playwright/test";
+import { slowFrames } from "./slowFrames";
+
+test.beforeEach(async ({ page }) => {
+  test.slow();
+  await slowFrames(page);
+});
 
 const TITLE = "Asif Zulfiqar, full-stack developer";
 const DESCRIPTION =
@@ -20,7 +26,9 @@ test("home page loads with the shell, one h1 and no console errors", async ({
   await expect(page.locator("main#top")).toHaveCount(1);
   const headings = page.locator("h1");
   await expect(headings).toHaveCount(1);
-  await expect(headings).toHaveText(TITLE);
+  await expect(headings).toHaveText(
+    "Asif Zulfiqar, full-stack developer. I design and build web apps, dashboards, websites and voice agents.",
+  );
 
   const nav = page.getByRole("navigation", { name: "Main" });
   await expect(nav.getByRole("link", { name: "Asif Zulfiqar" })).toBeVisible();

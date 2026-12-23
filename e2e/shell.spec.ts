@@ -1,9 +1,20 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test, type Locator, type Page } from "@playwright/test";
 
+// The shell does not depend on the keyboard, and drawing it without a GPU makes
+// every test here slow. smoke.spec.ts and hero.spec.ts run with it.
+test.use({ launchOptions: { args: ["--disable-3d-apis"] } });
+
 const WCAG_TAGS = ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"];
 const NAV_LABELS = ["Services", "Work", "Stack", "About", "Questions"];
 const WHITE = "rgb(255, 255, 255)";
+const ON_GROUND = [
+  "Skip to content",
+  "Pause the changing word",
+  "Start a project",
+  "See the work",
+  "Let's talk",
+];
 
 function nav(page: Page): Locator {
   return page.getByRole("navigation", { name: "Main" });
@@ -163,8 +174,8 @@ test.describe("header on phones", () => {
     await page.goto("/");
     await menuButton(page).click();
     await expect(menuPanel(page)).toBeVisible();
-    // Below the open panel, on the page itself.
-    await page.mouse.click(195, 760);
+    // Below the open panel, in the gutter: clear of the hero's own links.
+    await page.mouse.click(6, 640);
     await expect(menuPanel(page)).toBeHidden();
     await expect(menuButton(page)).toHaveAttribute("aria-expanded", "false");
   });
@@ -306,7 +317,7 @@ test.describe("keyboard", () => {
     await page.setViewportSize({ width: 1440, height: 900 });
     await page.goto("/");
     const names: string[] = [];
-    for (let i = 0; i < 12; i += 1) {
+    for (let i = 0; i < 16; i += 1) {
       await page.keyboard.press("Tab");
       const ring = await focusedRing(page);
       expect(ring).not.toBeNull();
@@ -314,9 +325,9 @@ test.describe("keyboard", () => {
       names.push(ring.name);
       expect(ring.outline, ring.name).toBe("solid");
       expect(ring.width, ring.name).toBeGreaterThanOrEqual(3);
-      // Bar and footer are ink: white ring. The skip link sits on the ground: ink ring.
+      // Bar and footer are ink: white ring. The rest sits on the ground: ink ring.
       expect(ring.colour, ring.name).toBe(
-        ring.name === "Skip to content" ? ring.ink : WHITE,
+        ON_GROUND.includes(ring.name) && !ring.inBar ? ring.ink : WHITE,
       );
     }
     expect(names).toEqual([
@@ -324,6 +335,10 @@ test.describe("keyboard", () => {
       "Asif Zulfiqar",
       ...NAV_LABELS,
       "Start a project",
+      "Pause the changing word",
+      "Start a project",
+      "See the work",
+      "Let's talk",
       "hello@asifzulfiqar.xyz",
       "GitHub (opens in a new tab)",
       "LinkedIn (opens in a new tab)",
