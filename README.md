@@ -1,6 +1,6 @@
 # asifzulfiqar.xyz
 
-Personal portfolio of Asif Zulfiqar, a full-stack and voice-AI developer.
+Personal portfolio of Asif Zulfiqar, a full-stack developer.
 
 **Stack:** Next.js 16 (App Router), React 19, TypeScript (strict), Tailwind CSS v4, GSAP and Lenis,
 Vitest, Playwright and axe. Exact versions are pinned in `package.json`; the reasons are in

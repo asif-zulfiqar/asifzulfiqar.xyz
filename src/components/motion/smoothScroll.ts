@@ -1,37 +1,44 @@
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import Lenis from "lenis";
+import { sameDocumentHashTarget } from "@/lib/sameDocumentHash";
 
 /** GSAP's default lag smoothing, restored on teardown. */
 const DEFAULT_LAG_THRESHOLD = 500;
 const DEFAULT_LAG_ADJUSTED = 33;
 
-function isPlainPrimaryClick(event: MouseEvent): boolean {
-  return (
-    !event.defaultPrevented &&
-    event.button === 0 &&
-    !event.metaKey &&
-    !event.ctrlKey &&
-    !event.shiftKey &&
-    !event.altKey
-  );
-}
+/** Capture phase: runs before `next/link`, which skips its own navigation once `defaultPrevented` is set (ADR-019). */
+const CAPTURE = { capture: true } as const;
 
-/** Scrolls same-page `#hash` links with Lenis and moves focus to the target, like a native jump. */
+/**
+ * Scrolls same-page hash links (`#work` and `/#work` alike) with Lenis and
+ * moves focus to the target, like a native jump. Modified and middle clicks,
+ * new tabs and downloads are left to the browser.
+ */
 function handleAnchorClick(lenis: Lenis, event: MouseEvent): void {
-  if (!isPlainPrimaryClick(event) || !(event.target instanceof Element)) return;
-  const link = event.target.closest<HTMLAnchorElement>('a[href^="#"]');
-  if (link === null || link.hash.length < 2) return;
+  if (!(event.target instanceof Element)) return;
+  const link = event.target.closest("a[href]");
+  if (!(link instanceof HTMLAnchorElement)) return;
 
-  const target = document.getElementById(
-    decodeURIComponent(link.hash.slice(1)),
+  const id = sameDocumentHashTarget(
+    {
+      href: link.href,
+      target: link.target,
+      download: link.hasAttribute("download"),
+      button: event.button,
+      modified:
+        event.metaKey || event.ctrlKey || event.shiftKey || event.altKey,
+      defaultPrevented: event.defaultPrevented,
+    },
+    window.location.href,
   );
+  const target = id === null ? null : document.getElementById(id);
   if (target === null) return;
 
   event.preventDefault();
   lenis.scrollTo(target);
-  if (window.location.hash !== link.hash)
-    window.history.pushState(null, "", link.hash);
+  const hash = `#${encodeURIComponent(target.id)}`;
+  if (window.location.hash !== hash) window.history.pushState(null, "", hash);
   if (target.tabIndex < 0 && !target.hasAttribute("tabindex")) {
     target.setAttribute("tabindex", "-1");
   }
@@ -53,10 +60,10 @@ export function startSmoothScroll(): () => void {
   gsap.ticker.lagSmoothing(0);
 
   const onClick = (event: MouseEvent) => handleAnchorClick(lenis, event);
-  document.addEventListener("click", onClick);
+  document.addEventListener("click", onClick, CAPTURE);
 
   return () => {
-    document.removeEventListener("click", onClick);
+    document.removeEventListener("click", onClick, CAPTURE);
     gsap.ticker.remove(tick);
     gsap.ticker.lagSmoothing(DEFAULT_LAG_THRESHOLD, DEFAULT_LAG_ADJUSTED);
     stopScrollSync();

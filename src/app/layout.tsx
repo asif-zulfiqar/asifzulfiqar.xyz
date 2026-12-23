@@ -1,54 +1,46 @@
 import type { Metadata } from "next";
 import localFont from "next/font/local";
+import { SiteFooter } from "@/components/layout/SiteFooter";
 import { SiteHeader } from "@/components/layout/SiteHeader";
 import { SkipLink } from "@/components/layout/SkipLink";
 import { LenisProvider } from "@/components/motion/LenisProvider";
-import { THEME_INIT_SCRIPT } from "@/lib/theme";
+import { site } from "@/content/site";
 import "@/styles/globals.css";
 
-const bricolage = localFont({
-  src: "../assets/fonts/bricolage-grotesque-latin-wdth-normal.woff2",
-  weight: "200 800",
-  declarations: [{ prop: "font-stretch", value: "75% 100%" }],
-  variable: "--font-bricolage",
+const interTight = localFont({
+  src: "../assets/fonts/inter-tight-latin-wght-normal.woff2",
+  weight: "100 900",
+  variable: "--font-inter-tight",
   display: "swap",
 });
 
-const instrument = localFont({
-  src: "../assets/fonts/instrument-sans-latin-wght-normal.woff2",
-  weight: "400 700",
-  variable: "--font-instrument",
-  display: "swap",
-});
-
-const jetbrains = localFont({
-  src: "../assets/fonts/jetbrains-mono-latin-wght-normal.woff2",
-  weight: "100 800",
-  variable: "--font-jetbrains",
-  display: "swap",
-});
-
+// Image, icon and apple icon come from the files in src/app by name.
 export const metadata: Metadata = {
-  title: "Asif Zulfiqar",
-  description: "Portfolio of Asif Zulfiqar, full-stack and voice-AI developer.",
+  metadataBase: new URL(site.url),
+  title: { default: site.title, template: `%s | ${site.name}` },
+  description: site.description,
+  openGraph: {
+    type: "website",
+    url: "/",
+    siteName: site.name,
+    title: site.title,
+    description: site.description,
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: site.title,
+    description: site.description,
+  },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    // The head script sets data-theme before React hydrates (Next guide:
-    // "Preventing flash before hydration"), so <html> must accept the DOM value.
-    <html
-      lang="en"
-      suppressHydrationWarning
-      className={`${bricolage.variable} ${instrument.variable} ${jetbrains.variable} font-sans antialiased`}
-    >
-      <head>
-        <script dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }} />
-      </head>
+    <html lang="en" className={`${interTight.variable} font-sans antialiased`}>
       <body>
         <SkipLink />
         <SiteHeader />
         <LenisProvider>{children}</LenisProvider>
+        <SiteFooter />
       </body>
     </html>
   );

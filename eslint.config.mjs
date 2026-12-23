@@ -14,6 +14,8 @@ const eslintConfig = defineConfig([
   },
   // Override default ignores of eslint-config-next.
   globalIgnores([
+    // The approved design prototype: a reference, not project code.
+    "docs/reference/**",
     // Default ignores of eslint-config-next:
     ".next/**",
     "out/**",

@@ -41,16 +41,28 @@ vi.mock("lenis", () => ({
 
 const { startSmoothScroll } = await import("./smoothScroll");
 
-const documentListeners = new Set<unknown>();
+/** Keyed like the DOM: a listener is identified by type, function and capture flag. */
+const documentListeners = new Map<unknown, string>();
+
+function listenerKey(type: string, options: unknown): string {
+  const capture =
+    typeof options === "object" && options !== null && "capture" in options
+      ? Boolean(options.capture)
+      : Boolean(options);
+  return `${type}:${capture ? "capture" : "bubble"}`;
+}
 
 beforeEach(() => {
   ticker.callbacks.clear();
   lenisInstances.length = 0;
   documentListeners.clear();
   vi.stubGlobal("document", {
-    addEventListener: (_type: string, fn: unknown) => documentListeners.add(fn),
-    removeEventListener: (_type: string, fn: unknown) =>
-      documentListeners.delete(fn),
+    addEventListener: (type: string, fn: unknown, options?: unknown) =>
+      documentListeners.set(fn, listenerKey(type, options)),
+    removeEventListener: (type: string, fn: unknown, options?: unknown) => {
+      if (documentListeners.get(fn) === listenerKey(type, options))
+        documentListeners.delete(fn);
+    },
   });
 });
 
@@ -66,6 +78,12 @@ describe("startSmoothScroll", () => {
     tick?.(1.5);
     expect(lenisInstances[0]?.raf).toHaveBeenCalledWith(1500);
     expect(ticker.lagSmoothing).toHaveBeenCalledWith(0);
+    stop();
+  });
+
+  it("handles link clicks in the capture phase, before next/link", () => {
+    const stop = startSmoothScroll();
+    expect([...documentListeners.values()]).toEqual(["click:capture"]);
     stop();
   });
 
