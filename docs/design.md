@@ -34,6 +34,8 @@ Arnio `arnio`, sites `ground`, stack `night`, process `hot`, about `ground`, FAQ
 ## Keycaps
 Buttons and chips look like keycaps: 10 to 14 px radius and a hard edge under them (`keycap`
 utility, set `--key-edge`). Pressed or selected means down. Cards do not get this effect.
+Small keycaps (4 px edge) that name a tool, as in Services, are plain list items: no hover, no press,
+no pointer. They use the ground colour; only "Voice agents" is orange, like its key.
 No blurred shadow on elements that sit over the 3D canvas: it can paint black in some browsers.
 Large soft shadows are only for device frames inside project panels.
 

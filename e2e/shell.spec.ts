@@ -8,12 +8,20 @@ test.use({ launchOptions: { args: ["--disable-3d-apis"] } });
 const WCAG_TAGS = ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"];
 const NAV_LABELS = ["Services", "Work", "Stack", "About", "Questions"];
 const WHITE = "rgb(255, 255, 255)";
-const ON_GROUND = [
+const SERVICE_LINKS = [
+  "See Legacy Trivia",
+  "See Arnio",
+  "See the sites",
+  "Ask me about it",
+];
+/** Controls on a light ground, outside the bar and the footer. */
+const ON_LIGHT = [
   "Skip to content",
   "Pause the changing word",
   "Start a project",
   "See the work",
   "Let's talk",
+  ...SERVICE_LINKS,
 ];
 
 function nav(page: Page): Locator {
@@ -317,7 +325,7 @@ test.describe("keyboard", () => {
     await page.setViewportSize({ width: 1440, height: 900 });
     await page.goto("/");
     const names: string[] = [];
-    for (let i = 0; i < 16; i += 1) {
+    for (let i = 0; i < 20; i += 1) {
       await page.keyboard.press("Tab");
       const ring = await focusedRing(page);
       expect(ring).not.toBeNull();
@@ -325,9 +333,9 @@ test.describe("keyboard", () => {
       names.push(ring.name);
       expect(ring.outline, ring.name).toBe("solid");
       expect(ring.width, ring.name).toBeGreaterThanOrEqual(3);
-      // Bar and footer are ink: white ring. The rest sits on the ground: ink ring.
+      // Bar and footer are ink: white ring. The rest is on a light ground: ink ring.
       expect(ring.colour, ring.name).toBe(
-        ON_GROUND.includes(ring.name) && !ring.inBar ? ring.ink : WHITE,
+        ON_LIGHT.includes(ring.name) && !ring.inBar ? ring.ink : WHITE,
       );
     }
     expect(names).toEqual([
@@ -339,6 +347,7 @@ test.describe("keyboard", () => {
       "Start a project",
       "See the work",
       "Let's talk",
+      ...SERVICE_LINKS,
       "hello@asifzulfiqar.xyz",
       "GitHub (opens in a new tab)",
       "LinkedIn (opens in a new tab)",

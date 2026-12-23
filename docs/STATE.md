@@ -1,7 +1,7 @@
 # State (replace this file at the end of every task)
 
-- **Last updated:** 2026-12-24, after K02 and the keyboard performance pass.
-- **Next task:** K03 (services section); its spec is not written yet.
+- **Last updated:** 2026-12-24, after K03 (services section).
+- **Next task:** K04 (work section); its spec is not written yet.
 
 ## What exists
 - Shell from K01: `SkipLink`, `SiteHeader`, `MobileMenu`, `SiteFooter`, metadata, Lenis.
@@ -17,17 +17,24 @@
 - A section shows the keyboard with `data-keyboard="hero" | "stack" | "contact"` and no ground. All
   others need an opaque ground and `relative z-1`. `peer-data-[status=live]:` tells a section that
   the keyboard is running; the stack uses it to keep its night ground without one.
-- `jumpToSection(id)` in `src/components/motion/sectionJump.ts` scrolls with Lenis or natively.
-- `services`, `work`, `stack`, `about`, `faq`, `contact` are still empty sections.
+- `jumpToSection(id)` in `src/components/motion/sectionJump.ts` scrolls with Lenis or natively. It first
+  tells Lenis the real position, because Lenis hears of a native scroll one event late.
+- Services (`src/components/services/`, copy in `src/content/services.ts`): Server Components, no motion.
+  Its link targets are one map, `targets`: Legacy Trivia, Arnio and the sites point at `#work` until K04
+  and K09 give them their own.
+- `KeycapList` (`src/components/ui/`): small static keycaps that name tools. A key that is `hot` in
+  `keyRows` is orange. Reuse it in later sections.
+- `work`, `stack`, `about`, `faq`, `contact` are still empty sections.
 - `setGroup` on the keyboard handle is not wired yet: the stack task needs it.
-- Initial JS for `/`: 145.6 kB gzip. three.js and the engine: 135.7 kB, GSAP and Lenis: 50.4 kB,
+- Initial JS for `/`: 146.1 kB gzip. three.js and the engine: 135.7 kB, GSAP and Lenis: 50.4 kB,
   both loaded after hydration.
 
 ## Known issues
-- Intel HD 5500, 1440 x 900, while the keyboard moves: about 42 fps (target 50) at the lowest quality
-  step. Antialiasing is what is left: 57 fps without it. It is fixed when the canvas is created and
-  changes the look, so it is the owner's decision.
+- Accepted by the owner: antialiasing stays on, so the oldest laptop (Intel HD 5500, 1440 x 900) runs
+  at about 42 fps while the keyboard moves, at the lowest quality step. Do not reopen this.
 - The quality steps start after the first moment of rest, so a pointer that never stops delays them.
+- The e2e test "is live, hidden from assistive tech" can pass its 90 s limit on the owner's laptop, where
+  3D is drawn in software. It did so before K03 too, and passes on a retry (CI allows two).
 - Lighthouse has not been run yet.
 - Vitest fails from a lowercase `d:\` working directory. Run it from `D:\`.
 - Under reduced motion, header links are handled by Next, which scrolls but does not move focus to

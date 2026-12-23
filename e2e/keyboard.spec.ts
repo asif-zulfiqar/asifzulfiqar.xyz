@@ -103,7 +103,8 @@ test.describe("keyboard", () => {
     await page.emulateMedia({ reducedMotion: "reduce" });
     await page.goto("/");
     await live(page);
-    const at = { x: 533, y: 355 };
+    // The middle of the key: its back edge belongs to the key behind it.
+    const at = { x: 533, y: 372 };
     await expect(async () => {
       await page.mouse.move(at.x - 1, at.y);
       await page.mouse.move(at.x, at.y);

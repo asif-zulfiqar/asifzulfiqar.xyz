@@ -2,7 +2,7 @@
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;');
 const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
 document.documentElement.classList.add('js');
-$('#sv').innerHTML=C.services.map(([t,w,g,l,h])=>`<li class="r" data-p><h3>${t}</h3><div class="d"><p>${w}</p><p class="get"><b>What you get</b>${g}</p><a href="${h}">${l}</a></div></li>`).join('');
+$('#sv').innerHTML=C.services.map(([t,w,g,l,h,k])=>`<li class="r" data-p><div><h3>${t}</h3><ul class="kc" aria-label="Built with">${k.map(x=>`<li${x==='Voice agents'?' class="o"':''}>${x}</li>`).join('')}</ul></div><div class="d"><p>${w}</p><p class="get"><b>What you get</b>${g}</p><a href="${h}">${l}</a></div></li>`).join('');
 $('#stl').innerHTML=C.sites.map(([n,d,w,i,u,c,m])=>`<article class="st" data-p><div class="fr" style="--c:${c}"><img loading="lazy" src="../../../public/work/${i}.webp" alt="${n} home page">${m?`<div class="ph"><div><img loading="lazy" src="../../../public/work/${m}.webp" alt="${n} on a phone"></div></div>`:''}</div><div><h3>${n}</h3><p>${d}</p><p class="w">${w}</p><a href="${u}" target="_blank" rel="noopener">Visit the site</a></div></article>`).join('');
 $('#gr').innerHTML=C.stack.map(([n,d,,l],i)=>`<div class="grp${i?'':' on'}"><h3>${n}</h3><p>${d}</p><ul>${l.map(([a,b])=>`<li><b>${a}</b><span>${b}</span></li>`).join('')}</ul></div>`).join('');
 $('#dots').innerHTML=C.stack.map(()=>'<i></i>').join('');
