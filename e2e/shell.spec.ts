@@ -14,6 +14,10 @@ const SERVICE_LINKS = [
   "See the sites",
   "Ask me about it",
 ];
+const SCREEN_BUTTONS = ["Inbox", "Analytics", "Campaigns", "Admin"];
+const SITE_LINKS = ["Ultra Fit Mealz", "Xtreme Fence", "Wappr"].map(
+  (name) => `Visit the site ${name} (opens in a new tab)`,
+);
 /** Controls on a light ground, outside the bar and the footer. */
 const ON_LIGHT = [
   "Skip to content",
@@ -22,6 +26,7 @@ const ON_LIGHT = [
   "See the work",
   "Let's talk",
   ...SERVICE_LINKS,
+  ...SITE_LINKS,
 ];
 
 function nav(page: Page): Locator {
@@ -325,7 +330,7 @@ test.describe("keyboard", () => {
     await page.setViewportSize({ width: 1440, height: 900 });
     await page.goto("/");
     const names: string[] = [];
-    for (let i = 0; i < 20; i += 1) {
+    for (let i = 0; i < 28; i += 1) {
       await page.keyboard.press("Tab");
       const ring = await focusedRing(page);
       expect(ring).not.toBeNull();
@@ -333,7 +338,7 @@ test.describe("keyboard", () => {
       names.push(ring.name);
       expect(ring.outline, ring.name).toBe("solid");
       expect(ring.width, ring.name).toBeGreaterThanOrEqual(3);
-      // Bar and footer are ink: white ring. The rest is on a light ground: ink ring.
+      // Bar, footer and product panels are dark: white ring. The rest is on a light ground: ink ring.
       expect(ring.colour, ring.name).toBe(
         ON_LIGHT.includes(ring.name) && !ring.inBar ? ring.ink : WHITE,
       );
@@ -348,6 +353,9 @@ test.describe("keyboard", () => {
       "See the work",
       "Let's talk",
       ...SERVICE_LINKS,
+      "Visit pairpel.com (opens in a new tab)",
+      ...SCREEN_BUTTONS,
+      ...SITE_LINKS,
       "hello@asifzulfiqar.xyz",
       "GitHub (opens in a new tab)",
       "LinkedIn (opens in a new tab)",

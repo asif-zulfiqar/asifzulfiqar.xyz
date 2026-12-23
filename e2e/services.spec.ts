@@ -11,7 +11,7 @@ const SERVICES = [
     result: /Accounts, database, admin area/,
     keys: ["Next.js", "TypeScript", "Node.js", "MongoDB"],
     link: "See Legacy Trivia",
-    target: "work",
+    target: "work-legacy-trivia",
   },
   {
     name: "Dashboard or CRM",
@@ -19,7 +19,7 @@ const SERVICES = [
     result: /Tables, charts, filters/,
     keys: ["React", "Zustand", "Tailwind", "Socket.io"],
     link: "See Arnio",
-    target: "work",
+    target: "work-arnio",
   },
   {
     name: "Business website",
@@ -27,7 +27,7 @@ const SERVICES = [
     result: /A fast site in Next\.js/,
     keys: ["Next.js", "Tailwind", "WordPress", "Elementor"],
     link: "See the sites",
-    target: "work",
+    target: "work-sites",
   },
   {
     name: "Voice or chat agent",
@@ -96,14 +96,23 @@ test("links land on their targets", async ({ page }) => {
         el.click();
       });
     await expect(page).toHaveURL(new RegExp(`#${target}$`));
-    // It rests under the header bar (scroll-padding-top is 72 px).
+    const goal = page.locator(`#${target}`);
+    // It rests under the header bar (scroll-padding-top is 72 px). A pinned
+    // panel fills the window instead: its stage has room for the bar.
+    const pinned = await goal.evaluate(
+      (el: HTMLElement) =>
+        el.offsetHeight > window.innerHeight * 2.5 && el.matches("article"),
+    );
     await expect
-      .poll(() =>
-        page
-          .locator(`section#${target}`)
-          .evaluate((el) => Math.abs(el.getBoundingClientRect().top - 72)),
-      )
-      .toBeLessThanOrEqual(2);
+      .poll(() => goal.evaluate((el) => el.getBoundingClientRect().top))
+      .toBeCloseTo(pinned ? 0 : 72, -0.5);
+    if (target !== "contact") {
+      const name = await goal.getByRole("heading").first().boundingBox();
+      expect(name?.y).toBeGreaterThan(72);
+      await expect(goal.getByRole("heading").first()).toBeInViewport({
+        ratio: 1,
+      });
+    }
   }
 });
 

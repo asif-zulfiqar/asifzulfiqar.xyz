@@ -10,7 +10,7 @@ arnio:[['chat','Inbox','Every customer conversation in one list, with replies ar
 sites:[
 ['Ultra Fit Mealz','A meal prep company near Toronto. The page answers the questions people have before a first order: what is in it, where it is delivered and what it costs to try.','WordPress, Elementor','ufm','https://ultrafitmealz.com','#3a2418','ufm-m'],
 ['Xtreme Fence','A fence installer in South Florida. Services, areas served and financing are one click away, and the quote button stays in reach.','WordPress','fence','https://xtremefencefl.com','#4fae2a'],
-['Wappr','A startup selling mobile apps by subscription. One offer in large type, then how it works, then the form.','Next.js landing page','wappr','https://wappr-landing-page.vercel.app','#1b5cf0','wappr-m']],
+['Wappr','A startup selling mobile apps by subscription. One offer in large type, then how it works, then the form.','Next.js landing page','wappr','https://wappr-landing-page.vercel.app','#1b5cf0']],
 stack:[
 ['Front end','What people see and touch. Fast on a phone, clear on a big screen.',['Next.js','React','TypeScript','Tailwind','Zustand'],[['Next.js','Pages load quickly and show up in search'],['React','Screens that update without a reload'],['TypeScript','Mistakes caught before your users find them'],['Tailwind','One consistent look across every page'],['Zustand','Keeps complex screens in order']]],
 ['Back end','Where your data lives and the rules are enforced.',['Node.js','Express','MongoDB','MySQL','Socket.io'],[['Node.js','Runs the server'],['Express','The API your site and apps talk to'],['MongoDB','Flexible data that changes shape as you grow'],['MySQL','Structured data such as orders and invoices'],['Socket.io','Live chat, typing and notifications']]],

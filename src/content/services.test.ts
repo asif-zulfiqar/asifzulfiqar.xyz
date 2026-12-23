@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import { keyRows } from "./keys";
 import { serviceList } from "./services";
 import { sectionIds } from "./site";
+import { arnio, sites, trivia } from "./work";
 
 describe("services", () => {
   it("are the four approved ones, with WordPress never first", () => {
@@ -23,9 +24,10 @@ describe("services", () => {
   });
 
   it("link to sections that exist", () => {
+    const ids = [...sectionIds, trivia.id, arnio.id, sites.id];
     for (const { link } of serviceList) {
       expect(link.href).toMatch(/^#/);
-      expect(sectionIds).toContain(link.href.slice(1));
+      expect(ids).toContain(link.href.slice(1));
     }
   });
 });

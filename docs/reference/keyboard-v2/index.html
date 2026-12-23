@@ -55,7 +55,7 @@ nav a{text-decoration:none;padding:0 14px;min-height:40px;display:flex;align-ite
 .serv .d{display:grid;gap:18px;align-content:start}.serv .d p:first-child{font-size:20px;line-height:1.34;letter-spacing:-.01em}
 .serv .get{color:var(--mute);font-size:16px}.serv .get b{color:var(--ink);display:block}
 .serv .d a{font-weight:700;text-underline-offset:5px;text-decoration-thickness:2px;text-decoration-color:var(--hot);min-height:44px;display:inline-flex;align-items:center}
-.kc{display:flex;flex-wrap:wrap;gap:9px;margin-top:clamp(20px,2.2vw,34px)}.kc li{background:var(--bg);border-radius:9px;box-shadow:0 4px 0 #b7babf;padding:8px 14px 9px;font-size:15px;font-weight:600;line-height:1.25}.kc .o{background:var(--hot);color:#170600;box-shadow:0 4px 0 #b52d04}
+.kc{display:flex;flex-wrap:wrap;gap:9px;margin-top:clamp(20px,2.2vw,34px)}.ti .kc{margin-top:20px}.kc li{color:var(--ink);background:var(--bg);border-radius:9px;box-shadow:0 4px 0 #b7babf;padding:8px 14px 9px;font-size:15px;font-weight:600;line-height:1.25}.kc .o{background:var(--hot);color:#170600;box-shadow:0 4px 0 #b52d04}
 @media(max-width:800px){.serv li.r{grid-template-columns:1fr}}
 </style>
 <section class="sec serv" id="services"><div class="sh"><h2 class="big" >What you can hire me for</h2><p class="lead">Pick the thing you need. Each one comes finished: designed for phones first, tested, launched, and handed over so you can run it.</p></div>
@@ -83,13 +83,13 @@ nav a{text-decoration:none;padding:0 14px;min-height:40px;display:flex;align-ite
 </style>
 <section class="sec wh" id="work"><h2 class="big" >Selected work</h2><p class="lead">Two products and three business sites. For each one: what was needed, what I built, and which part was mine.</p></section>
 
-<article class="pj" data-p style="--c:#5a07e0;--t:#fff"><div class="pin"><div class="ti"><h3>Legacy Trivia</h3><p class="one">A timed trivia game on the web, with sign-in, a waitlist and scores checked on the server.</p>
-<dl><div><dt>What was needed</dt><dd>A public site and a secure game server around a game built by another developer.</dd></div><div><dt>What I built</dt><dd>Landing page, accounts, onboarding, leaderboard, admin approval and the server that runs every round.</dd></div><div><dt>Built with</dt><dd>Next.js, React, TypeScript, Node.js, Express, MongoDB</dd></div></dl>
+<article class="pj" data-p style="--c:#5a07e0;--t:#fff"><div class="pin"><div class="ti"><h3>Legacy Trivia</h3><p class="one">A timed trivia game on the web, with sign-in, a waitlist and scores checked on the server. Live as Pairpel.</p>
+<dl><div><dt>What was needed</dt><dd>A public site and a secure game server around a game built by another developer.</dd></div><div><dt>What I built</dt><dd>Landing page, accounts, onboarding, leaderboard, admin approval and the server that runs every round.</dd></div></dl><ul class="kc" aria-label="Built with"><li>Next.js</li><li>React</li><li>TypeScript</li><li>Node.js</li><li>Express</li><li>MongoDB</li></ul>
 <div class="ac"><a class="btn" href="#case-legacy-trivia">Read the case study</a><a class="btn alt" href="https://pairpel.com" target="_blank" rel="noopener">Visit pairpel.com</a></div></div>
-<div class="stg"><div><div class="br"><span class="u">Landing page</span><div class="v"><img class="scr" src="../../../public/work/lt-home.webp" alt="Legacy Trivia landing page, scrolling from the starry mountain hero to the gameplay sections"></div></div></div><div class="ph"><div><img class="scr" src="../../../public/work/lt-m-home.webp" alt="The same page on a phone"></div></div></div></div></article>
+<div class="stg"><div><div class="br"><span class="u">Landing page</span><div class="v"><img class="scr" src="../../../public/work/lt-home.webp" alt="The live Pairpel site, home of Legacy Trivia, from the sunset hero to the How to play section"></div></div></div><div class="ph"><div><img class="scr" src="../../../public/work/lt-m-home.webp" alt="The same page on a phone"></div></div></div></div></article>
 
 <article class="pj" data-p id="arn" style="--c:#0b3fe0;--t:#fff"><div class="pin"><div class="ti"><h3>Arnio</h3><p class="one">One place for a business to text its customers, run campaigns and see what sold.</p>
-<dl><div><dt>What was needed</dt><dd>A Figma design turned into a full product interface.</dd></div><div><dt>What I built</dt><dd>The front end: live inbox, campaign builder, analytics, contacts, team roles and the admin area.</dd></div><div><dt>Built with</dt><dd>Next.js, React, Tailwind, Socket.io, TanStack Query, Zustand, Recharts</dd></div></dl>
+<dl><div><dt>What was needed</dt><dd>A Figma design turned into a full product interface.</dd></div><div><dt>What I built</dt><dd>The front end: live inbox, campaign builder, analytics, contacts, team roles and the admin area.</dd></div></dl><ul class="kc" aria-label="Built with"><li>Next.js</li><li>React</li><li>Tailwind</li><li>Zustand</li><li>Socket.io</li><li>Recharts</li></ul>
 <div class="ac"><a class="btn" href="#case-arnio">Read the case study</a></div></div>
 <div class="stg"><div><div class="br"><span class="u">Dashboard</span><div class="v sw" id="sw"></div></div><div class="tabs" id="tabs"></div><p class="cap" id="cap" aria-live="polite"></p><p class="demo">Screens show demo data.</p></div></div></div></article>
 
@@ -103,7 +103,7 @@ nav a{text-decoration:none;padding:0 14px;min-height:40px;display:flex;align-ite
 .st p{max-width:26em}.st .w{color:var(--mute);font-size:15px;margin-top:12px}.st a{font-weight:700;display:inline-flex;min-height:44px;align-items:center;margin-top:8px;text-underline-offset:5px;text-decoration-color:var(--hot);text-decoration-thickness:2px}
 @media(max-width:800px){.st,.st:nth-of-type(even){grid-template-columns:1fr}.st:nth-of-type(even) .fr{order:0}}
 </style>
-<section class="sec sites" id="sites"><h2 class="big" >Sites that bring in enquiries</h2><p class="lead">Local businesses and startups need a page that explains the offer fast and makes the next step obvious.</p><div id="stl"></div></section>
+<section class="sec sites" id="sites"><h2 class="big" >Sites for real businesses</h2><p class="lead">Local businesses and startups need a page that explains the offer fast and makes the next step obvious.</p><div id="stl"></div></section>
 
 <style>
 .stack{position:relative;z-index:1;height:520vh;color:#fff}.stack .hold{position:sticky;top:0;height:100svh;padding:90px var(--pad) 40px;pointer-events:none}

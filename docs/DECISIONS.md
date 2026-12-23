@@ -87,3 +87,8 @@ on frames where something moved.
 1024 shadow map. The median of 30 moving frames must be over 20 ms and 15% over the frame time of the page
 without drawing, which is measured at the first rest, so a 30 Hz screen or a power saver is left alone.
 The level is kept for the visit. Never going up means it cannot flip back and forth.
+
+**ADR-028 CSS decides whether a panel is pinned.** The `pinned` variant in `globals.css` includes
+`scripting: enabled`, so the page has its final height at the first paint, with or without JavaScript, and
+nothing shifts when GSAP arrives. `usePinned` repeats the condition for JavaScript and a test compares the
+two. A browser that does not know `scripting` gets the unpinned version in both.

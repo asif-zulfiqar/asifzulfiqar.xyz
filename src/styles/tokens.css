@@ -39,6 +39,11 @@
   --fence: #4fae2a;
   --wappr: #1b5cf0;
 
+  /* Browser and phone frames around project screens */
+  --device: #0c0c0e;
+  --shadow-frame: color-mix(in srgb, black 45%, transparent);
+  --shadow-phone: color-mix(in srgb, black 60%, transparent);
+
   /* Hairlines */
   --line: color-mix(in srgb, var(--ink) 15%, transparent);
   --line-on-dark: color-mix(in srgb, var(--white) 22%, transparent);

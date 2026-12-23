@@ -10,7 +10,7 @@ const hotKeys = new Set(
 type KeycapListProps = {
   /** Accessible name of the list. */
   label: string;
-  /** Key labels from `keyRows`. A key that is orange there is orange here. */
+  /** Tool names. A key that is orange on the keyboard is orange here. */
   keys: readonly string[];
 };
 

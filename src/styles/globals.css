@@ -2,6 +2,12 @@
 @import "./tokens.css";
 @import "lenis/dist/lenis.css";
 
+/*
+ * When a product panel in the work section is pinned. `PINNED_QUERY` in
+ * usePinned.ts is the same condition for JavaScript; a test compares them.
+ */
+@custom-variant pinned (@media (min-width: 901px) and (min-height: 640px) and (prefers-reduced-motion: no-preference) and (scripting: enabled));
+
 /* Only the tokens exist as colours: Tailwind's default palette is cleared. */
 @theme inline {
   --color-*: initial;
@@ -22,6 +28,7 @@
   --color-ufm: var(--ufm);
   --color-fence: var(--fence);
   --color-wappr: var(--wappr);
+  --color-device: var(--device);
   --color-line: var(--line);
   --color-line-on-dark: var(--line-on-dark);
 

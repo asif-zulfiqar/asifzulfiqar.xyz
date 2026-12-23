@@ -1,4 +1,5 @@
 import type { SectionId, SiteLink } from "./site";
+import { arnio, sites, trivia } from "./work";
 
 /** Copy for the services section. */
 
@@ -12,15 +13,18 @@ export type Service = {
 };
 
 /**
- * Where each service link goes. The first three point at the work section
- * until the case studies (K09) and the sites (K04) have their own targets.
+ * Where each service link goes. The two products point at their panels until
+ * their case study pages exist.
  */
 const targets = {
-  trivia: "#work",
-  arnio: "#work",
-  sites: "#work",
+  trivia: `#${trivia.id}`,
+  arnio: `#${arnio.id}`,
+  sites: `#${sites.id}`,
   contact: "#contact",
-} as const satisfies Record<string, `#${SectionId}`>;
+} as const satisfies Record<
+  string,
+  `#${SectionId | typeof trivia.id | typeof arnio.id | typeof sites.id}`
+>;
 
 export const services = {
   heading: "What you can hire me for",

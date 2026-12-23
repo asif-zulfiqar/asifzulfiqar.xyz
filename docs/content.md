@@ -12,8 +12,8 @@ Owner still has to confirm the process steps and the FAQ answers. Build with the
 - **Focus: MERN and Next.js.** Lead with web apps, dashboards and voice agents. WordPress is a
   second service: keep it visible, never first, and never in the page title or description.
 - hello@asifzulfiqar.xyz, github.com/asif-zulfiqar, linkedin.com/in/asif-zulfiqar
-- **Legacy Trivia** (pairpel.com): he built the landing page, front end and back end. Another
-  developer built the Unity game. Always say so.
+- **Legacy Trivia** (live at pairpel.com under the name Pairpel): he built the landing page, front
+  end and back end. Another developer built the Unity game. Always say so.
 - **Arnio**: he built the front end from a Figma design. Screens show demo data and say so.
   The owner approved showing them (`public/work/ar-*.webp`).
 - **Ultra Fit Mealz** (WordPress, Elementor), **Xtreme Fence** (WordPress), **Wappr** (Next.js).

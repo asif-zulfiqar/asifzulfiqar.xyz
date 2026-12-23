@@ -1,6 +1,7 @@
 import { Hero } from "@/components/hero/Hero";
 import { KeyboardCanvas } from "@/components/keyboard/KeyboardCanvas";
 import { Services } from "@/components/services/Services";
+import { Work } from "@/components/work/Work";
 
 export default function HomePage() {
   return (
@@ -9,8 +10,8 @@ export default function HomePage() {
       <KeyboardCanvas />
       <Hero />
       <Services />
-      {/* Empty targets for the navigation; K04 to K08 fill them. */}
-      <section id="work" className="relative z-1 min-h-svh bg-ink" />
+      <Work />
+      {/* Empty targets for the navigation; later tasks fill them. */}
       {/* Night until the live canvas draws the same colour behind it. */}
       <section
         id="stack"

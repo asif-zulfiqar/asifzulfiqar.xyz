@@ -1,4 +1,5 @@
-type Scroller = (target: HTMLElement) => void;
+/** Scrolls to an element, or to a distance from the top of the page. */
+type Scroller = (target: HTMLElement | number) => void;
 
 let smoothScroller: Scroller | null = null;
 
@@ -24,6 +25,12 @@ export function jumpToElement(target: HTMLElement): void {
     target.setAttribute("tabindex", "-1");
   }
   target.focus({ preventScroll: true });
+}
+
+/** Scrolls to a distance from the top of the page. Focus and hash stay. */
+export function scrollToPosition(top: number): void {
+  if (smoothScroller === null) window.scrollTo({ top });
+  else smoothScroller(top);
 }
 
 export function jumpToSection(id: string): void {
