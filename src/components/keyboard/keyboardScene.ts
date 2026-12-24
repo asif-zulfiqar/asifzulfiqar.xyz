@@ -19,8 +19,14 @@ import {
   type Key,
   type KeyboardColours,
 } from "./keyboardModel";
-import { poseFor, type KeyboardStage, type Pose } from "./keyboardPose";
+import {
+  poseFor,
+  SWAY_REACH,
+  type KeyboardStage,
+  type Pose,
+} from "./keyboardPose";
 import { runInSlices, warmUpShaders, type Environment } from "./keyboardWarmUp";
+import { stackLeans, stackPoses, type Room } from "./stackPose";
 
 export type KeyboardOptions = {
   colours: KeyboardColours;
@@ -40,6 +46,8 @@ export type KeyboardHandle = {
   readonly ready: Promise<boolean>;
   setStage(stage: KeyboardStage): void;
   setGroup(group: number): void;
+  /** Free space on the stack stage in viewport pixels, or null if unknown. */
+  setRoom(room: Room | null): void;
   setHeroProgress(progress: number): void;
   /** Pause drawing while an opaque section covers the canvas. */
   setVisible(visible: boolean): void;
@@ -108,6 +116,8 @@ export function createKeyboard(
 
   let stage: KeyboardStage = "hero";
   let group = 0;
+  let room: Room | null = null;
+  let stackTargets = stackPoses(1, 1, null);
   let heroProgress = 0;
   let visible = true;
   let pose: Pose | null = null;
@@ -123,8 +133,28 @@ export function createKeyboard(
   let aimed = true;
   const raycaster = new Raycaster();
 
-  const target = () =>
-    poseFor({ stage, aspect: camera.aspect, heroProgress, group });
+  const target = (): Pose =>
+    (stage === "stack" ? stackTargets[group] : undefined) ??
+    poseFor({
+      stage: stage === "contact" ? "contact" : "hero",
+      aspect: camera.aspect,
+      heroProgress,
+    });
+
+  const placeOnStack = () => {
+    const { clientWidth: width, clientHeight: height, offsetTop } = canvas;
+    if (width === 0 || height === 0) return;
+    stackTargets = stackPoses(
+      width,
+      height,
+      // The canvas starts above the screen (ADR-023).
+      room && {
+        ...room,
+        top: room.top - offsetTop,
+        bottom: room.bottom - offsetTop,
+      },
+    );
+  };
 
   const labelAt = (point: Vector2): string | null => {
     raycaster.setFromCamera(point, camera);
@@ -158,7 +188,9 @@ export function createKeyboard(
     }
     if (!moved) return false;
     aimed = true;
-    const reach = reducedMotion ? 0 : 0.16;
+    const still =
+      reducedMotion || (stage === "stack" && !stackLeans(canvas.clientWidth));
+    const reach = still ? 0 : SWAY_REACH;
     root.position.set(pose.x, pose.y, pose.z);
     root.scale.setScalar(pose.scale);
     root.rotation.set(
@@ -257,6 +289,7 @@ export function createKeyboard(
     renderer.setSize(width, height, false);
     camera.aspect = width / height;
     camera.updateProjectionMatrix();
+    placeOnStack();
     wake();
   };
 
@@ -361,6 +394,18 @@ export function createKeyboard(
     setGroup(next) {
       if (next === group) return;
       group = next;
+      wake();
+    },
+    setRoom(next) {
+      if (
+        next?.top === room?.top &&
+        next?.right === room?.right &&
+        next?.bottom === room?.bottom
+      ) {
+        return;
+      }
+      room = next;
+      placeOnStack();
       wake();
     },
     setHeroProgress(next) {

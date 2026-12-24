@@ -26,8 +26,8 @@ const [font, css] = await Promise.all([
 ]);
 const tokens = parseCustomPropertyBlocks(css).get(":root") ?? {};
 
-/** A missing colour must stop the build, not give a blank image. */
-function colour(name: string): string {
+/** A missing token must stop the build, not give a blank image. */
+function token(name: string): string {
   const value = tokens[name];
   if (value === undefined) throw new Error(`Missing token ${name}`);
   return value;
@@ -57,8 +57,8 @@ export default async function ShareImage({
         flexDirection: "column",
         justifyContent: "space-between",
         padding: MARGIN,
-        background: colour(`--${study.ground}`),
-        color: colour("--white"),
+        background: token(`--${study.ground}`),
+        color: token("--white"),
         fontFamily: FONT,
       }}
     >
@@ -67,7 +67,7 @@ export default async function ShareImage({
         style={{
           fontSize: nameSize,
           lineHeight: 0.9,
-          letterSpacing: "-0.052em",
+          letterSpacing: token("--type-tracking"),
         }}
       >
         {study.name}

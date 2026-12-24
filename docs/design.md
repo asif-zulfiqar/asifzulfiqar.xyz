@@ -19,6 +19,7 @@ in between. Weight 600 for headings, 500 for FAQ answers, 400 for body. Sentence
 | `text-lead` | The one sentence beside or under a heading |
 | `text-body`, `text-small` | Everything else |
 
+Large type is set at -0.02em, no tighter: letters must not touch ("Arnio" was read as "Amio").
 The hero word and the footer name are sized to the page width. No condensed or stretched type,
 no all caps, no small label above headings, no coloured words inside a heading.
 
@@ -46,11 +47,12 @@ sections are transparent and let it show:
 | Stage | What it does |
 |---|---|
 | `hero` | Keys drop in once. Tilts with the pointer. Keys press when the hero word changes. |
-| `stack` | Night ground. The active row lifts and stays lit, the rest dim. |
+| `stack` | Night ground. The active row lifts and stays lit, the rest dim. Rows answer to scroll, buttons, keys and list items. |
 | `contact` | Close-up of the "Let's talk" key. It presses as the form is filled in. |
 
-Poses are in `keyboardPose.ts`. If WebGL is missing, the hero shows `public/keyboard/poster.webp`
-and the other two stages show their plain ground.
+Poses are in `keyboardPose.ts` and `stackPose.ts`. If WebGL is missing, the hero shows
+`public/keyboard/poster.webp`, the stack shows the keys of the current group as large still keycaps, and
+contact shows its plain ground.
 
 ## Layout
 Content runs to the `gutter` on both sides, with no centred narrow column. Section padding is

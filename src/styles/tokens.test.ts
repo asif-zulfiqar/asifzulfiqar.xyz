@@ -33,6 +33,9 @@ const TEXT_PAIRS: readonly (readonly [text: string, ground: string])[] = [
   ["--white", "--trivia"],
   ["--white", "--arnio"],
   ["--white", "--device"],
+  ["--white", "--key-dark"],
+  ["--ink", "--key-light"],
+  ["--ink", "--key-mid"],
 ];
 
 describe("tokens.css", () => {

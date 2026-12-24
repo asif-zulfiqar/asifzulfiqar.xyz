@@ -5,8 +5,8 @@ const FOOTER_LINK =
 
 /**
  * Ink footer: contact links, then the name sized to the content width in CSS.
- * Its font size is `100cqi / 4.82`: "Asif Zulfiqar" is 4.747em wide in
- * Inter Tight 600 with -0.052em tracking (measured in Chromium), divided by
+ * Its font size is `100cqi / 5.24`: "Asif Zulfiqar" is 5.163em wide in
+ * Inter Tight 600 with `tracking-large` (measured in Chromium), divided by
  * 0.985, the safety margin the reference uses.
  */
 export function SiteFooter() {
@@ -40,7 +40,7 @@ export function SiteFooter() {
       <div className="@container">
         <span
           aria-hidden="true"
-          className="block text-[length:calc(100cqi/4.82)] leading-[0.86] font-semibold tracking-[-0.052em] whitespace-nowrap"
+          className="block text-[length:calc(100cqi/5.24)] leading-[0.86] font-semibold tracking-large whitespace-nowrap"
         >
           {site.name}
         </span>

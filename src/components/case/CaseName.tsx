@@ -19,7 +19,7 @@ export function CaseName({ study, as: Tag }: CaseNameProps) {
     <span className="@container block">
       <Tag
         style={style}
-        className={`block leading-[0.86] font-semibold tracking-[-0.052em] whitespace-nowrap ${
+        className={`block leading-[0.86] font-semibold tracking-large whitespace-nowrap ${
           Tag === "h1"
             ? "text-[length:min(calc(100cqi/var(--name-width)),38svh)]"
             : "text-[length:min(calc(100cqi/var(--name-width)),44svh)]"

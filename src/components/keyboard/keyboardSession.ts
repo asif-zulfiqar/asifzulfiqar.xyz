@@ -1,5 +1,5 @@
 import { readColourTokens } from "@/lib/cssTokens";
-import { connectKeyboard } from "./keyboardControl";
+import { connectKeyboard, reportStackKey } from "./keyboardControl";
 import { controlKeyboard } from "./keyboardController";
 import type { createKeyboard, KeyboardOptions } from "./keyboardScene";
 
@@ -101,7 +101,7 @@ function mountKeyboard(
   }
 
   const disconnect = connectKeyboard(handle);
-  const release = controlKeyboard(host, handle);
+  const release = controlKeyboard(host, handle, reportStackKey);
   let isLost = false;
   const lost = (event: Event) => {
     isLost = true;

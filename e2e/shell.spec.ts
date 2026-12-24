@@ -15,6 +15,7 @@ const SERVICE_LINKS = [
   "Ask me about it",
 ];
 const SCREEN_BUTTONS = ["Inbox", "Analytics", "Campaigns", "Admin"];
+const STACK_BUTTONS = ["Front end", "Back end", "Voice", "Websites"];
 const SITE_LINKS = ["Ultra Fit Mealz", "Xtreme Fence", "Wappr"].map(
   (name) => `Visit the site ${name} (opens in a new tab)`,
 );
@@ -41,9 +42,10 @@ function menuPanel(page: Page): Locator {
 
 /**
  * Waits until a section rests just under the bar (scroll-padding-top is
- * 4.5rem, 72 px), then checks it stays there once any smooth scroll settles.
+ * 4.5rem, 72 px) or, when it is pinned, at the top of the window. Then checks
+ * it stays there once any smooth scroll settles.
  */
-async function expectSectionAtTop(page: Page, id: string) {
+async function expectSectionAtTop(page: Page, id: string, place = 72) {
   const top = () =>
     page.evaluate(
       (sectionId) =>
@@ -52,7 +54,7 @@ async function expectSectionAtTop(page: Page, id: string) {
     );
   const underBar = async () => {
     const value = await top();
-    return value >= 70 && value <= 74;
+    return Math.abs(value - place) <= 2;
   };
   await expect.poll(underBar, { timeout: 5_000 }).toBe(true);
   await page.waitForTimeout(400);
@@ -108,7 +110,12 @@ test.describe("header on wide screens", () => {
       await page.waitForLoadState("networkidle");
       await nav(page).getByRole("link", { name: "Stack" }).click();
       await expect(page).toHaveURL(/\/#stack$/);
-      await expectSectionAtTop(page, "stack");
+      // Pinned, the stage starts at the very top.
+      await expectSectionAtTop(
+        page,
+        "stack",
+        motion === "no-preference" ? 0 : 72,
+      );
       if (motion === "no-preference") {
         // Lenis took the jump: it moves focus like a native anchor jump.
         await expect(page.locator("section#stack")).toBeFocused();
@@ -330,7 +337,7 @@ test.describe("keyboard", () => {
     await page.setViewportSize({ width: 1440, height: 900 });
     await page.goto("/");
     const names: string[] = [];
-    for (let i = 0; i < 30; i += 1) {
+    for (let i = 0; i < 34; i += 1) {
       await page.keyboard.press("Tab");
       const ring = await focusedRing(page);
       expect(ring).not.toBeNull();
@@ -338,7 +345,7 @@ test.describe("keyboard", () => {
       names.push(ring.name);
       expect(ring.outline, ring.name).toBe("solid");
       expect(ring.width, ring.name).toBeGreaterThanOrEqual(3);
-      // Bar, footer and product panels are dark: white ring. The rest is on a light ground: ink ring.
+      // Bar, footer, stack and product panels are dark: white ring. The rest is on a light ground: ink ring.
       expect(ring.colour, ring.name).toBe(
         ON_LIGHT.includes(ring.name) && !ring.inBar ? ring.ink : WHITE,
       );
@@ -358,6 +365,7 @@ test.describe("keyboard", () => {
       "Read the case study",
       ...SCREEN_BUTTONS,
       ...SITE_LINKS,
+      ...STACK_BUTTONS,
       "hello@asifzulfiqar.xyz",
       "GitHub (opens in a new tab)",
       "LinkedIn (opens in a new tab)",

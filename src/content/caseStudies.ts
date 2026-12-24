@@ -40,7 +40,7 @@ export type CaseStudy = {
   readonly name: string;
   /**
    * How many em the name takes across its row: the measured width in Inter
-   * Tight 600 with -0.052em tracking, divided by 0.985 (as in ADR-020).
+   * Tight 600 with `tracking-large`, divided by 0.985 (as in ADR-020).
    */
   readonly nameWidth: number;
   readonly ground: "trivia" | "arnio";
@@ -78,7 +78,7 @@ export function casePath(slug: CaseSlug): `/work/${CaseSlug}` {
 const legacyTrivia: CaseStudy = {
   slug: "legacy-trivia",
   name: "Legacy Trivia",
-  nameWidth: 5.334,
+  nameWidth: 5.757,
   ground: "trivia",
   description:
     "A trivia game people play in the browser. I built the site that sells it, the accounts, and the server that decides who really won.",
@@ -199,7 +199,7 @@ const legacyTrivia: CaseStudy = {
 const arnio: CaseStudy = {
   slug: "arnio",
   name: "Arnio",
-  nameWidth: 2.186,
+  nameWidth: 2.348,
   ground: "arnio",
   description:
     "A messaging platform for businesses: talk to customers, send campaigns, and see which ones led to sales. I built the front end from a Figma design.",

@@ -9,7 +9,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.5 "Inter Tig
 h1,h2,h3,h4,p,ul,ol,dl,dd,figure{margin:0;padding:0}ul,ol{list-style:none}a{color:inherit}img{display:block;max-width:100%}
 button,input,textarea{font:inherit;color:inherit}button{cursor:pointer}
 :focus-visible{outline:3px solid var(--hot);outline-offset:3px}
-.big{font-weight:600;line-height:.94;letter-spacing:-.052em;display:block;font-size:clamp(46px,8vw,138px);text-wrap:balance;max-width:11em}.big[data-fit]{white-space:nowrap;max-width:none;line-height:.86}
+.big{font-weight:600;line-height:.94;letter-spacing:-.02em;display:block;font-size:clamp(46px,8vw,138px);text-wrap:balance;max-width:11em}.big[data-fit]{white-space:nowrap;max-width:none;line-height:.86}
 .sec{position:relative;z-index:1;padding:clamp(72px,11vw,170px) var(--pad)}
 .lead{font-size:clamp(20px,1.9vw,28px);line-height:1.28;letter-spacing:-.012em;max-width:31em}
 .btn{display:inline-flex;align-items:center;gap:10px;min-height:50px;padding:0 24px;border-radius:12px;border:0;background:var(--hot);color:#170600;font-weight:700;text-decoration:none;box-shadow:0 5px 0 #b52d04;transition:transform .12s,box-shadow .12s}
@@ -36,7 +36,7 @@ nav a{text-decoration:none;padding:0 14px;min-height:40px;display:flex;align-ite
 .hero .top{display:flex;justify-content:space-between;align-items:end;gap:30px;margin-bottom:clamp(6px,1.4vh,16px)}
 .hero .top b{font-size:clamp(26px,2.7vw,42px);font-weight:400;letter-spacing:-.02em;line-height:1}
 .hero .top span{font-size:15px;color:var(--mute);text-align:right;max-width:20em;line-height:1.35}
-#word{margin-top:-.085em;white-space:nowrap;overflow:clip;overflow-clip-margin:.05em;line-height:1.02;margin-left:-.05em;letter-spacing:-.06em;padding-bottom:.08em}#word span{display:block}
+#word{margin-top:-.085em;white-space:nowrap;overflow:clip;overflow-clip-margin:.05em;line-height:1.02;margin-left:-.05em;letter-spacing:-.02em;padding-bottom:.08em}#word span{display:block}
 .hero .bot{margin-top:auto;margin-bottom:clamp(0px,5vh,60px);display:grid;gap:26px;max-width:330px}
 .hero .bot p{font-size:20px;line-height:1.32;letter-spacing:-.01em}.hero .cta{display:flex;gap:12px;flex-wrap:wrap}
 @media(max-width:700px){.hero .top span{display:none}.hero .bot{gap:16px;margin-bottom:0}.hero .bot p{font-size:16px}}
@@ -51,7 +51,7 @@ nav a{text-decoration:none;padding:0 14px;min-height:40px;display:flex;align-ite
 <style>
 .serv{background:#fff}.sh{display:grid;grid-template-columns:1fr;gap:24px;margin-bottom:clamp(30px,5vw,80px)}
 .serv li.r{border-top:2px solid var(--ink);padding:clamp(22px,2.6vw,40px) 0 clamp(34px,4.6vw,72px);display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:24px clamp(24px,5vw,90px)}
-.serv h3{font-size:clamp(36px,5.6vw,92px);font-weight:600;line-height:.92;letter-spacing:-.05em;}
+.serv h3{font-size:clamp(36px,5.6vw,92px);font-weight:600;line-height:.92;letter-spacing:-.02em;}
 .serv .d{display:grid;gap:18px;align-content:start}.serv .d p:first-child{font-size:20px;line-height:1.34;letter-spacing:-.01em}
 .serv .get{color:var(--mute);font-size:16px}.serv .get b{color:var(--ink);display:block}
 .serv .d a{font-weight:700;text-underline-offset:5px;text-decoration-thickness:2px;text-decoration-color:var(--hot);min-height:44px;display:inline-flex;align-items:center}
@@ -65,7 +65,7 @@ nav a{text-decoration:none;padding:0 14px;min-height:40px;display:flex;align-ite
 .wh{background:var(--ink);color:#fff;padding-bottom:clamp(40px,6vw,90px)}.wh .lead{margin-top:24px;color:#c9cbd0}
 .pj{position:relative;z-index:1;height:260vh;background:var(--c);color:var(--t)}
 .pin{position:sticky;top:0;height:100svh;min-height:620px;overflow:clip;padding:86px var(--pad) 34px;display:grid;grid-template-columns:minmax(0,.62fr) minmax(0,1fr);gap:clamp(24px,4vw,70px);align-items:center}
-.ti h3{font-size:clamp(46px,6.2vw,108px);font-weight:600;line-height:.92;letter-spacing:-.055em;}
+.ti h3{font-size:clamp(46px,6.2vw,108px);font-weight:600;line-height:.92;letter-spacing:-.02em;}
 .ti .one{font-size:clamp(19px,1.6vw,24px);line-height:1.3;margin:22px 0 24px;max-width:24em;letter-spacing:-.01em}
 .ti dl{display:grid;gap:12px;font-size:15.5px;line-height:1.42;border-top:1px solid currentColor;padding-top:16px;max-width:30em}.ti dt{font-weight:700}
 .ti .ac{display:flex;gap:12px;flex-wrap:wrap;margin-top:24px}
@@ -99,38 +99,38 @@ nav a{text-decoration:none;padding:0 14px;min-height:40px;display:flex;align-ite
 .st:last-child{margin-bottom:0}.fr{position:relative;border-radius:20px;background:var(--c);padding:clamp(18px,5vw,74px) clamp(18px,5vw,74px) 0;overflow:hidden}
 .fr>img{border-radius:10px 10px 0 0;box-shadow:0 20px 50px #0005;transform:translateY(calc((1 - var(--p,1))*70px));width:100%}
 .fr .ph{width:23%;right:5%;bottom:-6%;border-radius:18px;padding:5px}.fr .ph div{border-radius:14px}
-.st h3{font-size:clamp(34px,4.3vw,72px);font-weight:600;line-height:.9;letter-spacing:-.04em;margin-bottom:18px}
+.st h3{font-size:clamp(34px,4.3vw,72px);font-weight:600;line-height:.9;letter-spacing:-.02em;margin-bottom:18px}
 .st p{max-width:26em}.st .w{color:var(--mute);font-size:15px;margin-top:12px}.st a{font-weight:700;display:inline-flex;min-height:44px;align-items:center;margin-top:8px;text-underline-offset:5px;text-decoration-color:var(--hot);text-decoration-thickness:2px}
 @media(max-width:800px){.st,.st:nth-of-type(even){grid-template-columns:1fr}.st:nth-of-type(even) .fr{order:0}}
 </style>
 <section class="sec sites" id="sites"><h2 class="big" >Sites for real businesses</h2><p class="lead">Local businesses and startups need a page that explains the offer fast and makes the next step obvious.</p><div id="stl"></div></section>
 
 <style>
-.stack{position:relative;z-index:1;height:520vh;color:#fff}.stack .hold{position:sticky;top:0;height:100svh;padding:90px var(--pad) 40px;pointer-events:none}
+.stack{position:relative;z-index:1;height:420vh;color:#fff}.stack .hold{position:sticky;top:0;height:100svh;padding:90px var(--pad) 40px;pointer-events:none}
 .stack h2{font-size:clamp(20px,1.9vw,28px);font-weight:400;letter-spacing:-.01em}
-.grp{position:absolute;right:var(--pad);top:50%;width:min(44%,600px);transform:translateY(calc(-50% + 40px));opacity:0;transition:opacity .4s,transform .7s cubic-bezier(.16,1,.3,1);visibility:hidden}.grp.on{opacity:1;transform:translateY(-50%);visibility:visible}
-.grp h3{font-size:clamp(44px,5.8vw,96px);font-weight:600;line-height:.84;letter-spacing:-.035em;}
+.grp{position:absolute;right:var(--pad);top:50%;width:min(44%,600px);transform:translateY(-50%);visibility:hidden}.grp.on{visibility:visible}
+.grp h3{font-size:clamp(44px,5.8vw,96px);font-weight:600;line-height:.84;letter-spacing:-.02em;}
 .grp>p{font-size:19px;line-height:1.35;margin:18px 0 20px;color:#d2d4d8;max-width:27em}
 .grp li{display:grid;grid-template-columns:9.2em 1fr;gap:16px;border-top:1px solid #ffffff30;padding:10px 0;font-size:15.5px;line-height:1.36}.grp li b{font-size:17px}.grp li span{color:#b9bcc2}
-.dots{position:absolute;left:var(--pad);bottom:36px;display:flex;gap:8px}.dots i{width:44px;height:5px;border-radius:5px;background:#ffffff35}.dots i.on{background:var(--hot)}
-@media(max-width:820px){.grp{width:auto;left:var(--pad);top:auto;bottom:58px;transform:translateY(40px)}.grp.on{transform:none}.grp>p{font-size:15px;margin:10px 0}.grp li{grid-template-columns:7.2em 1fr;font-size:13.5px;padding:6px 0;gap:10px}.grp li b{font-size:14.5px}.dots{bottom:26px}.stack h2{font-size:17px}.stack .hold{padding-top:78px}}
+.dots{position:absolute;left:var(--pad);bottom:34px;display:flex;gap:10px;pointer-events:auto}.dots button{border:0;border-radius:11px;min-height:46px;padding:0 18px;background:#303338;color:#fff;font-weight:600;font-size:16px;box-shadow:0 5px 0 #0b0c0d;transition:transform .12s,box-shadow .12s}.dots button.on{background:var(--hot);color:#170600;transform:translateY(5px);box-shadow:none}.grp li{pointer-events:auto}
+@media(max-width:820px){.grp{width:auto;left:var(--pad);top:auto;bottom:88px;transform:none}.grp>p{font-size:15px;margin:10px 0}.grp li{grid-template-columns:7.2em 1fr;font-size:13.5px;padding:6px 0;gap:10px}.grp li b{font-size:14.5px}.dots{bottom:20px;right:var(--pad);gap:6px}.dots button{flex:1;padding:0 4px;font-size:14px;min-height:44px}.stack h2{font-size:17px}.stack .hold{padding-top:78px}}
 </style>
-<section class="stack" id="stack" data-stage="stack"><div class="hold"><h2>The stack, and what each part does for you</h2><div id="gr"></div><div class="dots" id="dots" aria-hidden="true"></div></div></section>
+<section class="stack" id="stack" data-stage="stack"><div class="hold"><h2>The stack, and what each part does for you</h2><div id="gr"></div><div class="dots" id="dots" role="group" aria-label="Parts of the stack"></div></div></section>
 
 <style>
 .proc{background:var(--hot);color:#170600}.proc ol{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(20px,3vw,48px);margin-top:clamp(40px,6vw,100px)}
-.proc li{border-top:3px solid #170600;padding-top:18px}.proc h3{font-size:clamp(34px,3.7vw,60px);font-weight:600;letter-spacing:-.035em;line-height:.9;margin-bottom:16px}.proc li p+p{margin-top:12px;font-weight:700}
+.proc li{border-top:3px solid #170600;padding-top:18px}.proc h3{font-size:clamp(34px,3.7vw,60px);font-weight:600;letter-spacing:-.02em;line-height:.9;margin-bottom:16px}.proc li p+p{margin-top:12px;font-weight:700}
 @media(max-width:900px){.proc ol{grid-template-columns:1fr 1fr}}@media(max-width:520px){.proc ol{grid-template-columns:1fr}}
 </style>
 <section class="sec proc" id="process"><h2 class="big" >How it goes</h2><ol id="pr"></ol></section>
 
 <style>
 .about{background:var(--bg)}.ab{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(28px,6vw,110px);margin-top:clamp(36px,5vw,80px)}
-.pic{aspect-ratio:4/5;border-radius:26px;background:#26282b;color:#fff;box-shadow:0 14px 0 #0b0c0d,0 40px 60px #0004;position:relative;overflow:hidden;display:flex;align-items:end;padding:26px;max-width:480px}.pic span{font-size:clamp(34px,3.8vw,60px);font-weight:600;line-height:.86;letter-spacing:-.03em}.pic small{position:absolute;top:24px;left:26px;font-size:15px;color:#c9cbd0}
+.pic{aspect-ratio:4/5;border-radius:26px;background:#26282b;color:#fff;box-shadow:0 14px 0 #0b0c0d,0 40px 60px #0004;position:relative;overflow:hidden;display:flex;align-items:end;padding:26px;max-width:480px}.pic span{font-size:clamp(34px,3.8vw,60px);font-weight:600;line-height:.86;letter-spacing:-.02em}.pic small{position:absolute;top:24px;left:26px;font-size:15px;color:#c9cbd0}
 .ab .lead+.t{margin-top:22px}.t{max-width:36em;color:#33363a}
-.nums{display:flex;gap:clamp(24px,4vw,70px);margin:clamp(30px,4vw,60px) 0;flex-wrap:wrap}.nums b{display:block;font-size:clamp(76px,10vw,168px);font-weight:600;letter-spacing:-.06em;line-height:.86}.nums span{display:block;margin-top:14px;font-size:16px}
+.nums{display:flex;gap:clamp(24px,4vw,70px);margin:clamp(30px,4vw,60px) 0;flex-wrap:wrap}.nums b{display:block;font-size:clamp(76px,10vw,168px);font-weight:600;letter-spacing:-.02em;line-height:.86}.nums span{display:block;margin-top:14px;font-size:16px}
 .path li{display:grid;grid-template-columns:minmax(0,11em) 1fr;gap:20px;border-top:1px solid var(--line);padding:14px 0}.path b{font-size:19px;letter-spacing:-.01em}
-.tz{margin-top:clamp(40px,6vw,90px);background:var(--ink);color:#fff;border-radius:22px;padding:clamp(22px,3vw,44px);display:grid;grid-template-columns:auto 1fr;gap:16px clamp(24px,5vw,80px);align-items:center}.tz strong{font-size:clamp(60px,9.4vw,150px);letter-spacing:-.04em;line-height:.85;font-variant-numeric:tabular-nums}.tz p{font-size:clamp(18px,1.6vw,23px);line-height:1.34;max-width:26em}
+.tz{margin-top:clamp(40px,6vw,90px);background:var(--ink);color:#fff;border-radius:22px;padding:clamp(22px,3vw,44px);display:grid;grid-template-columns:auto 1fr;gap:16px clamp(24px,5vw,80px);align-items:center}.tz strong{font-size:clamp(60px,9.4vw,150px);letter-spacing:-.02em;line-height:.85;font-variant-numeric:tabular-nums}.tz p{font-size:clamp(18px,1.6vw,23px);line-height:1.34;max-width:26em}
 @media(max-width:800px){.ab,.tz{grid-template-columns:1fr}.path li{grid-template-columns:1fr;gap:2px}}
 </style>
 <section class="sec about" id="about"><h2 class="big" >I taught myself this</h2><div class="ab"><figure class="pic" style="background:url(../../../public/about/asif.webp) center/cover"><span>Asif Zulfiqar</span></figure><div>
@@ -146,7 +146,7 @@ nav a{text-decoration:none;padding:0 14px;min-height:40px;display:flex;align-ite
 .fq button{width:41%;text-align:left;border:0;border-radius:14px;background:var(--bg);box-shadow:0 6px 0 #b7babf;padding:17px 22px;min-height:58px;font-size:19px;line-height:1.25;letter-spacing:-.015em;font-weight:500;transition:transform .13s,box-shadow .13s,background .13s}
 .fq button:hover{transform:translateY(2px);box-shadow:0 4px 0 #b7babf}.fq button[aria-expanded=true]{background:var(--hot);color:#170600;transform:translateY(6px);box-shadow:none}
 .fq .an{position:absolute;right:0;top:0;bottom:-6px;width:55%;background:var(--ink);color:#fff;border-radius:26px;padding:clamp(28px,3.6vw,58px);display:flex;flex-direction:column;justify-content:space-between;gap:30px;visibility:hidden;opacity:0;transition:opacity .25s}
-.fq .an.on{visibility:visible;opacity:1}.fq .an strong{font-size:clamp(34px,4.3vw,74px);line-height:1;letter-spacing:-.045em;font-weight:500;text-wrap:balance}.fq .an p{font-size:18px;line-height:1.45;max-width:32em;color:#d2d4d8}.fq .an a{display:inline-flex;min-height:44px;align-items:center;margin-top:10px;color:#fff;font-weight:600;text-underline-offset:5px;text-decoration-color:var(--hot);text-decoration-thickness:2px}
+.fq .an.on{visibility:visible;opacity:1}.fq .an strong{font-size:clamp(34px,4.3vw,74px);line-height:1;letter-spacing:-.02em;font-weight:500;text-wrap:balance}.fq .an p{font-size:18px;line-height:1.45;max-width:32em;color:#d2d4d8}.fq .an a{display:inline-flex;min-height:44px;align-items:center;margin-top:10px;color:#fff;font-weight:600;text-underline-offset:5px;text-decoration-color:var(--hot);text-decoration-thickness:2px}
 @media(max-width:860px){.fh{grid-template-columns:1fr}.fq button{width:100%}.fq .an{position:static;width:auto;display:none;border-radius:18px;margin-top:4px;gap:16px;padding:24px 22px}.fq .an.on{display:flex}.fq .an strong{font-size:32px}.fq .an p{font-size:16px}}
 </style>
 <section class="sec faq" id="faq"><div class="fh"><h2 class="big">Before you hire me</h2><p class="lead">The eight things clients ask first. Press one.</p></div><div class="fq" id="fq"></div></section>
@@ -174,7 +174,7 @@ footer{position:relative;z-index:1;background:var(--ink);color:#fff;padding:clam
 .case{position:relative;z-index:2;background:#fff}.case[hidden]{display:none}
 .ct{background:var(--c);color:#fff;padding:110px var(--pad) 0}.ct .bk{display:inline-flex;min-height:44px;align-items:center;font-weight:700;text-underline-offset:5px;margin-bottom:24px}.ct .lead{margin:clamp(26px,3.6vw,56px) 0 34px}
 .ct dl{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;border-top:1px solid #ffffff80;padding:18px 0 clamp(36px,5vw,70px);font-size:16px}.ct dt{font-weight:700}.ct>img{width:100%;border-radius:16px 16px 0 0;box-shadow:0 -10px 60px #0004}
-.cb{padding:clamp(60px,9vw,140px) var(--pad);display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:20px clamp(28px,6vw,110px)}.cb.g{background:var(--bg)}.cb h2{font-size:clamp(36px,4.2vw,70px);font-weight:600;letter-spacing:-.04em;line-height:.86}
+.cb{padding:clamp(60px,9vw,140px) var(--pad);display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:20px clamp(28px,6vw,110px)}.cb.g{background:var(--bg)}.cb h2{font-size:clamp(36px,4.2vw,70px);font-weight:600;letter-spacing:-.02em;line-height:.86}
 .cb .tx{display:grid;gap:18px;max-width:40em}.de li{border-top:2px solid var(--ink);padding:18px 0 30px}.de h3{font-size:clamp(23px,2.2vw,32px);letter-spacing:-.025em;line-height:1.12;margin-bottom:8px}
 .fl{grid-column:1/-1;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin-top:24px}.fl li{background:#fff;border-radius:16px;padding:20px;box-shadow:0 6px 0 #b7babf;transition:.25s}.fl li.on{background:var(--c);color:#fff;transform:translateY(6px);box-shadow:none}.fl b{display:block;font-size:20px;line-height:1.1;letter-spacing:-.02em}.fl small{display:block;font-size:14px;margin-bottom:26px;opacity:.85}.fl p{font-size:15px;line-height:1.4;margin-top:8px}
 .ga{background:var(--c);padding:clamp(24px,5vw,80px) var(--pad);display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:clamp(14px,2vw,30px);align-items:center;color:#fff}.ga img{border-radius:12px;box-shadow:0 24px 50px #0005;width:100%}.ga figcaption{margin-top:12px;font-size:15px}

@@ -83,9 +83,9 @@ test.describe("keyboard", () => {
     await expect(canvas(page)).toHaveCount(1);
     await expect(host(page)).toHaveAttribute("aria-hidden", "true");
     await expect(poster(page)).toHaveCount(0);
-    expect(await background(page, "stack")).toBe(CLEAR);
+    // This window is too small to pin the stack, which is then opaque.
     expect(await background(page, "contact")).toBe(CLEAR);
-    for (const id of ["services", "work", "about", "faq"]) {
+    for (const id of ["services", "work", "stack", "about", "faq"]) {
       expect(await background(page, id)).not.toBe(CLEAR);
     }
     for (const id of ["stack", "about", "contact"]) {

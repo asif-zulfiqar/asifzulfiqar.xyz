@@ -49,8 +49,8 @@ Which clicks to take is a pure function, `src/lib/sameDocumentHash.ts`: modified
 new tabs and downloads are left to the browser. Under reduced motion there is no Lenis, and Next
 does the jump itself (no focus move).
 
-**ADR-020 Footer name sized in CSS.** `font-size: calc(100cqi / 4.82)` inside an inline-size
-container. 4.82 is the name's measured width in em (Inter Tight 600, -0.052em) divided by the
+**ADR-020 Footer name sized in CSS.** `font-size: calc(100cqi / 5.24)` inside an inline-size
+container. 5.24 is the name's measured width in em (Inter Tight 600, -0.02em) divided by the
 reference's 0.985 margin. If the font, weight, tracking or name changes, measure again; the e2e
 test fails if the name overflows or fills less than 97% of the row.
 
@@ -104,3 +104,13 @@ because the empty shell is sent first. With this setting Next waits for the full
 run before the ref of their parent is set, so motion code gets its element as state (`ref={setFrames}`), not
 as a ref. Lenis lives longer than a page: `RouteScroll` calls `lenis.reset()` after every route change, so a
 glide does not go on. Not `scrollTo`, which is limited to the height of the page before.
+
+**ADR-032 A phone's stack is pinned by its device height.** The window height grows when the address bar
+hides, so a phone near a `min-height` limit would lose a 420vh section in the middle of a scroll.
+`min-device-height: 780px` does not change. `min-height: 600px` is only a floor for small windows. The feature
+is deprecated in the standard but supported everywhere, and nothing else in CSS knows the screen.
+
+**ADR-033 The keyboard fits the space the layout leaves.** On the stack stage an empty box
+(`data-keyboard-room`) takes what heading, text and buttons do not need. The controller reports it, and
+`stackPose.ts` projects the keyboard and scales it down until all four poses fit. Constants for each screen
+size would be wrong as soon as a line of text wraps. The same box holds the still keys when 3D cannot start.

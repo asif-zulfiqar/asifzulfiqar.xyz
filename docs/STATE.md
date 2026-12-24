@@ -1,11 +1,10 @@
 # State (replace this file at the end of every task)
 
-- **Last updated:** 2026-12-24, after K05 (case study pages).
-- **Next task:** the stack section; the spec is not written yet.
-- **Check on the live host after the K05 push:** open one address that nobody has opened before, such as
-  `https://asifzulfiqar.xyz/work/test-1`, with `curl -I` or the Network tab. Correct: status **404** on the
-  **first** request and again on the second. A 200 that turns into a 404 later means `ensureStatic`
-  (ADR-029) does not work there. `/work/arnio` and `/work/legacy-trivia` must be 200. Remove this item then.
+- **Last updated:** 2026-12-24, after K06 (letter spacing, stack section).
+- **Next task:** Process and About; the spec is not written yet.
+- **Check on real phones after the K06 push:** scroll slowly through the stack on one iPhone and one Android
+  phone, so that the address bar hides and returns. The section must stay pinned and not jump. Remove this
+  item then.
 
 ## What exists
 - Shell from K01: `SkipLink`, `SiteHeader`, `MobileMenu`, `SiteFooter`, metadata, Lenis.
@@ -38,9 +37,16 @@
 - `scrollToPosition(top)` in `sectionJump.ts` scrolls to a place that is not an element.
 - `KeycapList` (`src/components/ui/`): small static keycaps that name tools. A key that is `hot` in
   `keyRows` is orange. Reuse it in later sections.
-- `stack`, `about`, `faq`, `contact` are still empty sections.
-- `setGroup` on the keyboard handle is not wired yet: the stack task needs it.
-- Initial JS, gzip: about 155 kB for `/` (limit 170), 149 kB for a case study, which never loads three.js. three.js and the engine: 135.7 kB, GSAP and Lenis: 50.4 kB,
+- Stack (`src/components/stack/`, copy in `src/content/stack.ts`): pinned by the `pinned-stack` CSS variant,
+  the same condition as `STACK_PINNED_QUERY` in `src/lib/stackLayout.ts` (ADR-032). The scroll position is the
+  only source of the current group (`useStackGroup`); buttons and keys only scroll. `showGroup` in
+  `keyboardControl.ts` lights the row. Not pinned, it is a plain list on night and not a keyboard stage.
+- The keyboard fits itself into `data-keyboard-room` (ADR-033). `StaticKeys` stand there if 3D cannot start.
+- Large type: one letter spacing, `--type-tracking` in `tokens.css`, also used by the case study share images.
+  A `keycap` button with `aria-pressed="true"` stays down.
+- `src/app/opengraph-image.png` is a finished picture: a new name or spacing means drawing it again.
+- `about`, `faq`, `contact` are still empty sections.
+- Initial JS, gzip: about 158 kB for `/` (limit 170), 148 kB for a case study, which never loads three.js. three.js and the engine: 135.7 kB, GSAP and Lenis: 50.4 kB,
   both loaded after hydration.
 
 ## Known issues
@@ -51,6 +57,9 @@
   3D is drawn in software. It did so before K03 too, and passes on a retry (CI allows two).
 - On Windows only: opening `/work/Arnio` (wrong capitals) with `next start` makes `/work/arnio` a 404 after a
   restart, until the next build. The disk ignores case and Next caches both in one file.
+- "links land on their targets" (services) and "largest paint" (case study, 390 px) each failed once in a full
+  local run and passed every time alone. Cause not proven; probably load on the laptop. One failure there
+  makes Playwright skip all 3D specs: run them with `--project=webgl --no-deps`.
 - Lighthouse has not been run yet.
 - Vitest fails from a lowercase `d:\` working directory. Run it from `D:\`.
 - Under reduced motion, header links are handled by Next, which scrolls but does not move focus to

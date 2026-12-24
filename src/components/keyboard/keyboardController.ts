@@ -1,6 +1,7 @@
 import { jumpToSection } from "@/components/motion/sectionJump";
 import { CONTACT_KEY } from "@/content/keys";
 import { chooseStage } from "@/lib/keyboardStage";
+import { STACK_PINNED_QUERY } from "@/lib/stackLayout";
 import type { KeyboardStage } from "./keyboardPose";
 import type { KeyboardHandle } from "./keyboardScene";
 
@@ -19,25 +20,49 @@ function findSections(page: ParentNode): StageElement[] {
   );
 }
 
-/** True when nothing but a transparent section lies between pointer and canvas. */
-function reachesKeyboard(target: EventTarget | null): boolean {
-  return (
-    target instanceof Element &&
-    target.closest("[data-keyboard]") !== null &&
-    target.closest(CONTROLS) === null
-  );
+/**
+ * Reports the space the stack section leaves for the keyboard. Its stage is
+ * sticky at the top of the window, so offsets inside it are window positions.
+ */
+function watchRoom(page: ParentNode, handle: KeyboardHandle): () => void {
+  const element = page.querySelector<HTMLElement>("[data-keyboard-room]");
+  if (element === null) return () => {};
+  const observer = new ResizeObserver(() => {
+    const { offsetTop, offsetLeft, offsetWidth, offsetHeight } = element;
+    handle.setRoom(
+      offsetHeight === 0
+        ? null
+        : {
+            top: offsetTop,
+            right: offsetLeft + offsetWidth,
+            bottom: offsetTop + offsetHeight,
+          },
+    );
+  });
+  observer.observe(element);
+  return () => observer.disconnect();
 }
 
 /**
  * Drives a keyboard from the page: scroll and resize choose the stage, clicks
  * press keys, and the pointer becomes a hand over a key. Returns a function
- * that undoes everything and leaves the keyboard paused.
+ * that undoes everything and leaves the keyboard paused. `onStackKey` hears of
+ * keys clicked on the stack stage.
  */
 export function controlKeyboard(
   host: HTMLElement,
   handle: KeyboardHandle,
+  onStackKey: (label: string) => void,
 ): () => void {
-  const sections = findSections(host.parentElement ?? document);
+  const page = host.parentElement ?? document;
+  const allSections = findSections(page);
+  // Not pinned, the stack is an opaque section like any other.
+  const stackPinned = window.matchMedia(STACK_PINNED_QUERY);
+  const sections = () =>
+    allSections.filter(
+      ({ stage: name }) => name !== "stack" || stackPinned.matches,
+    );
+  const stopWatchingRoom = watchRoom(page, handle);
   const listeners = new AbortController();
   const { signal } = listeners;
   let stage: KeyboardStage | null = null;
@@ -47,11 +72,17 @@ export function controlKeyboard(
     document.body.style.cursor = on ? "pointer" : "";
   };
 
+  /** True when only a transparent section lies between pointer and canvas. */
+  const reachesKeyboard = (target: EventTarget | null): boolean =>
+    target instanceof Element &&
+    target.closest(CONTROLS) === null &&
+    sections().some(({ element }) => element.contains(target));
+
   const sync = () => {
     const choice = document.hidden
       ? null
       : chooseStage(
-          sections.map(({ element, stage: name }) => {
+          sections().map(({ element, stage: name }) => {
             const { top, bottom } = element.getBoundingClientRect();
             return { stage: name, top, bottom };
           }),
@@ -85,11 +116,16 @@ export function controlKeyboard(
     const label = handle.keyAt(event.clientX, event.clientY);
     if (label === null) return;
     handle.press([label]);
-    if (label === CONTACT_KEY && stage === "hero") jumpToSection("contact");
+    if (label !== CONTACT_KEY) {
+      if (stage === "stack") onStackKey(label);
+    } else if (stage !== "contact") {
+      jumpToSection("contact");
+    }
   };
 
   window.addEventListener("scroll", sync, { passive: true, signal });
   window.addEventListener("resize", sync, { signal });
+  stackPinned.addEventListener("change", sync, { signal });
   document.addEventListener("visibilitychange", sync, { signal });
   window.addEventListener("pointermove", onPointerMove, {
     passive: true,
@@ -100,6 +136,7 @@ export function controlKeyboard(
 
   return () => {
     listeners.abort();
+    stopWatchingRoom();
     cancelAnimationFrame(hoverFrame);
     setHand(false);
     handle.setVisible(false);

@@ -13,8 +13,8 @@ const IN = { duration: 650, easing: "cubic-bezier(.16,1,.3,1)" } as const;
 /**
  * The large word, changing every three seconds, and its Pause button. It uses
  * the Web Animations API because GSAP is not in the initial JS (ADR-021).
- * The size is `100cqi / 5.05`: "voice agents", the longest word, is 4.999em
- * wide in Inter Tight 600 with -0.06em tracking (measured in Chromium).
+ * The size is `100cqi / 5.54`: "voice agents", the longest word, is 5.479em
+ * wide in Inter Tight 600 with `tracking-large` (measured in Chromium).
  */
 export function RotatingWord() {
   const motionAllowed = useMotionAllowed();
@@ -76,7 +76,7 @@ export function RotatingWord() {
   return (
     <>
       <div aria-hidden="true" className="@container">
-        <div className="-mt-[0.085em] -ml-[0.05em] overflow-y-clip pb-[0.08em] text-[length:min(calc(100cqi/5.05),33svh)] leading-[1.02] font-semibold tracking-[-0.06em] whitespace-nowrap [overflow-clip-margin:0.05em]">
+        <div className="-mt-[0.085em] -ml-[0.05em] overflow-y-clip pb-[0.08em] text-[length:min(calc(100cqi/5.54),30svh)] leading-[1.02] font-semibold tracking-large whitespace-nowrap [overflow-clip-margin:0.05em]">
           <span ref={wordRef} className="block">
             {heroWordAt(motionAllowed ? count : 0).text}
           </span>

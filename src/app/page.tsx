@@ -1,6 +1,7 @@
 import { Hero } from "@/components/hero/Hero";
 import { KeyboardCanvas } from "@/components/keyboard/KeyboardCanvas";
 import { Services } from "@/components/services/Services";
+import { Stack } from "@/components/stack/Stack";
 import { Work } from "@/components/work/Work";
 
 export default function HomePage() {
@@ -11,13 +12,8 @@ export default function HomePage() {
       <Hero />
       <Services />
       <Work />
+      <Stack />
       {/* Empty targets for the navigation; later tasks fill them. */}
-      {/* Night until the live canvas draws the same colour behind it. */}
-      <section
-        id="stack"
-        data-keyboard="stack"
-        className="relative z-1 min-h-svh bg-night peer-data-[status=live]:bg-transparent"
-      />
       <section id="about" className="relative z-1 min-h-svh bg-ground" />
       <section id="faq" className="relative z-1 min-h-svh bg-white" />
       <section

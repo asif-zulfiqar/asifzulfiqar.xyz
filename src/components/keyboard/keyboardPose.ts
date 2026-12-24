@@ -13,27 +13,23 @@ export type Pose = {
 };
 
 /** World height of the view at the keyboard's depth (camera z 16, fov 28). */
-const VIEW_HEIGHT = 7.98;
+export const VIEW_HEIGHT = 7.98;
+/** How far the keyboard turns towards the pointer, in radians. */
+export const SWAY_REACH = 0.16;
 /** Centre of the contact key in keyboard space. */
 const CONTACT_KEY_POSITION = [2.375, 0.3, 1.56] as const;
 
 export type PoseInput = {
-  stage: KeyboardStage;
+  /** The stack has its own poses, in stackPose.ts. */
+  stage: Exclude<KeyboardStage, "stack">;
   /** Canvas width / height. Below 1 the phone poses are used. */
   aspect: number;
   /** 0 at the top of the hero, 1 when it has scrolled away. */
   heroProgress: number;
-  /** Active stack group, 0 to 3. */
-  group: number;
 };
 
-/** Where the keyboard sits for a stage. Tune the look here and nowhere else. */
-export function poseFor({
-  stage,
-  aspect,
-  heroProgress,
-  group,
-}: PoseInput): Pose {
+/** Where the keyboard sits in the hero and contact. */
+export function poseFor({ stage, aspect, heroProgress }: PoseInput): Pose {
   const phone = aspect < 1;
   const width = VIEW_HEIGHT * aspect;
   const p = heroProgress;
@@ -58,28 +54,6 @@ export function poseFor({
           rx: 0.74 - p * 0.3,
           ry: -0.4 + p * 0.3,
           rz: 0.1,
-        };
-  }
-
-  if (stage === "stack") {
-    return phone
-      ? {
-          x: 0,
-          y: 1.72,
-          z: 0,
-          scale: width / 8,
-          rx: 0.95,
-          ry: -0.2 + group * 0.13,
-          rz: 0.05,
-        }
-      : {
-          x: -width * 0.238,
-          y: -0.1,
-          z: 0,
-          scale: width / 16.4,
-          rx: 0.95,
-          ry: 0.34 - group * 0.13,
-          rz: -0.07 + group * 0.03,
         };
   }
 
