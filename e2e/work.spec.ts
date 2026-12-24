@@ -70,11 +70,15 @@ async function expectScreen(page: Page, index: number) {
     if (i === index) await expect(text).toBeVisible();
     else await expect(text).toBeHidden();
   }
-  // Only the current screen is there for screen readers.
+  // Two pictures are there while they cross over: wait for the new one by name.
+  await expect(
+    arnio(page).getByRole("img", {
+      name: `Arnio ${SCREENS[index]} screen`,
+      exact: true,
+    }),
+  ).toBeVisible();
+  // Then only the current screen is there for screen readers.
   await expect(arnio(page).getByRole("img")).toHaveCount(1);
-  await expect(arnio(page).getByRole("img")).toHaveAccessibleName(
-    `Arnio ${SCREENS[index]} screen`,
-  );
 }
 
 const panelHeight = (page: Page, id: string) =>
@@ -409,7 +413,10 @@ for (const viewport of [WIDE, PHONE]) {
       await page.waitForTimeout(60);
     }
     expect(await shift()).toBeLessThan(0.05);
-    expect(await page.evaluate(() => document.body.scrollHeight)).toBe(height);
+    // Resized pictures have whole-pixel sizes, so their proportions differ by a
+    // fraction of a pixel from the declared ones. The sum can round up by one.
+    const loaded = await page.evaluate(() => document.body.scrollHeight);
+    expect(Math.abs(loaded - height)).toBeLessThanOrEqual(1);
 
     await button(page, "Inbox").scrollIntoViewIfNeeded();
     await page.waitForTimeout(500);

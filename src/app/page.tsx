@@ -1,5 +1,7 @@
+import { About } from "@/components/about/About";
 import { Hero } from "@/components/hero/Hero";
 import { KeyboardCanvas } from "@/components/keyboard/KeyboardCanvas";
+import { Process } from "@/components/process/Process";
 import { Services } from "@/components/services/Services";
 import { Stack } from "@/components/stack/Stack";
 import { Work } from "@/components/work/Work";
@@ -13,8 +15,9 @@ export default function HomePage() {
       <Services />
       <Work />
       <Stack />
+      <Process />
+      <About />
       {/* Empty targets for the navigation; later tasks fill them. */}
-      <section id="about" className="relative z-1 min-h-svh bg-ground" />
       <section id="faq" className="relative z-1 min-h-svh bg-white" />
       <section
         id="contact"

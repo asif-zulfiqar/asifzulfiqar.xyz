@@ -40,6 +40,10 @@ no pointer. They use the ground colour; only "Voice agents" is orange, like its 
 No blurred shadow on elements that sit over the 3D canvas: it can paint black in some browsers.
 Large soft shadows are only for device frames inside project panels.
 
+The portrait in About is a photo cut out like paper, with a white border and a dark outline, in front of
+an orange keycap with a dot pattern. Marker strokes stand around the head, and two small keycaps, "React"
+and "Node.js", lie on the jacket. It is one transparent picture. This cut-out style is for the portrait only.
+
 ## The keyboard
 One fixed, full-viewport canvas behind the page. Sections with an opaque ground cover it. Three
 sections are transparent and let it show:

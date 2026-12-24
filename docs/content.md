@@ -20,7 +20,7 @@ Owner still has to confirm the process steps and the FAQ answers. Build with the
 
 The project list stays as it is for launch. The owner will review it later.
 
-`public/about/asif.webp` is a stand-in photo. The owner will send a better one.
+`public/about/asif.webp` is the finished portrait of the owner. Do not edit, crop or redraw it.
 
 Anything not listed here or in the reference comes from the owner. Leave it out until he sends it.
 

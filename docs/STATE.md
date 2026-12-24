@@ -1,7 +1,7 @@
 # State (replace this file at the end of every task)
 
-- **Last updated:** 2026-12-24, after K06 (letter spacing, stack section).
-- **Next task:** Process and About; the spec is not written yet.
+- **Last updated:** 2026-12-24, after K07 (process, about).
+- **Next task:** Questions (FAQ); the spec is not written yet.
 - **Check on real phones after the K06 push:** scroll slowly through the stack on one iPhone and one Android
   phone, so that the address bar hides and returns. The section must stay pinned and not jump. Remove this
   item then.
@@ -44,9 +44,16 @@
 - The keyboard fits itself into `data-keyboard-room` (ADR-033). `StaticKeys` stand there if 3D cannot start.
 - Large type: one letter spacing, `--type-tracking` in `tokens.css`, also used by the case study share images.
   A `keycap` button with `aria-pressed="true"` stays down.
+- Process (`src/components/process/`, copy in `src/content/process.ts`): a Server Component, no motion. `process` is
+  not in `sectionIds`, which lists header targets; the FAQ will link to `#process`.
+- About (`src/components/about/`, copy in `src/content/about.ts`): only `LahoreClock` runs in the browser. `useNow`
+  ticks while the page is visible and subscribed, so it stops behind a case study. `clockSentence` compares time
+  zones. The longest sentence, invisible, reserves the height; the time's width in em is measured.
+- The portrait `public/about/asif.webp` can be replaced by another transparent 1200 x 1675 WebP without a code change.
+  Then correct its description in `docs/design.md`.
 - `src/app/opengraph-image.png` is a finished picture: a new name or spacing means drawing it again.
-- `about`, `faq`, `contact` are still empty sections.
-- Initial JS, gzip: about 158 kB for `/` (limit 170), 148 kB for a case study, which never loads three.js. three.js and the engine: 135.7 kB, GSAP and Lenis: 50.4 kB,
+- `faq`, `contact` are still empty sections.
+- Initial JS, gzip: about 159 kB for `/` (limit 170), 148 kB for a case study, which never loads three.js. three.js and the engine: 135.7 kB, GSAP and Lenis: 50.4 kB,
   both loaded after hydration.
 
 ## Known issues
@@ -64,7 +71,5 @@
 - Vitest fails from a lowercase `d:\` working directory. Run it from `D:\`.
 - Under reduced motion, header links are handled by Next, which scrolls but does not move focus to
   the section (Lenis does when motion is allowed).
-- `src/lib/clock.ts`, `cx.ts` and `motion/useClosestSection.ts` are unused until
-  later tasks.
-- Waiting on the owner: a better photo (`public/about/asif.webp` is a stand-in), confirmation of
-  the process steps and FAQ answers.
+- `src/lib/cx.ts` and `motion/useClosestSection.ts` are unused until later tasks.
+- Waiting on the owner: confirmation of the process steps and FAQ answers.
