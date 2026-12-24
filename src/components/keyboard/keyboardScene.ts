@@ -25,6 +25,7 @@ import {
   type KeyboardStage,
   type Pose,
 } from "./keyboardPose";
+import { contactPose, type ContactRoom } from "./contactPose";
 import { runInSlices, warmUpShaders, type Environment } from "./keyboardWarmUp";
 import { stackLeans, stackPoses, type Room } from "./stackPose";
 
@@ -48,6 +49,8 @@ export type KeyboardHandle = {
   setGroup(group: number): void;
   /** Free space on the stack stage in viewport pixels, or null if unknown. */
   setRoom(room: Room | null): void;
+  /** The place of the "Let's talk" key in viewport pixels, or null if unknown. */
+  setContactRoom(room: ContactRoom | null): void;
   setHeroProgress(progress: number): void;
   /** Pause drawing while an opaque section covers the canvas. */
   setVisible(visible: boolean): void;
@@ -118,6 +121,8 @@ export function createKeyboard(
   let group = 0;
   let room: Room | null = null;
   let stackTargets = stackPoses(1, 1, null);
+  let contactRoom: ContactRoom | null = null;
+  let contactTarget: Pose | null = null;
   let heroProgress = 0;
   let visible = true;
   let pose: Pose | null = null;
@@ -135,6 +140,7 @@ export function createKeyboard(
 
   const target = (): Pose =>
     (stage === "stack" ? stackTargets[group] : undefined) ??
+    (stage === "contact" ? contactTarget : null) ??
     poseFor({
       stage: stage === "contact" ? "contact" : "hero",
       aspect: camera.aspect,
@@ -154,6 +160,19 @@ export function createKeyboard(
         bottom: room.bottom - offsetTop,
       },
     );
+  };
+
+  const placeContact = () => {
+    const { clientWidth: width, clientHeight: height, offsetTop } = canvas;
+    contactTarget =
+      width === 0 || height === 0 || contactRoom === null
+        ? null
+        : contactPose(width, height, {
+            ...contactRoom,
+            // The canvas starts above the screen (ADR-023).
+            top: contactRoom.top - offsetTop,
+            bottom: contactRoom.bottom - offsetTop,
+          });
   };
 
   const labelAt = (point: Vector2): string | null => {
@@ -290,6 +309,7 @@ export function createKeyboard(
     camera.aspect = width / height;
     camera.updateProjectionMatrix();
     placeOnStack();
+    placeContact();
     wake();
   };
 
@@ -406,6 +426,34 @@ export function createKeyboard(
       }
       room = next;
       placeOnStack();
+      wake();
+    },
+    setContactRoom(next) {
+      if (
+        next?.top === contactRoom?.top &&
+        next?.left === contactRoom?.left &&
+        next?.right === contactRoom?.right &&
+        next?.bottom === contactRoom?.bottom
+      ) {
+        return;
+      }
+      const before = contactTarget;
+      contactRoom = next;
+      placeContact();
+      const after = contactTarget;
+      // Scrolling moves the room: the key goes with the page at once, without
+      // easing behind it. A change of size still eases.
+      if (
+        stage === "contact" &&
+        pose !== null &&
+        before !== null &&
+        after !== null &&
+        before.scale === after.scale
+      ) {
+        pose.x += after.x - before.x;
+        pose.y += after.y - before.y;
+        pose.z += after.z - before.z;
+      }
       wake();
     },
     setHeroProgress(next) {

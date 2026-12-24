@@ -1,13 +1,22 @@
 # State (replace this file at the end of every task)
 
-- **Last updated:** 2026-12-24, after K08 (questions; clock moved to the footer).
-- **Next task:** Contact and brief form; the spec is not written yet. The last FAQ answer already names the form
-  ("Pick “A role on your team” in the form").
+- **Last updated:** 2026-12-25, after K09 (contact and brief form; two FAQ texts).
+- **Next task:** Launch: SEO, Lighthouse, real phones.
+- **Owner: to switch on sending** (until then the form opens the visitor's email app, which works):
+  1. Create a Resend account and verify the domain asifzulfiqar.xyz there (it gives DNS records to add).
+  2. Create an API key that can only send.
+  3. In Vercel, Project settings, Environment Variables, Production: set `RESEND_API_KEY`, `CONTACT_FROM`
+     (for example `Website <form@asifzulfiqar.xyz>`, on the verified domain) and `CONTACT_TO` (the inbox that
+     receives briefs). Never `RESEND_API_URL`.
+  4. Redeploy. The choice is made at build time, so the old build keeps "Open in your email app".
+  5. Send yourself one brief from the live site, and reply to it, to check that `reply_to` is the visitor.
 - **Check on real phones after the K06 push:** scroll slowly through the stack on one iPhone and one Android
   phone, so that the address bar hides and returns. The section must stay pinned and not jump. Remove this
   item then.
 - **Check on an iPhone after the K08 push:** open question 1, then question 3. The pressed button must not move on
   the screen. Safari could not be tested here.
+- **Check on phones after the K09 push:** scroll through the contact section. The "Let's talk" key must stay in its
+  place above the form, and typing in the form must press it when it is in view.
 
 ## What exists
 - Shell from K01: `SkipLink`, `SiteHeader`, `MobileMenu`, `SiteFooter`, metadata, Lenis.
@@ -60,9 +69,18 @@
 - The portrait `public/about/asif.webp` can be replaced by another transparent 1200 x 1675 WebP without a code change.
   Then correct its description in `docs/design.md`.
 - `src/app/opengraph-image.png` is a finished picture: a new name or spacing means drawing it again.
-- `contact` is still an empty section.
-- Initial JS, gzip: about 160 kB for `/` (limit 170), 150 kB for a case study, which never loads three.js. three.js and the engine: 135.7 kB, GSAP and Lenis: 50.4 kB,
-  both loaded after hydration.
+- Contact (`src/components/contact/`, copy in `src/content/contact.ts`): `Contact` is a Server Component that decides
+  at build time, with `canSendEmail(process.env)`, whether the form sends (ADR-035). `ContactForm` is the only Client
+  Component; the email is written by `composeBrief` in `src/lib/brief.ts`, the same rules on both sides. Sending:
+  `sendBriefAction` calls `sendBrief` in `src/lib/sendBrief.ts` (Resend over `fetch`, 10 s limit, logs nothing). The
+  bot field is `kb_hp_7f3`. Without the key the main button opens the visitor's email app. Without JavaScript the form
+  posts to the action and still works.
+- The "Let's talk" key fits itself into `data-contact-room` (`contactPose.ts`, ADR-036). A click on it goes through
+  `listenForContactKey`. `StaticContactKey` stands there if 3D cannot start or JavaScript is off.
+- E2E: `npm run test:e2e` uses a build without the key, `npm run test:e2e:send` a second build with a fake key and the
+  fake Resend in `e2e/fakeResend.mjs` (ports 3001 and 3002). Both write `.next`: never run them at the same time.
+- Initial JS, gzip: about 164 kB for `/` (limit 170, now close), 150 kB for a case study, which never loads three.js.
+  three.js and the engine: 135.7 kB, GSAP and Lenis: 50.4 kB, both loaded after hydration. The form added about 3.6 kB.
 
 ## Known issues
 - Accepted by the owner: antialiasing stays on, so the oldest laptop (Intel HD 5500, 1440 x 900) runs
@@ -80,4 +98,10 @@
 - Under reduced motion, header links are handled by Next, which scrolls but does not move focus to
   the section (Lenis does when motion is allowed).
 - `src/lib/cx.ts` and `motion/useClosestSection.ts` are unused until later tasks.
-- Waiting on the owner: confirmation of the process steps and FAQ answers.
+- The form has no rate limit (it would need storage). Only the bot field, the server checks and Resend's own account
+  limits stand in the way of a flood. Accepted by the owner for now.
+- Playwright treats `aria-disabled="true"` as disabled: `click()` waits for it. Use `click({ force: true })` to test a
+  second click while sending.
+- On the loaded laptop a build can pass Playwright's 240 s webServer limit. Then build, start the server yourself and
+  run the tests: they reuse it outside CI. On Windows, stopping the shell can leave `next start` running: check the port.
+- Waiting on the owner: confirmation of the process steps.

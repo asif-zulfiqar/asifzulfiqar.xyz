@@ -43,19 +43,27 @@ function watchRoom(page: ParentNode, handle: KeyboardHandle): () => void {
   return () => observer.disconnect();
 }
 
+/** Who hears of clicked keys. */
+export type KeyReports = {
+  /** A key clicked on the stack stage. */
+  stackKey: (label: string) => void;
+  /** The "Let's talk" key clicked on the contact stage. */
+  contactKey: () => void;
+};
+
 /**
  * Drives a keyboard from the page: scroll and resize choose the stage, clicks
  * press keys, and the pointer becomes a hand over a key. Returns a function
- * that undoes everything and leaves the keyboard paused. `onStackKey` hears of
- * keys clicked on the stack stage.
+ * that undoes everything and leaves the keyboard paused.
  */
 export function controlKeyboard(
   host: HTMLElement,
   handle: KeyboardHandle,
-  onStackKey: (label: string) => void,
+  reports: KeyReports,
 ): () => void {
   const page = host.parentElement ?? document;
   const allSections = findSections(page);
+  const contactRoom = page.querySelector<HTMLElement>("[data-contact-room]");
   // Not pinned, the stack is an opaque section like any other.
   const stackPinned = window.matchMedia(STACK_PINNED_QUERY);
   const sections = () =>
@@ -95,6 +103,11 @@ export function controlKeyboard(
       setHand(false);
       return;
     }
+    if (choice.stage === "contact" && contactRoom !== null) {
+      // The key's place moves with the page, so it is read on every scroll.
+      const { top, left, right, bottom } = contactRoom.getBoundingClientRect();
+      handle.setContactRoom(bottom > top ? { top, left, right, bottom } : null);
+    }
     handle.setStage(choice.stage);
     if (choice.stage === "hero") handle.setHeroProgress(choice.progress);
   };
@@ -117,8 +130,10 @@ export function controlKeyboard(
     if (label === null) return;
     handle.press([label]);
     if (label !== CONTACT_KEY) {
-      if (stage === "stack") onStackKey(label);
-    } else if (stage !== "contact") {
+      if (stage === "stack") reports.stackKey(label);
+    } else if (stage === "contact") {
+      reports.contactKey();
+    } else {
       jumpToSection("contact");
     }
   };

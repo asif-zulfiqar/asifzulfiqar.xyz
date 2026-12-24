@@ -4,10 +4,13 @@
 Approved copy for the homepage and both case studies is in `docs/reference/keyboard-v2/`
 (`content.js` and `index.html`). Move it into typed files in `src/content`. Do not rewrite it.
 
-Owner still has to confirm the process steps and the FAQ answers. Build with the current text.
+The owner has read the FAQ answers and changed two (K09). He still has to confirm the process steps.
+Once copy is in `src/content`, that file is the source, not the reference.
 
 ## Facts
 - Asif Zulfiqar, full-stack developer, Lahore, Pakistan (UTC+5). Self-taught.
+- He already works US hours from Lahore and can work day or night. Never write that a time zone, evenings
+  or calls are a problem for him.
 - 25+ React and Node projects and 70+ WordPress sites (his own counts).
 - **Focus: MERN and Next.js.** Lead with web apps, dashboards and voice agents. WordPress is a
   second service: keep it visible, never first, and never in the page title or description.

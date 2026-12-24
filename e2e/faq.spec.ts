@@ -38,7 +38,7 @@ const FAQ = [
   ["Who will I be talking to?", "Me. Only me.", "Read about me", "#about"],
   [
     "What about the time difference?",
-    "I am at UTC+5.",
+    "Your hours work for me.",
     "See my local time",
     "#local-time",
   ],
@@ -221,7 +221,12 @@ for (const [width, height] of [
     const page = await context.newPage();
     await page.goto("/");
     await expect(buttons(page)).toHaveCount(0);
-    await expect(section(page).getByText("Press one.")).toBeHidden();
+    await expect(
+      section(page).getByText(
+        "Straight answers about price, code and how we would work together.",
+        { exact: true },
+      ),
+    ).toBeVisible();
     for (const [question, answer, link, href] of FAQ) {
       await expect(
         section(page).getByRole("heading", { level: 3, name: question }),

@@ -13,9 +13,7 @@ export type FaqEntry = {
 
 export const faq = {
   heading: "Before you hire me",
-  lead: "The eight things clients ask first.",
-  /** Ends the lead when the questions are buttons. */
-  leadAction: "Press one.",
+  lead: "Straight answers about price, code and how we would work together.",
 } as const;
 
 export const faqEntries: readonly FaqEntry[] = [
@@ -63,9 +61,9 @@ export const faqEntries: readonly FaqEntry[] = [
   },
   {
     question: "What about the time difference?",
-    answer: "I am at UTC+5.",
+    answer: "Your hours work for me.",
     detail:
-      "Mornings in Europe and early mornings on the US East Coast overlap with my day. The rest works well over email.",
+      "I already work US hours from Lahore, day or night. Tell me your time zone and we pick a time that suits you.",
     link: { label: "See my local time", href: targets.localTime },
   },
   {

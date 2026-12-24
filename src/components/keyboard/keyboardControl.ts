@@ -6,6 +6,7 @@ let current: Connected | null = null;
 /** Kept here, so that a keyboard which starts later lights the right row. */
 let group = 0;
 let keyListener: ((label: string) => void) | null = null;
+let contactListener: (() => void) | null = null;
 
 /** Makes a keyboard the one the page talks to. Returns the undo. */
 export function connectKeyboard(handle: Connected): () => void {
@@ -37,7 +38,20 @@ export function listenForStackKeys(
   };
 }
 
+/** Hears of clicks on the "Let's talk" key while contact is on stage. Returns the undo. */
+export function listenForContactKey(listener: () => void): () => void {
+  contactListener = listener;
+  return () => {
+    if (contactListener === listener) contactListener = null;
+  };
+}
+
 /** For the controller: a key was clicked on the stack stage. */
 export function reportStackKey(label: string): void {
   keyListener?.(label);
+}
+
+/** For the controller: the "Let's talk" key was clicked on the contact stage. */
+export function reportContactKey(): void {
+  contactListener?.();
 }

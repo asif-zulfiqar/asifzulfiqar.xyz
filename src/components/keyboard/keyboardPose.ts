@@ -17,7 +17,7 @@ export const VIEW_HEIGHT = 7.98;
 /** How far the keyboard turns towards the pointer, in radians. */
 export const SWAY_REACH = 0.16;
 /** Centre of the contact key in keyboard space. */
-const CONTACT_KEY_POSITION = [2.375, 0.3, 1.56] as const;
+export const CONTACT_KEY_POSITION = [2.375, 0.3, 1.56] as const;
 
 export type PoseInput = {
   /** The stack has its own poses, in stackPose.ts. */

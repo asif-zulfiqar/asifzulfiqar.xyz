@@ -56,7 +56,7 @@ sections are transparent and let it show:
 
 Poses are in `keyboardPose.ts` and `stackPose.ts`. If WebGL is missing, the hero shows
 `public/keyboard/poster.webp`, the stack shows the keys of the current group as large still keycaps, and
-contact shows its plain ground.
+contact shows one large still "Let's talk" keycap in the key's place.
 
 ## Layout
 Content runs to the `gutter` on both sides, with no centred narrow column. Section padding is

@@ -6,6 +6,8 @@ const isCI = Boolean(process.env.CI);
 
 /** Specs that draw the real keyboard. The others switch 3D off. */
 const WEBGL_SPECS = /(keyboard|smoke)\.spec\.ts/;
+/** Specs for the build with a Resend key, in playwright.send.config.ts. */
+const SEND_SPECS = /\.send\.spec\.ts/;
 
 export default defineConfig({
   testDir: "./e2e",
@@ -20,12 +22,12 @@ export default defineConfig({
   projects: [
     {
       name: "chromium",
-      testIgnore: WEBGL_SPECS,
+      testIgnore: [WEBGL_SPECS, SEND_SPECS],
       use: { ...devices["Desktop Chrome"] },
     },
     {
       name: "mobile-chromium",
-      testIgnore: WEBGL_SPECS,
+      testIgnore: [WEBGL_SPECS, SEND_SPECS],
       use: { ...devices["Pixel 7"] },
     },
     {

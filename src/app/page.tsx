@@ -1,4 +1,5 @@
 import { About } from "@/components/about/About";
+import { Contact } from "@/components/contact/Contact";
 import { Faq } from "@/components/faq/Faq";
 import { Hero } from "@/components/hero/Hero";
 import { KeyboardCanvas } from "@/components/keyboard/KeyboardCanvas";
@@ -19,12 +20,7 @@ export default function HomePage() {
       <Process />
       <About />
       <Faq />
-      {/* Empty target for the navigation; the next task fills it. */}
-      <section
-        id="contact"
-        data-keyboard="contact"
-        className="relative z-1 min-h-svh"
-      />
+      <Contact />
     </main>
   );
 }

@@ -30,6 +30,17 @@ const QUESTIONS = [
   "Are you open to a job?",
 ];
 /** Controls on a light ground, outside the bar and the footer. */
+/** The contact form without a Resend key, in Tab order (K09). */
+const CONTACT_CONTROLS = [
+  "Web app",
+  "Just an idea",
+  "Your name",
+  "A link, if you have one",
+  "Anything else I should know?",
+  "Open in your email app",
+  "Copy the email",
+  "hello@asifzulfiqar.xyz",
+];
 const ON_LIGHT = [
   "Skip to content",
   "Pause the changing word",
@@ -39,6 +50,7 @@ const ON_LIGHT = [
   ...SERVICE_LINKS,
   ...SITE_LINKS,
   ...QUESTIONS,
+  ...CONTACT_CONTROLS,
 ];
 
 function nav(page: Page): Locator {
@@ -324,7 +336,14 @@ test.describe("keyboard", () => {
     return page.evaluate(() => {
       const el = document.activeElement;
       if (!(el instanceof HTMLElement)) return null;
-      const style = getComputedStyle(el);
+      // A radio is invisible: its keycap, the label, shows the ring.
+      const shown =
+        el instanceof HTMLInputElement && el.type === "radio"
+          ? (el.closest("label") ?? el)
+          : el;
+      const style = getComputedStyle(shown);
+      const field =
+        el instanceof HTMLInputElement || el instanceof HTMLTextAreaElement;
       // Resolve the ink token to the same rgb() form as the computed colour.
       const probe = document.createElement("span");
       probe.style.color = "var(--ink)";
@@ -332,8 +351,9 @@ test.describe("keyboard", () => {
       const ink = getComputedStyle(probe).color;
       probe.remove();
       return {
-        name: el.textContent?.trim() ?? "",
+        name: (field ? el.labels?.[0] : el)?.textContent?.trim() ?? "",
         inBar: el.closest("nav") !== null,
+        inFooter: el.closest("footer") !== null,
         outline: style.outlineStyle,
         width: parseFloat(style.outlineWidth),
         colour: style.outlineColor,
@@ -348,7 +368,7 @@ test.describe("keyboard", () => {
     await page.setViewportSize({ width: 1440, height: 900 });
     await page.goto("/");
     const names: string[] = [];
-    for (let i = 0; i < 43; i += 1) {
+    for (let i = 0; i < 51; i += 1) {
       await page.keyboard.press("Tab");
       const ring = await focusedRing(page);
       expect(ring).not.toBeNull();
@@ -358,7 +378,9 @@ test.describe("keyboard", () => {
       expect(ring.width, ring.name).toBeGreaterThanOrEqual(3);
       // Bar, footer, stack, product panels and the open answer are dark: white ring. The rest is on a light ground: ink ring.
       expect(ring.colour, ring.name).toBe(
-        ON_LIGHT.includes(ring.name) && !ring.inBar ? ring.ink : WHITE,
+        ON_LIGHT.includes(ring.name) && !ring.inBar && !ring.inFooter
+          ? ring.ink
+          : WHITE,
       );
     }
     expect(names).toEqual([
@@ -380,6 +402,7 @@ test.describe("keyboard", () => {
       ...QUESTIONS.slice(0, 1),
       "Describe your project",
       ...QUESTIONS.slice(1),
+      ...CONTACT_CONTROLS,
       "hello@asifzulfiqar.xyz",
       "GitHub (opens in a new tab)",
       "LinkedIn (opens in a new tab)",

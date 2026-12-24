@@ -8,10 +8,7 @@ export function Faq() {
     <section id="faq" className="relative z-1 bg-white px-gutter py-section">
       <div className="mb-[clamp(34px,5vw,76px)] grid items-end gap-x-[60px] gap-y-6 min-[861px]:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)]">
         <h2 className="text-display">{faq.heading}</h2>
-        <p className="max-w-[31em] text-lead">
-          {faq.lead}
-          <span className="hidden scripted:inline"> {faq.leadAction}</span>
-        </p>
+        <p className="max-w-[31em] text-lead">{faq.lead}</p>
       </div>
       <FaqList
         items={faqEntries.map((entry) => ({

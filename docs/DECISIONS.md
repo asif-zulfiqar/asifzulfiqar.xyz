@@ -119,3 +119,19 @@ size would be wrong as soon as a line of text wraps. The same box holds the stil
 another opens, and the pressed button would jump up. Scroll anchoring does not exist in every browser and picks its
 own anchor. So the change is applied with `flushSync`, the heading is measured before and after, and the page
 moves by the difference before it is painted. Lenis measures the page up to 250 ms late, so it is told to measure first.
+
+**ADR-035 Sending is decided when the page is built.** `/` is static, so `Contact` reads `RESEND_API_KEY`,
+`CONTACT_FROM` and `CONTACT_TO` during the build: all three set, the form shows "Send"; otherwise the visitor's
+own email app is the main button and the email field is left out. Adding the key needs a new deploy. The two
+versions are two builds, so e2e has two configs: `npm run test:e2e` (no key) and `npm run test:e2e:send`, which
+builds with a fake key on port 3001 and sends to `e2e/fakeResend.mjs` through `RESEND_API_URL`. Both write `.next`:
+never run them at the same time. With JavaScript, `onSubmit` stops the native submit and calls the action in
+`startTransition`: React's own form action resets the radios after a failed send and queues a second send while
+one runs. `action={formAction}` stays on the form, so it still posts without JavaScript.
+
+**ADR-036 The contact key follows its room, not a fixed place on the screen.** The reference keeps the key at
+one spot of the window. On a phone the form then slides over it, and the key's edges show beside the card. Here
+the key is centred on `data-contact-room` (`contactPose.ts`): beside the form from 821 px, where the room is sticky
+and one window high, so it looks like the reference; above the form below that. The controller reads the room on
+every scroll. When only the room's position changes, the engine moves the current pose by the same amount, so
+the key stays with the page instead of easing behind it.
