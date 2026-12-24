@@ -2,7 +2,7 @@
 
 import dynamic from "next/dynamic";
 import Image from "next/image";
-import { useRef } from "react";
+import { useState } from "react";
 import { useMotionAllowed } from "@/components/motion/useMotionAllowed";
 import { useNearScreen } from "@/components/motion/useNearScreen";
 import { BrowserFrame } from "@/components/ui/BrowserFrame";
@@ -20,14 +20,14 @@ const TriviaMotion = dynamic(
  * of the page. With it, scrolling moves the long pages inside their frames.
  */
 export function TriviaScreens() {
-  const framesRef = useRef<HTMLDivElement>(null);
+  const [frames, setFrames] = useState<HTMLDivElement | null>(null);
   const motionAllowed = useMotionAllowed();
-  const near = useNearScreen(framesRef);
+  const near = useNearScreen(frames);
   const pinned = usePinned();
   const { frameLabel, page, phone } = triviaScreens;
   return (
     <div
-      ref={framesRef}
+      ref={setFrames}
       className="relative max-[900px]:mb-[34px] pinned:mx-auto pinned:grid pinned:h-[calc(100svh-120px)] pinned:w-full pinned:max-w-[calc((100svh-120px)*160/106)] pinned:items-center"
     >
       <BrowserFrame label={frameLabel}>
@@ -49,7 +49,7 @@ export function TriviaScreens() {
         />
       </PhoneFrame>
       {motionAllowed && near && (
-        <TriviaMotion framesRef={framesRef} pinned={pinned} />
+        <TriviaMotion frames={frames} pinned={pinned} />
       )}
     </div>
   );

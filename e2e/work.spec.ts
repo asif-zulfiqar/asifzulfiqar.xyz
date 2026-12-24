@@ -304,7 +304,14 @@ test("links open the live sites in a new tab and say so", async ({ page }) => {
     await expect(link).toHaveAttribute("target", "_blank");
     expect((await link.boundingBox())?.height).toBeGreaterThanOrEqual(44);
   }
-  await expect(page.getByRole("link", { name: /case study/i })).toHaveCount(0);
+  for (const [panel, href] of [
+    [trivia(page), "/work/legacy-trivia"],
+    [arnio(page), "/work/arnio"],
+  ] as const) {
+    await expect(
+      panel.getByRole("link", { name: "Read the case study" }),
+    ).toHaveAttribute("href", href);
+  }
 });
 
 test("headings: h2, two h3, h2, three h3", async ({ page }) => {

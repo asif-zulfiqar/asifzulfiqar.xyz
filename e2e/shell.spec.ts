@@ -330,7 +330,7 @@ test.describe("keyboard", () => {
     await page.setViewportSize({ width: 1440, height: 900 });
     await page.goto("/");
     const names: string[] = [];
-    for (let i = 0; i < 28; i += 1) {
+    for (let i = 0; i < 30; i += 1) {
       await page.keyboard.press("Tab");
       const ring = await focusedRing(page);
       expect(ring).not.toBeNull();
@@ -353,7 +353,9 @@ test.describe("keyboard", () => {
       "See the work",
       "Let's talk",
       ...SERVICE_LINKS,
+      "Read the case study",
       "Visit pairpel.com (opens in a new tab)",
+      "Read the case study",
       ...SCREEN_BUTTONS,
       ...SITE_LINKS,
       "hello@asifzulfiqar.xyz",

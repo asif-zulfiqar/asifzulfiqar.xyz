@@ -17,7 +17,7 @@ export type Product = {
   readonly built: string;
   readonly tools: readonly string[];
   readonly live?: { readonly label: string; readonly href: string };
-  /** The case study page. The button shows only once this is set. */
+  /** The case study page. Without one there is no button. */
   readonly caseStudy?: string;
 };
 
@@ -62,8 +62,9 @@ export const trivia = {
   needed:
     "A public site and a secure game server around a game built by another developer.",
   built:
-    "Landing page, accounts, onboarding, leaderboard, admin approval and the server that runs every round.",
+    "Landing page, waitlist, accounts, onboarding, admin approval and the server that runs every round.",
   tools: ["Next.js", "React", "TypeScript", "Node.js", "Express", "MongoDB"],
+  caseStudy: "/work/legacy-trivia",
   live: { label: "Visit pairpel.com", href: "https://pairpel.com" },
 } as const satisfies Product;
 
@@ -97,6 +98,7 @@ export const arnio = {
   built:
     "The front end: live inbox, campaign builder, analytics, contacts, team roles and the admin area.",
   tools: ["Next.js", "React", "Tailwind", "Zustand", "Socket.io", "Recharts"],
+  caseStudy: "/work/arnio",
 } as const satisfies Product;
 
 function arnioPicture(file: string, name: string): WorkPicture {

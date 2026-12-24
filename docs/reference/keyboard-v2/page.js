@@ -51,7 +51,7 @@ addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a)retu
 addEventListener('hashchange',route);
 
 // Answer flow in the case study
-let fi=0;const fl=$$('#fl li');fl[0].classList.add('on');if(!calm)setInterval(()=>{if(!inCase)return;fl[fi].classList.remove('on');fi=(fi+1)%fl.length;fl[fi].classList.add('on')},1500);
+const fl=$$('#fl li');let ft=0;$('#fb').onclick=()=>{clearInterval(ft);let i=0;const on=n=>fl.forEach((e,j)=>e.classList.toggle('on',j===n));on(0);ft=setInterval(()=>{i+=1;on(i);if(i>=fl.length)clearInterval(ft)},900)};
 
 // Clock
 const clock=()=>{const f=z=>new Intl.DateTimeFormat('en-GB',{hour:'2-digit',minute:'2-digit',timeZone:z}).format(new Date());$('#clk').textContent=f('Asia/Karachi');const d=(300+new Date().getTimezoneOffset())/60,a=Math.abs(d),n=a===1?'1 hour':a+' hours';

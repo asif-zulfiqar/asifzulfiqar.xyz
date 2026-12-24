@@ -3,14 +3,14 @@
 import { useGSAP } from "@gsap/react";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import type { RefObject } from "react";
 import { passingRange } from "@/lib/screenProgress";
 import { refreshAfterFonts } from "./refreshAfterFonts";
 
 gsap.registerPlugin(useGSAP, ScrollTrigger);
 
 type TriviaMotionProps = {
-  framesRef: RefObject<HTMLDivElement | null>;
+  /** State, not a ref: a ref is still empty when React shows the page again (ADR-031). */
+  frames: HTMLDivElement | null;
   pinned: boolean;
 };
 
@@ -23,10 +23,9 @@ function travel(page: HTMLElement): number {
  * Ties the long pages to the scroll: over the whole pinned stretch, or while
  * the frames pass through the window. Loaded on demand, because it brings GSAP.
  */
-export function TriviaMotion({ framesRef, pinned }: TriviaMotionProps) {
+export function TriviaMotion({ frames, pinned }: TriviaMotionProps) {
   useGSAP(
     () => {
-      const frames = framesRef.current;
       const panel = frames?.closest("article");
       if (!frames || !panel) return;
 
@@ -47,7 +46,7 @@ export function TriviaMotion({ framesRef, pinned }: TriviaMotionProps) {
       });
       return refreshAfterFonts();
     },
-    { scope: framesRef, dependencies: [pinned], revertOnUpdate: true },
+    { dependencies: [frames, pinned], revertOnUpdate: true },
   );
   return null;
 }

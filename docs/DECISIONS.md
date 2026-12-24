@@ -92,3 +92,15 @@ The level is kept for the visit. Never going up means it cannot flip back and fo
 `scripting: enabled`, so the page has its final height at the first paint, with or without JavaScript, and
 nothing shifts when GSAP arrives. `usePinned` repeats the condition for JavaScript and a test compares the
 two. A browser that does not know `scripting` gets the unpinned version in both.
+
+**ADR-029 `ensureStatic = "navigation"` on `/work/[slug]`.** `dynamicParams = false` does not exist with
+`cacheComponents`, and `notFound()` alone answers the first visit to an unknown address with status 200,
+because the empty shell is sent first. With this setting Next waits for the full result: a real 404.
+
+**ADR-030 A second font file, for share images only.** The renderer behind `next/og` cannot read woff2, so
+`inter-tight-600-share-images-only.ttf` (basic letters and digits) is read at build time and never served.
+
+**ADR-031 What a page needs to survive Back.** When React shows a hidden page again, the effects of children
+run before the ref of their parent is set, so motion code gets its element as state (`ref={setFrames}`), not
+as a ref. Lenis lives longer than a page: `RouteScroll` calls `lenis.reset()` after every route change, so a
+glide does not go on. Not `scrollTo`, which is limited to the height of the page before.

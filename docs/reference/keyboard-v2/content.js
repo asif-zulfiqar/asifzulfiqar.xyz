@@ -26,6 +26,6 @@ faq:[
 ['Who will I be talking to?','Me. Only me.','I write the code and I answer the messages, so nothing gets lost between a salesperson and a developer.','Read about me','#about'],
 ['What about the time difference?','I am at UTC+5.','Mornings in Europe and early mornings on the US East Coast overlap with my day. The rest works well over email.','See my local time','#about'],
 ['Are you open to a job?','Yes, if it is the right team.','Pick “A role on your team” in the form and tell me what you are building.','Tell me about the role','#contact']],
-flow:[['Server','Deals a question','Picked and shuffled for this player, and the clock starts.'],['Game','Shows it','The player sees the question, never the correct answer.'],['Player','Answers','Only the chosen option is sent back.'],['Server','Checks it','Right option, right question, inside the time limit.'],['Server','Moves the score','The result is saved, then the next question is dealt.']],
+flow:[['Server','Deals a question','Picked and shuffled for this player, and the clock starts.'],['Game','Shows it','The player sees the question and the options, not the answer.'],['Player','Answers','Only the chosen option is sent back.'],['Server','Checks it','Right option, right question, inside the time limit.'],['Server','Moves the score','The result is saved, then the next question is dealt.']],
 kind:['Web app','Dashboard','Business website','Voice agent','A role on your team','Not sure yet'],
 now:['Just an idea','I have a design','I have a live site','It is half built']};

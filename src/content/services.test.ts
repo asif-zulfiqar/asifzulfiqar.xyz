@@ -23,11 +23,10 @@ describe("services", () => {
     }
   });
 
-  it("link to sections that exist", () => {
-    const ids = [...sectionIds, trivia.id, arnio.id, sites.id];
+  it("link to sections and pages that exist", () => {
+    const ids = [...sectionIds, sites.id].map((id) => `#${id}`);
     for (const { link } of serviceList) {
-      expect(link.href).toMatch(/^#/);
-      expect(ids).toContain(link.href.slice(1));
+      expect([...ids, trivia.caseStudy, arnio.caseStudy]).toContain(link.href);
     }
   });
 });

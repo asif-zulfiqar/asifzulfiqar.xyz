@@ -54,11 +54,15 @@ export function startSmoothScroll(): () => void {
   gsap.ticker.add(tick);
   gsap.ticker.lagSmoothing(0);
 
-  const unregister = registerScroller((target) => {
-    // Lenis hears of a native scroll one event late. A link that is scrolled into
-    // view and pressed at once would be measured from the old position.
-    lenis.scrollTo(window.scrollY, { immediate: true });
-    lenis.scrollTo(target);
+  const unregister = registerScroller({
+    scrollTo: (target) => {
+      // Lenis hears of a native scroll one event late. A link that is scrolled into
+      // view and pressed at once would be measured from the old position.
+      lenis.scrollTo(window.scrollY, { immediate: true });
+      lenis.scrollTo(target);
+    },
+    // Not `scrollTo`: that is limited to the height of the page before (ADR-031).
+    settle: () => lenis.reset(),
   });
   document.addEventListener("click", handleAnchorClick, CAPTURE);
 

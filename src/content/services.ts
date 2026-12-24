@@ -12,18 +12,15 @@ export type Service = {
   readonly keys: readonly string[];
 };
 
-/**
- * Where each service link goes. The two products point at their panels until
- * their case study pages exist.
- */
+/** Where each service link goes: a case study page or a place on the homepage. */
 const targets = {
-  trivia: `#${trivia.id}`,
-  arnio: `#${arnio.id}`,
+  trivia: trivia.caseStudy,
+  arnio: arnio.caseStudy,
   sites: `#${sites.id}`,
   contact: "#contact",
 } as const satisfies Record<
   string,
-  `#${SectionId | typeof trivia.id | typeof arnio.id | typeof sites.id}`
+  `#${SectionId | typeof sites.id}` | `/work/${string}`
 >;
 
 export const services = {

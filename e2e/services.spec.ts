@@ -11,7 +11,7 @@ const SERVICES = [
     result: /Accounts, database, admin area/,
     keys: ["Next.js", "TypeScript", "Node.js", "MongoDB"],
     link: "See Legacy Trivia",
-    target: "work-legacy-trivia",
+    href: "/work/legacy-trivia",
   },
   {
     name: "Dashboard or CRM",
@@ -19,7 +19,7 @@ const SERVICES = [
     result: /Tables, charts, filters/,
     keys: ["React", "Zustand", "Tailwind", "Socket.io"],
     link: "See Arnio",
-    target: "work-arnio",
+    href: "/work/arnio",
   },
   {
     name: "Business website",
@@ -27,7 +27,7 @@ const SERVICES = [
     result: /A fast site in Next\.js/,
     keys: ["Next.js", "Tailwind", "WordPress", "Elementor"],
     link: "See the sites",
-    target: "work-sites",
+    href: "#work-sites",
   },
   {
     name: "Voice or chat agent",
@@ -35,7 +35,7 @@ const SERVICES = [
     result: /An agent that listens/,
     keys: ["Voice agents", "Speech to text", "LLMs", "Webhooks"],
     link: "Ask me about it",
-    target: "contact",
+    href: "#contact",
   },
 ];
 
@@ -66,7 +66,7 @@ async function expectComplete(page: Page) {
     await expect(row.getByText(service.result)).toBeVisible();
     const link = row.getByRole("link", { name: service.link });
     await expect(link).toBeVisible();
-    await expect(link).toHaveAttribute("href", `#${service.target}`);
+    await expect(link).toHaveAttribute("href", service.href);
     expect((await link.boundingBox())?.height).toBeGreaterThanOrEqual(44);
   }
 }
@@ -85,7 +85,7 @@ test("complete with JavaScript off", async ({ browser }) => {
 });
 
 test("links land on their targets", async ({ page }) => {
-  for (const { link, target } of SERVICES) {
+  for (const { link, href } of SERVICES) {
     await page.goto("/");
     await page.waitForLoadState("networkidle");
     // Scrolled into view and pressed in one go: Lenis has not heard of the scroll yet.
@@ -95,18 +95,19 @@ test("links land on their targets", async ({ page }) => {
         el.scrollIntoView({ block: "center", behavior: "instant" });
         el.click();
       });
-    await expect(page).toHaveURL(new RegExp(`#${target}$`));
-    const goal = page.locator(`#${target}`);
-    // It rests under the header bar (scroll-padding-top is 72 px). A pinned
-    // panel fills the window instead: its stage has room for the bar.
-    const pinned = await goal.evaluate(
-      (el: HTMLElement) =>
-        el.offsetHeight > window.innerHeight * 2.5 && el.matches("article"),
-    );
+    if (href.startsWith("/")) {
+      await expect(page).toHaveURL(href);
+      await expect(page.locator("h1:visible")).toHaveCount(1);
+      await expect.poll(() => page.evaluate(() => window.scrollY)).toBe(0);
+      continue;
+    }
+    await expect(page).toHaveURL(`/${href}`);
+    const goal = page.locator(href);
+    // It rests under the header bar (scroll-padding-top is 72 px).
     await expect
       .poll(() => goal.evaluate((el) => el.getBoundingClientRect().top))
-      .toBeCloseTo(pinned ? 0 : 72, -0.5);
-    if (target !== "contact") {
+      .toBeCloseTo(72, -0.5);
+    if (href !== "#contact") {
       const name = await goal.getByRole("heading").first().boundingBox();
       expect(name?.y).toBeGreaterThan(72);
       await expect(goal.getByRole("heading").first()).toBeInViewport({

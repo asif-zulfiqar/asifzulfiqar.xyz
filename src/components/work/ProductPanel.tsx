@@ -1,3 +1,4 @@
+import Link from "next/link";
 import type { ReactNode } from "react";
 import { KeycapList } from "@/components/ui/KeycapList";
 import { site } from "@/content/site";
@@ -57,12 +58,12 @@ export function ProductPanel({ product, children }: ProductPanelProps) {
           {(caseStudy ?? live) && (
             <div className="mt-6 flex flex-wrap gap-3 pinned:mt-[clamp(16px,2.6svh,24px)]">
               {caseStudy && (
-                <a
+                <Link
                   href={caseStudy}
                   className={`${BUTTON} bg-hot text-on-hot [--key-edge:var(--hot-edge)]`}
                 >
                   {work.caseStudyLabel}
-                </a>
+                </Link>
               )}
               {live && (
                 <a

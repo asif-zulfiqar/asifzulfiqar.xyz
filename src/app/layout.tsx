@@ -4,6 +4,7 @@ import { SiteFooter } from "@/components/layout/SiteFooter";
 import { SiteHeader } from "@/components/layout/SiteHeader";
 import { SkipLink } from "@/components/layout/SkipLink";
 import { LenisProvider } from "@/components/motion/LenisProvider";
+import { RouteScroll } from "@/components/motion/RouteScroll";
 import { site } from "@/content/site";
 import "@/styles/globals.css";
 
@@ -35,11 +36,17 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={`${interTight.variable} font-sans antialiased`}>
+    // data-scroll-behavior: Next then changes pages without the smooth scroll of globals.css.
+    <html
+      lang="en"
+      data-scroll-behavior="smooth"
+      className={`${interTight.variable} font-sans antialiased`}
+    >
       <body>
         <SkipLink />
         <SiteHeader />
         <LenisProvider>{children}</LenisProvider>
+        <RouteScroll />
         <SiteFooter />
       </body>
     </html>

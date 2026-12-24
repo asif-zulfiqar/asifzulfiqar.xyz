@@ -41,8 +41,11 @@ describe("work", () => {
     for (const href of links) expect(new URL(href).protocol).toBe("https:");
   });
 
-  it("offers no case study until its page exists", () => {
-    for (const product of products) expect(product.caseStudy).toBeUndefined();
+  it("offers a case study for both products", () => {
+    expect(products.map((product) => product.caseStudy)).toEqual([
+      "/work/legacy-trivia",
+      "/work/arnio",
+    ]);
   });
 
   it("says which part of each product was his", () => {

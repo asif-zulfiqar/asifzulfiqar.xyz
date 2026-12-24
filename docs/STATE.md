@@ -1,8 +1,11 @@
 # State (replace this file at the end of every task)
 
-- **Last updated:** 2026-12-24, after K04 (selected work).
-- **Next task:** the two case study pages (Legacy Trivia, Arnio); the spec is not written yet. The stack
-  section comes after them.
+- **Last updated:** 2026-12-24, after K05 (case study pages).
+- **Next task:** the stack section; the spec is not written yet.
+- **Check on the live host after the K05 push:** open one address that nobody has opened before, such as
+  `https://asifzulfiqar.xyz/work/test-1`, with `curl -I` or the Network tab. Correct: status **404** on the
+  **first** request and again on the second. A 200 that turns into a 404 later means `ensureStatic`
+  (ADR-029) does not work there. `/work/arnio` and `/work/legacy-trivia` must be 200. Remove this item then.
 
 ## What exists
 - Shell from K01: `SkipLink`, `SiteHeader`, `MobileMenu`, `SiteFooter`, metadata, Lenis.
@@ -21,20 +24,23 @@
 - `jumpToSection(id)` in `src/components/motion/sectionJump.ts` scrolls with Lenis or natively. It first
   tells Lenis the real position, because Lenis hears of a native scroll one event late.
 - Services (`src/components/services/`, copy in `src/content/services.ts`): Server Components, no motion.
-  Its link targets are one map, `targets`: the two products point at their panels until their case study
-  pages exist.
+  Its link targets are one map, `targets`: case study pages or places on the homepage.
 - Work (`src/components/work/`, copy in `src/content/work.ts`): intro, two `ProductPanel`s, `Sites`. A
-  product's case study button appears once its `caseStudy` link is set. No other change is needed there.
+  product's case study button shows when its `caseStudy` link is set.
+- Case studies (`/work/legacy-trivia`, `/work/arnio`): page and share image in `src/app/work/[slug]/`,
+  components in `src/components/case/`, copy in `src/content/caseStudies.ts`. A new one needs an entry there,
+  with its measured `nameWidth`. Only `AnswerFlow` (the five steps) is a Client Component.
+- Links to other pages use `next/link`, so Back returns to the kept homepage. It stays in the document,
+  hidden: tests must look for visible elements (`main:visible`). Read ADR-031 before adding motion.
 - A panel is pinned by the `pinned` CSS variant; `usePinned` is the same condition in JavaScript
   (ADR-028). `TriviaMotion` and `ArnioMotion` hold the GSAP code and load when their panel comes near
   (`useNearScreen`). Unpinned, Legacy Trivia moves as it passes (`passingRange`), Arnio's buttons swap.
-- `BrowserFrame` and `PhoneFrame` (`src/components/ui/`) are ready for the case studies.
 - `scrollToPosition(top)` in `sectionJump.ts` scrolls to a place that is not an element.
 - `KeycapList` (`src/components/ui/`): small static keycaps that name tools. A key that is `hot` in
   `keyRows` is orange. Reuse it in later sections.
 - `stack`, `about`, `faq`, `contact` are still empty sections.
 - `setGroup` on the keyboard handle is not wired yet: the stack task needs it.
-- Initial JS for `/`: about 155 kB gzip (limit 170). three.js and the engine: 135.7 kB, GSAP and Lenis: 50.4 kB,
+- Initial JS, gzip: about 155 kB for `/` (limit 170), 149 kB for a case study, which never loads three.js. three.js and the engine: 135.7 kB, GSAP and Lenis: 50.4 kB,
   both loaded after hydration.
 
 ## Known issues
@@ -43,6 +49,8 @@
 - The quality steps start after the first moment of rest, so a pointer that never stops delays them.
 - The e2e test "is live, hidden from assistive tech" can pass its 90 s limit on the owner's laptop, where
   3D is drawn in software. It did so before K03 too, and passes on a retry (CI allows two).
+- On Windows only: opening `/work/Arnio` (wrong capitals) with `next start` makes `/work/arnio` a 404 after a
+  restart, until the next build. The disk ignores case and Next caches both in one file.
 - Lighthouse has not been run yet.
 - Vitest fails from a lowercase `d:\` working directory. Run it from `D:\`.
 - Under reduced motion, header links are handled by Next, which scrolls but does not move focus to

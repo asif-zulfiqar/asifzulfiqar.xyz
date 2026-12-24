@@ -2,7 +2,7 @@
 
 import dynamic from "next/dynamic";
 import Image from "next/image";
-import { useId, useRef, useState } from "react";
+import { useId, useState } from "react";
 import { scrollToPosition } from "@/components/motion/sectionJump";
 import { useNearScreen } from "@/components/motion/useNearScreen";
 import { BrowserFrame } from "@/components/ui/BrowserFrame";
@@ -24,14 +24,14 @@ const { frameLabel, groupLabel, note, list } = arnioScreens;
  * a plain list and the buttons are gone.
  */
 export function ArnioScreens() {
-  const framesRef = useRef<HTMLDivElement>(null);
+  const [frames, setFrames] = useState<HTMLDivElement | null>(null);
   const textId = useId();
   const [current, setCurrent] = useState(0);
   const pinned = usePinned();
-  const near = useNearScreen(framesRef);
+  const near = useNearScreen(frames);
 
   const choose = (index: number) => {
-    const panel = framesRef.current?.closest("article");
+    const panel = frames?.closest("article");
     if (!pinned || !panel) {
       setCurrent(index);
       return;
@@ -43,7 +43,7 @@ export function ArnioScreens() {
 
   return (
     <div
-      ref={framesRef}
+      ref={setFrames}
       className="pinned:mx-auto pinned:w-full pinned:max-w-[calc((100svh-265px)*160/106)]"
     >
       <BrowserFrame label={frameLabel} className="max-[640px]:aspect-[4/3]">
@@ -95,7 +95,7 @@ export function ArnioScreens() {
       <p className="mt-2 text-[0.8125rem]">{note}</p>
       {pinned && near && (
         <ArnioMotion
-          framesRef={framesRef}
+          frames={frames}
           count={list.length}
           onScreen={setCurrent}
         />
