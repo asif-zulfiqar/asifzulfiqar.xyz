@@ -1,10 +1,13 @@
 # State (replace this file at the end of every task)
 
-- **Last updated:** 2026-12-24, after K07 (process, about).
-- **Next task:** Questions (FAQ); the spec is not written yet.
+- **Last updated:** 2026-12-24, after K08 (questions; clock moved to the footer).
+- **Next task:** Contact and brief form; the spec is not written yet. The last FAQ answer already names the form
+  ("Pick “A role on your team” in the form").
 - **Check on real phones after the K06 push:** scroll slowly through the stack on one iPhone and one Android
   phone, so that the address bar hides and returns. The section must stay pinned and not jump. Remove this
   item then.
+- **Check on an iPhone after the K08 push:** open question 1, then question 3. The pressed button must not move on
+  the screen. Safari could not be tested here.
 
 ## What exists
 - Shell from K01: `SkipLink`, `SiteHeader`, `MobileMenu`, `SiteFooter`, metadata, Lenis.
@@ -45,15 +48,20 @@
 - Large type: one letter spacing, `--type-tracking` in `tokens.css`, also used by the case study share images.
   A `keycap` button with `aria-pressed="true"` stays down.
 - Process (`src/components/process/`, copy in `src/content/process.ts`): a Server Component, no motion. `process` is
-  not in `sectionIds`, which lists header targets; the FAQ will link to `#process`.
-- About (`src/components/about/`, copy in `src/content/about.ts`): only `LahoreClock` runs in the browser. `useNow`
-  ticks while the page is visible and subscribed, so it stops behind a case study. `clockSentence` compares time
-  zones. The longest sentence, invisible, reserves the height; the time's width in em is measured.
+  not in `sectionIds`, which lists header targets.
+- About (`src/components/about/`, copy in `src/content/about.ts`): a Server Component. It ends with the learning path.
+- Questions (`src/components/faq/`, copy in `src/content/faq.ts`): `FaqList` is the only Client Component, the
+  answers are server nodes. The `scripted` CSS variant makes the plain list into keycaps and a panel. From 861 px
+  all answers share one grid cell, so the panel has one height. Rules: `src/lib/faqState.ts`.
+- `keepInPlace(element, change)` in `sectionJump.ts` holds an element still while the page above it changes (ADR-034).
+- `src/content/targets.ts`: where links in the copy go, shared by services and questions.
+- Footer time: `LahoreTime` with `useVisibleSecond` ticks on the full second, only on screen and in a visible tab.
+  At any other time it says "(UTC+5)". Its width in em is measured. `#local-time` is a link target.
 - The portrait `public/about/asif.webp` can be replaced by another transparent 1200 x 1675 WebP without a code change.
   Then correct its description in `docs/design.md`.
 - `src/app/opengraph-image.png` is a finished picture: a new name or spacing means drawing it again.
-- `faq`, `contact` are still empty sections.
-- Initial JS, gzip: about 159 kB for `/` (limit 170), 148 kB for a case study, which never loads three.js. three.js and the engine: 135.7 kB, GSAP and Lenis: 50.4 kB,
+- `contact` is still an empty section.
+- Initial JS, gzip: about 160 kB for `/` (limit 170), 150 kB for a case study, which never loads three.js. three.js and the engine: 135.7 kB, GSAP and Lenis: 50.4 kB,
   both loaded after hydration.
 
 ## Known issues

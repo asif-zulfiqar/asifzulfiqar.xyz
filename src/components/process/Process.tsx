@@ -4,7 +4,7 @@ import { process, processSteps } from "@/content/process";
 export function Process() {
   return (
     <section
-      id="process"
+      id={process.id}
       className="relative z-1 bg-hot px-gutter py-section text-on-hot"
     >
       <h2 className="text-display">{process.heading}</h2>

@@ -21,6 +21,8 @@ whether to send a message, and a developer judging the code. Build it like a pro
 - Add to `docs/DECISIONS.md` only for a non-obvious choice. No other docs, no logs.
 - Print `git status --short`, `git diff --stat` and one commit message (`feat:` / `fix:` /
   `chore:` / `docs:` / `test:` / `perf:` / `refactor:`, imperative, at most 72 characters).
+  The message is that text only: no `Co-Authored-By`, `Claude-Session`, "Generated with" or other
+  tool line.
 - List what you could not verify.
 
 ## Git: the owner does ALL git

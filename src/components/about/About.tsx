@@ -1,8 +1,7 @@
 import Image from "next/image";
 import { about, learningPath, portrait, projectCounts } from "@/content/about";
-import { LahoreClock } from "./LahoreClock";
 
-/** Who does the work. Only the clock runs in the browser. */
+/** Who does the work. */
 export function About() {
   return (
     <section id="about" className="relative z-1 bg-ground px-gutter py-section">
@@ -44,9 +43,6 @@ export function About() {
             ))}
           </ol>
         </div>
-      </div>
-      <div className="mt-[clamp(40px,6vw,90px)] grid items-center gap-x-[clamp(24px,5vw,80px)] gap-y-4 rounded-[22px] bg-ink p-[clamp(22px,3vw,44px)] text-white min-[801px]:grid-cols-[auto_1fr]">
-        <LahoreClock />
       </div>
     </section>
   );

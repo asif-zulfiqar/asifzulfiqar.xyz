@@ -1,5 +1,5 @@
-import type { SectionId, SiteLink } from "./site";
-import { arnio, sites, trivia } from "./work";
+import type { SiteLink } from "./site";
+import { targets } from "./targets";
 
 /** Copy for the services section. */
 
@@ -11,17 +11,6 @@ export type Service = {
   /** Labels of keys on the 3D keyboard: the tools it is built with. */
   readonly keys: readonly string[];
 };
-
-/** Where each service link goes: a case study page or a place on the homepage. */
-const targets = {
-  trivia: trivia.caseStudy,
-  arnio: arnio.caseStudy,
-  sites: `#${sites.id}`,
-  contact: "#contact",
-} as const satisfies Record<
-  string,
-  `#${SectionId | typeof sites.id}` | `/work/${string}`
->;
 
 export const services = {
   heading: "What you can hire me for",

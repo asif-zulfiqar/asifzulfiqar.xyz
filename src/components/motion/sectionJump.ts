@@ -1,6 +1,8 @@
 type Scroller = {
   /** Scrolls to an element, or to a distance from the top of the page. */
   scrollTo: (target: HTMLElement | number) => void;
+  /** Moves the page at once, also right after its height changed. */
+  place: (top: number) => void;
   /** Ends a glide where the page is now. Must not move the page itself. */
   settle: () => void;
 };
@@ -35,6 +37,21 @@ export function jumpToElement(target: HTMLElement): void {
 export function scrollToPosition(top: number): void {
   if (smoothScroller === null) window.scrollTo({ top });
   else smoothScroller.scrollTo(top);
+}
+
+/**
+ * Runs a change that may alter the height of the page above an element, and
+ * moves the page so that the element stays where it is on the screen. The change
+ * must be in the document when `change` returns; nothing is painted in between.
+ */
+export function keepInPlace(element: Element, change: () => void): void {
+  const before = element.getBoundingClientRect().top;
+  change();
+  const moved = element.getBoundingClientRect().top - before;
+  if (moved === 0) return;
+  const top = window.scrollY + moved;
+  if (smoothScroller === null) window.scrollTo({ top, behavior: "instant" });
+  else smoothScroller.place(top);
 }
 
 /** After a route change: a glide that began on the old page must not go on. */

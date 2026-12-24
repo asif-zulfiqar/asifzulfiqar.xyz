@@ -1,10 +1,11 @@
 import { site } from "@/content/site";
+import { LahoreTime } from "./LahoreTime";
 
 const FOOTER_LINK =
   "inline-flex min-h-11 items-center underline underline-offset-[5px]";
 
 /**
- * Ink footer: contact links, then the name sized to the content width in CSS.
+ * Ink footer: contact links and the time in Lahore, then the name sized to the content width in CSS.
  * Its font size is `100cqi / 5.24`: "Asif Zulfiqar" is 5.163em wide in
  * Inter Tight 600 with `tracking-large` (measured in Chromium), divided by
  * 0.985, the safety margin the reference uses.
@@ -35,6 +36,9 @@ export function SiteFooter() {
           <a href={site.backToTop.href} className={FOOTER_LINK}>
             {site.backToTop.label}
           </a>
+        </li>
+        <li id={site.localTime.id} className="flex min-h-11 items-center">
+          <LahoreTime />
         </li>
       </ul>
       <div className="@container">

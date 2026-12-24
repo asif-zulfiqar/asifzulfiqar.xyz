@@ -61,6 +61,11 @@ export function startSmoothScroll(): () => void {
       lenis.scrollTo(window.scrollY, { immediate: true });
       lenis.scrollTo(target);
     },
+    place: (top) => {
+      // Lenis measures the page late and would limit the target to the old height.
+      lenis.resize();
+      lenis.scrollTo(top, { immediate: true });
+    },
     // Not `scrollTo`: that is limited to the height of the page before (ADR-031).
     settle: () => lenis.reset(),
   });

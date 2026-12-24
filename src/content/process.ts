@@ -8,6 +8,7 @@ export type ProcessStep = {
 };
 
 export const process = {
+  id: "process",
   heading: "How it goes",
   resultLabel: "You get:",
 } as const;

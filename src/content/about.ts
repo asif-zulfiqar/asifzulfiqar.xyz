@@ -1,6 +1,4 @@
-import { compareWithLahore } from "@/lib/clock";
-
-/** Copy, picture and clock sentences for the about section. */
+/** Copy and picture for the about section. */
 
 export const about = {
   heading: "I taught myself this",
@@ -44,19 +42,3 @@ export const learningPath = [
     text: "Speech in, a language model in the middle, speech out",
   },
 ] as const;
-
-/** In the HTML, before the browser knows the visitor's time zone. */
-export const CLOCK_SENTENCE = "That is the time in Lahore, UTC+5.";
-
-/** Compares both clocks. For the argument see `compareWithLahore`. */
-export function clockSentence(timezoneOffset: number): string {
-  const result = compareWithLahore(timezoneOffset);
-  const comparison =
-    result.relation === "same"
-      ? "It is the same time where you are"
-      : `I am ${result.difference} ${result.relation === "ahead" ? "ahead of" : "behind"} you`;
-  return `That is the time in Lahore. ${comparison}, and I reply by email, so nothing waits for a call.`;
-}
-
-/** The longest one a real time zone gives (UTC-9:30). It reserves the height. */
-export const LONGEST_CLOCK_SENTENCE = clockSentence(570);

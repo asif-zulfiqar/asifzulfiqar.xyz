@@ -19,6 +19,16 @@ const STACK_BUTTONS = ["Front end", "Back end", "Voice", "Websites"];
 const SITE_LINKS = ["Ultra Fit Mealz", "Xtreme Fence", "Wappr"].map(
   (name) => `Visit the site ${name} (opens in a new tab)`,
 );
+const QUESTIONS = [
+  "How much will it cost?",
+  "Will I own the code?",
+  "I have a design. Can you build it?",
+  "Can you fix the site I already have?",
+  "Can I edit the site myself?",
+  "Who will I be talking to?",
+  "What about the time difference?",
+  "Are you open to a job?",
+];
 /** Controls on a light ground, outside the bar and the footer. */
 const ON_LIGHT = [
   "Skip to content",
@@ -28,6 +38,7 @@ const ON_LIGHT = [
   "Let's talk",
   ...SERVICE_LINKS,
   ...SITE_LINKS,
+  ...QUESTIONS,
 ];
 
 function nav(page: Page): Locator {
@@ -337,7 +348,7 @@ test.describe("keyboard", () => {
     await page.setViewportSize({ width: 1440, height: 900 });
     await page.goto("/");
     const names: string[] = [];
-    for (let i = 0; i < 34; i += 1) {
+    for (let i = 0; i < 43; i += 1) {
       await page.keyboard.press("Tab");
       const ring = await focusedRing(page);
       expect(ring).not.toBeNull();
@@ -345,7 +356,7 @@ test.describe("keyboard", () => {
       names.push(ring.name);
       expect(ring.outline, ring.name).toBe("solid");
       expect(ring.width, ring.name).toBeGreaterThanOrEqual(3);
-      // Bar, footer, stack and product panels are dark: white ring. The rest is on a light ground: ink ring.
+      // Bar, footer, stack, product panels and the open answer are dark: white ring. The rest is on a light ground: ink ring.
       expect(ring.colour, ring.name).toBe(
         ON_LIGHT.includes(ring.name) && !ring.inBar ? ring.ink : WHITE,
       );
@@ -366,6 +377,9 @@ test.describe("keyboard", () => {
       ...SCREEN_BUTTONS,
       ...SITE_LINKS,
       ...STACK_BUTTONS,
+      ...QUESTIONS.slice(0, 1),
+      "Describe your project",
+      ...QUESTIONS.slice(1),
       "hello@asifzulfiqar.xyz",
       "GitHub (opens in a new tab)",
       "LinkedIn (opens in a new tab)",

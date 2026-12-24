@@ -132,10 +132,14 @@ export function controlKeyboard(
     signal,
   });
   document.addEventListener("click", onClick, { signal });
+  // An answer that opens or closes moves the sections without a scroll. Also runs now.
+  const heightObserver = new ResizeObserver(sync);
+  heightObserver.observe(document.body);
   sync();
 
   return () => {
     listeners.abort();
+    heightObserver.disconnect();
     stopWatchingRoom();
     cancelAnimationFrame(hoverFrame);
     setHand(false);

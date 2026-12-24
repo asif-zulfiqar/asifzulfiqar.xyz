@@ -44,6 +44,7 @@ export const site = {
     { label: "LinkedIn", href: "https://linkedin.com/in/asif-zulfiqar" },
   ],
   backToTop: { label: "Back to top", href: "#top" },
+  localTime: { id: "local-time", place: "Lahore, PK", zone: "(UTC+5)" },
   newTabHint: "(opens in a new tab)",
 } as const satisfies {
   nav: readonly SiteLink[];

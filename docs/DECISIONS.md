@@ -114,3 +114,8 @@ is deprecated in the standard but supported everywhere, and nothing else in CSS 
 (`data-keyboard-room`) takes what heading, text and buttons do not need. The controller reports it, and
 `stackPose.ts` projects the keyboard and scales it down until all four poses fit. Constants for each screen
 size would be wrong as soon as a line of text wraps. The same box holds the still keys when 3D cannot start.
+
+**ADR-034 A pressed question is held in place by our own scroll.** On a small screen the answer above closes when
+another opens, and the pressed button would jump up. Scroll anchoring does not exist in every browser and picks its
+own anchor. So the change is applied with `flushSync`, the heading is measured before and after, and the page
+moves by the difference before it is painted. Lenis measures the page up to 250 ms late, so it is told to measure first.
