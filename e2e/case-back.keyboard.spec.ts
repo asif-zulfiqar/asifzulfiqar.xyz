@@ -6,9 +6,9 @@ test.use({ viewport: { width: 920, height: 660 } });
 
 const WEBGL = { timeout: 45_000 };
 const word = (page: Page) => page.locator("main [aria-hidden] span.block");
-const moved = (page: Page) =>
+const moved = (page: Page, id = "work-legacy-trivia") =>
   page
-    .locator("#work-legacy-trivia img")
+    .locator(`#${id} img`)
     .first()
     .evaluate((img) =>
       Math.abs(new DOMMatrix(getComputedStyle(img).transform).m42),
@@ -44,6 +44,8 @@ test("homepage, case study and Back, three times: all still works (ADR-005)", as
     await page.waitForTimeout(600);
     const before = await page.evaluate(() => window.scrollY);
     const shift = await moved(page);
+    // From the second round on it ends in the place the last link went to.
+    const address = page.url();
 
     await page
       .locator("#work-legacy-trivia")
@@ -54,7 +56,7 @@ test("homepage, case study and Back, three times: all still works (ADR-005)", as
     await expect(page.locator("canvas")).toHaveCount(0);
 
     await page.goBack();
-    await expect(page).toHaveURL("/");
+    await expect(page).toHaveURL(address);
     await expect
       .poll(() => page.evaluate(() => window.scrollY))
       .toBeCloseTo(before, -0.5);
@@ -74,6 +76,25 @@ test("homepage, case study and Back, three times: all still works (ADR-005)", as
         page.locator("#work-arnio").getByRole("button", { name }),
       ).toHaveAttribute("aria-pressed", "true");
     }
+
+    // "See Nimbu" lands on the pinned panel, which still follows the scroll.
+    await page
+      .getByRole("link", { name: "See Nimbu" })
+      .evaluate((el: HTMLElement) => {
+        el.scrollIntoView({ block: "center", behavior: "instant" });
+        el.click();
+      });
+    const nimbu = page.locator("#work-nimbu");
+    await expect
+      .poll(() => nimbu.evaluate((el) => el.getBoundingClientRect().top), {
+        timeout: 20_000,
+      })
+      .toBeCloseTo(0, -0.5);
+    await expect(nimbu.getByRole("heading")).toBeInViewport({ ratio: 1 });
+    // Until the glide has ended, Lenis takes back a scroll made by a script.
+    await expect(page.locator("html")).not.toHaveClass(/lenis-scrolling/);
+    await scrollPinned(page, "work-nimbu", 0.5);
+    await expect.poll(() => moved(page, "work-nimbu")).toBeGreaterThan(10);
 
     // The rotating word.
     await page.evaluate(() => window.scrollTo({ top: 0, behavior: "instant" }));

@@ -50,7 +50,7 @@ export const faqEntries: readonly FaqEntry[] = [
     answer: "On WordPress, yes.",
     detail:
       "I show you how before I hand it over. For a custom app, we agree at the start which parts you want to edit.",
-    link: { label: "See the sites", href: targets.sites },
+    link: { label: "Ask about your site", href: targets.contact },
   },
   {
     question: "Who will I be talking to?",

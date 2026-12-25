@@ -8,7 +8,7 @@ import { refreshAfterFonts } from "./refreshAfterFonts";
 
 gsap.registerPlugin(useGSAP, ScrollTrigger);
 
-type TriviaMotionProps = {
+type LongPageMotionProps = {
   /** State, not a ref: a ref is still empty when React shows the page again (ADR-031). */
   frames: HTMLDivElement | null;
   pinned: boolean;
@@ -23,7 +23,7 @@ function travel(page: HTMLElement): number {
  * Ties the long pages to the scroll: over the whole pinned stretch, or while
  * the frames pass through the window. Loaded on demand, because it brings GSAP.
  */
-export function TriviaMotion({ frames, pinned }: TriviaMotionProps) {
+export function LongPageMotion({ frames, pinned }: LongPageMotionProps) {
   useGSAP(
     () => {
       const panel = frames?.closest("article");

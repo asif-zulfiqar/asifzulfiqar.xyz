@@ -32,8 +32,8 @@ const FAQ = [
   [
     "Can I edit the site myself?",
     "On WordPress, yes.",
-    "See the sites",
-    "#work-sites",
+    "Ask about your site",
+    "#contact",
   ],
   ["Who will I be talking to?", "Me. Only me.", "Read about me", "#about"],
   [

@@ -10,7 +10,7 @@ export type WorkPicture = {
 export type Product = {
   /** The panel's id: a link target. */
   readonly id: string;
-  readonly ground: "trivia" | "arnio";
+  readonly ground: "trivia" | "arnio" | "nimbu";
   readonly name: string;
   readonly summary: string;
   readonly needed: string;
@@ -27,30 +27,20 @@ export type ProductScreen = {
   readonly picture: WorkPicture;
 };
 
-export type BusinessSite = {
-  readonly name: string;
-  readonly text: string;
-  readonly tools: string;
-  readonly href: string;
-  readonly ground: "ufm" | "fence" | "wappr";
-  readonly picture: WorkPicture;
-  readonly phone?: WorkPicture;
+/** A long page in a browser and on a phone. */
+export type LongPages = {
+  readonly frameLabel: string;
+  readonly page: WorkPicture;
+  readonly phone: WorkPicture;
 };
 
 export const work = {
   heading: "Selected work",
-  lead: "Two products and three business sites. For each one: what was needed, what I built, and which part was mine.",
+  lead: "Three projects. For each one: what was needed, what I built, and which part was mine.",
   neededLabel: "What was needed",
   builtLabel: "What I built",
   toolsLabel: "Built with",
   caseStudyLabel: "Read the case study",
-} as const;
-
-export const sites = {
-  id: "work-sites",
-  heading: "Sites for real businesses",
-  lead: "Local businesses and startups need a page that explains the offer fast and makes the next step obvious.",
-  linkLabel: "Visit the site",
 } as const;
 
 export const trivia = {
@@ -82,11 +72,7 @@ export const triviaScreens = {
     width: 485,
     height: 2864,
   },
-} as const satisfies {
-  frameLabel: string;
-  page: WorkPicture;
-  phone: WorkPicture;
-};
+} as const satisfies LongPages;
 
 export const arnio = {
   id: "work-arnio",
@@ -143,50 +129,32 @@ export const arnioScreens: {
   ],
 };
 
-export const siteList: readonly BusinessSite[] = [
-  {
-    name: "Ultra Fit Mealz",
-    text: "A meal prep company near Toronto. The page answers the questions people have before a first order: what is in it, where it is delivered and what it costs to try.",
-    tools: "WordPress, Elementor",
-    href: "https://ultrafitmealz.com",
-    ground: "ufm",
-    picture: {
-      src: "/work/ufm.webp",
-      alt: "Ultra Fit Mealz home page",
-      width: 1280,
-      height: 800,
-    },
-    phone: {
-      src: "/work/ufm-m.webp",
-      alt: "Ultra Fit Mealz on a phone",
-      width: 485,
-      height: 992,
-    },
+export const nimbu = {
+  id: "work-nimbu",
+  ground: "nimbu",
+  name: "Nimbu",
+  summary:
+    "A website for a studio that builds mobile apps for local businesses. One clear offer, two plans and a short form.",
+  needed:
+    "First built for a startup that sells apps by subscription. Shown here with a new brand.",
+  built:
+    "The whole front end: home, industries, pricing and contact, from phone to desktop, with checked forms.",
+  tools: ["Next.js", "React", "Tailwind", "GSAP"],
+  live: { label: "Visit Nimbu", href: "https://nimbu-web.vercel.app" },
+} as const satisfies Product;
+
+export const nimbuScreens = {
+  frameLabel: "Home page",
+  page: {
+    src: "/work/nb-home.webp",
+    alt: "The Nimbu home page, from the hero to the app screens",
+    width: 1300,
+    height: 3650,
   },
-  {
-    name: "Xtreme Fence",
-    text: "A fence installer in South Florida. Services, areas served and financing are one click away, and the quote button stays in reach.",
-    tools: "WordPress",
-    href: "https://xtremefencefl.com",
-    ground: "fence",
-    picture: {
-      src: "/work/fence.webp",
-      alt: "Xtreme Fence home page",
-      width: 1280,
-      height: 800,
-    },
+  phone: {
+    src: "/work/nb-m-home.webp",
+    alt: "The same page on a phone",
+    width: 485,
+    height: 3079,
   },
-  {
-    name: "Wappr",
-    text: "A startup selling mobile apps by subscription. One offer in large type, then how it works, then the form.",
-    tools: "Next.js landing page",
-    href: "https://wappr-landing-page.vercel.app",
-    ground: "wappr",
-    picture: {
-      src: "/work/wappr.webp",
-      alt: "Wappr home page",
-      width: 1290,
-      height: 806,
-    },
-  },
-];
+} as const satisfies LongPages;

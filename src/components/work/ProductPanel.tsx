@@ -4,9 +4,17 @@ import { KeycapList } from "@/components/ui/KeycapList";
 import { site } from "@/content/site";
 import { work, type Product } from "@/content/work";
 
-const GROUND = { trivia: "bg-trivia", arnio: "bg-arnio" } as const;
+/**
+ * The ground, and what goes with it: the colour of the text, the line and the
+ * focus ring, and the hard edge under the grey and white keycaps.
+ */
+const GROUND = {
+  trivia: "bg-trivia [--on-panel:var(--white)] [--panel-edge:var(--edge)]",
+  arnio: "bg-arnio [--on-panel:var(--white)] [--panel-edge:var(--edge)]",
+  nimbu: "bg-nimbu [--on-panel:var(--ink)] [--panel-edge:var(--nimbu-edge)]",
+} as const;
 const BUTTON =
-  "keycap inline-flex min-h-[50px] items-center rounded-xl px-6 font-bold no-underline focus-visible:outline-white";
+  "keycap inline-flex min-h-[50px] items-center rounded-xl px-6 font-bold no-underline focus-visible:outline-(color:--on-panel)";
 
 type ProductPanelProps = {
   product: Product;
@@ -31,7 +39,7 @@ export function ProductPanel({ product, children }: ProductPanelProps) {
       id={id}
       aria-labelledby={`${id}-name`}
       // Pinned, a link lands where the stage starts to stick: this cancels scroll-padding-top.
-      className={`relative z-1 text-white pinned:h-[260vh] pinned:-scroll-mt-[4.5rem] ${GROUND[product.ground]}`}
+      className={`relative z-1 text-(--on-panel) pinned:h-[260vh] pinned:-scroll-mt-[4.5rem] ${GROUND[product.ground]}`}
     >
       <div className="grid gap-x-[clamp(24px,4vw,70px)] gap-y-9 px-gutter pt-16 pb-[72px] min-[901px]:grid-cols-[minmax(0,0.62fr)_minmax(0,1fr)] min-[901px]:items-center pinned:sticky pinned:top-0 pinned:min-h-svh pinned:pt-[86px] pinned:pb-[clamp(16px,3.7svh,34px)]">
         <div>
@@ -44,7 +52,7 @@ export function ProductPanel({ product, children }: ProductPanelProps) {
           <p className="mt-[22px] mb-6 max-w-[24em] text-[clamp(1.1875rem,1.6vw,1.5rem)] leading-[1.3] tracking-[-0.01em] pinned:mt-[clamp(10px,2.4svh,22px)] pinned:mb-[clamp(12px,2.6svh,24px)] pinned:text-[length:clamp(1.0625rem,min(1.6vw,2.7svh),1.5rem)]">
             {product.summary}
           </p>
-          <dl className="grid max-w-[31em] gap-3 border-t border-white pt-4 text-small pinned:gap-[clamp(6px,1.3svh,12px)] pinned:pt-[clamp(8px,1.7svh,16px)]">
+          <dl className="grid max-w-[31em] gap-3 border-t border-(--on-panel) pt-4 text-small pinned:gap-[clamp(6px,1.3svh,12px)] pinned:pt-[clamp(8px,1.7svh,16px)]">
             {facts.map(({ label, text }) => (
               <div key={label}>
                 <dt className="font-bold">{label}</dt>
@@ -70,7 +78,7 @@ export function ProductPanel({ product, children }: ProductPanelProps) {
                   href={live.href}
                   target="_blank"
                   rel="noopener"
-                  className={`${BUTTON} bg-white text-ink`}
+                  className={`${BUTTON} bg-white text-ink [--key-edge:var(--panel-edge)]`}
                 >
                   {live.label}
                   <span className="sr-only"> {site.newTabHint}</span>

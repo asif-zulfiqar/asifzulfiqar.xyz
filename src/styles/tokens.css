@@ -36,9 +36,9 @@
   /* One colour per project */
   --trivia: #5a07e0;
   --arnio: #0b3fe0;
-  --ufm: #3a2418;
-  --fence: #4fae2a;
-  --wappr: #1b5cf0;
+  --nimbu: #c3b1f8;
+  /* Keycap edges on it: --edge is as light as the lilac. */
+  --nimbu-edge: #7355c4;
 
   /* Browser and phone frames around project screens */
   --device: #0c0c0e;

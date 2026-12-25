@@ -16,11 +16,19 @@ const PHONE = { width: 390, height: 844 };
 /** Wide, but too short to pin. */
 const SHORT = { width: 1366, height: 600 };
 
+/** The two panels with a long page in a browser and on a phone. */
+const LONG_PAGES = [
+  ["Legacy Trivia", "work-legacy-trivia"],
+  ["Nimbu", "work-nimbu"],
+] as const;
+
 const trivia = (page: Page) => page.locator("article#work-legacy-trivia");
+const nimbu = (page: Page) => page.locator("article#work-nimbu");
 const arnio = (page: Page) => page.locator("article#work-arnio");
 const button = (page: Page, name: string) =>
   arnio(page).getByRole("button", { name });
-const longPage = (page: Page) => trivia(page).locator("img").first();
+const longPage = (page: Page, id: string) =>
+  page.locator(`article#${id} img`).first();
 
 /** The distance to the window top when a panel is `progress` through its pin. */
 async function scrollPinned(page: Page, id: string, progress: number) {
@@ -36,11 +44,10 @@ async function scrollPinned(page: Page, id: string, progress: number) {
   );
 }
 
-/** Puts the top of the Legacy Trivia frames at a share of the window height. */
-async function placeFrames(page: Page, share: number) {
-  await page.evaluate((at) => {
-    const frames = document.querySelector("#work-legacy-trivia img")
-      ?.parentElement?.parentElement;
+/** Puts the top of a panel's frames at a share of the window height. */
+async function placeFrames(page: Page, id: string, share: number) {
+  await longPage(page, id).evaluate((img, at) => {
+    const frames = img.parentElement?.parentElement;
     if (!frames) throw new Error("No frames");
     const top = frames.getBoundingClientRect().top + window.scrollY;
     window.scrollTo({
@@ -51,8 +58,8 @@ async function placeFrames(page: Page, share: number) {
 }
 
 /** How far the long page has moved: 0 is its top, 1 its end. */
-async function moved(page: Page): Promise<number> {
-  return longPage(page).evaluate((img: HTMLElement) => {
+async function moved(page: Page, id: string): Promise<number> {
+  return longPage(page, id).evaluate((img: HTMLElement) => {
     const frame = img.parentElement;
     if (!frame) throw new Error("No frame");
     const y = new DOMMatrix(getComputedStyle(img).transform).m42;
@@ -87,20 +94,22 @@ const panelHeight = (page: Page, id: string) =>
 test.describe("pinned", () => {
   test.use({ viewport: WIDE });
 
-  test("Legacy Trivia: the page moves from top to bottom", async ({ page }) => {
-    await page.goto("/");
-    await page.evaluate(() => document.fonts.ready);
-    expect(await panelHeight(page, "work-legacy-trivia")).toBe(900 * 2.6);
-    const name = trivia(page).getByRole("heading");
-    const places: number[] = [];
-    for (const progress of [0, 0.5, 1]) {
-      await scrollPinned(page, "work-legacy-trivia", progress);
-      await expect.poll(() => moved(page)).toBeCloseTo(progress, 1);
-      places.push((await name.boundingBox())?.y ?? -1);
-    }
-    // The text beside it stays where it is.
-    expect(Math.max(...places) - Math.min(...places)).toBeLessThan(1);
-  });
+  for (const [label, id] of LONG_PAGES) {
+    test(`${label}: the page moves from top to bottom`, async ({ page }) => {
+      await page.goto("/");
+      await page.evaluate(() => document.fonts.ready);
+      expect(await panelHeight(page, id)).toBe(900 * 2.6);
+      const name = page.locator(`#${id}`).getByRole("heading");
+      const places: number[] = [];
+      for (const progress of [0, 0.5, 1]) {
+        await scrollPinned(page, id, progress);
+        await expect.poll(() => moved(page, id)).toBeCloseTo(progress, 1);
+        places.push((await name.boundingBox())?.y ?? -1);
+      }
+      // The text beside it stays where it is.
+      expect(Math.max(...places) - Math.min(...places)).toBeLessThan(1);
+    });
+  }
 
   test("Arnio: scrolling goes through the screens", async ({ page }) => {
     await page.goto("/");
@@ -138,16 +147,22 @@ test.describe("pinned", () => {
     page,
   }) => {
     await page.goto("/");
-    await scrollPinned(page, "work-legacy-trivia", 0.5);
-    await expect.poll(() => moved(page)).toBeCloseTo(0.5, 1);
+    for (const [, id] of LONG_PAGES) {
+      await scrollPinned(page, id, 0.5);
+      await expect.poll(() => moved(page, id)).toBeCloseTo(0.5, 1);
+    }
     await page.emulateMedia({ reducedMotion: "reduce" });
-    await expect.poll(() => moved(page)).toBe(0);
-    expect(await panelHeight(page, "work-legacy-trivia")).toBeLessThan(900);
+    for (const [, id] of LONG_PAGES) {
+      await expect.poll(() => moved(page, id)).toBe(0);
+      expect(await panelHeight(page, id)).toBeLessThan(900);
+    }
     await button(page, "Admin").click();
     await expectScreen(page, 3);
     await page.emulateMedia({ reducedMotion: "no-preference" });
-    await scrollPinned(page, "work-legacy-trivia", 1);
-    await expect.poll(() => moved(page)).toBeCloseTo(1, 1);
+    for (const [, id] of LONG_PAGES) {
+      await scrollPinned(page, id, 1);
+      await expect.poll(() => moved(page, id)).toBeCloseTo(1, 1);
+    }
   });
 
   for (const [width, height] of [
@@ -159,7 +174,7 @@ test.describe("pinned", () => {
       await page.setViewportSize({ width, height });
       await page.goto("/");
       await page.evaluate(() => document.fonts.ready);
-      for (const id of ["work-legacy-trivia", "work-arnio"]) {
+      for (const id of ["work-legacy-trivia", "work-arnio", "work-nimbu"]) {
         await scrollPinned(page, id, 0.5);
         const edges = await page.locator(`#${id}`).evaluate((panel) => {
           const parts = [
@@ -192,33 +207,35 @@ test.describe("not pinned", () => {
     ["at 390 px", PHONE],
     ["in a short window", SHORT],
   ] as const) {
-    test(`Legacy Trivia moves as it passes ${label}`, async ({ page }) => {
-      await page.setViewportSize(viewport);
-      await page.goto("/");
-      const height = await panelHeight(page, "work-legacy-trivia");
-      expect(height).toBeLessThan(viewport.height * 1.5);
-      // Just coming into view: still at the top of the page.
-      await placeFrames(page, 0.9);
-      await page.waitForTimeout(500);
-      expect(await moved(page)).toBe(0);
-      const seen: number[] = [];
-      for (const share of [0.45, 0.3]) {
-        await placeFrames(page, share);
-        await expect
-          .poll(() => moved(page))
-          .toBeGreaterThan((seen.at(-1) ?? 0) + 0.05);
-        seen.push(await moved(page));
-      }
-      expect(seen.at(-1)).toBeLessThan(1);
-      // The end shows before the frames leave.
-      const last = await longPage(page).evaluate((img) => {
-        const frame = img.parentElement?.parentElement;
-        return -(frame?.clientHeight ?? 0) / 2 / window.innerHeight;
+    for (const [name, id] of LONG_PAGES) {
+      test(`${name} moves as it passes ${label}`, async ({ page }) => {
+        await page.setViewportSize(viewport);
+        await page.goto("/");
+        const height = await panelHeight(page, id);
+        expect(height).toBeLessThan(viewport.height * 1.5);
+        // Just coming into view: still at the top of the page.
+        await placeFrames(page, id, 0.9);
+        await page.waitForTimeout(500);
+        expect(await moved(page, id)).toBe(0);
+        const seen: number[] = [];
+        for (const share of [0.45, 0.3]) {
+          await placeFrames(page, id, share);
+          await expect
+            .poll(() => moved(page, id))
+            .toBeGreaterThan((seen.at(-1) ?? 0) + 0.05);
+          seen.push(await moved(page, id));
+        }
+        expect(seen.at(-1)).toBeLessThan(1);
+        // The end shows before the frames leave.
+        const last = await longPage(page, id).evaluate((img) => {
+          const frame = img.parentElement?.parentElement;
+          return -(frame?.clientHeight ?? 0) / 2 / window.innerHeight;
+        });
+        await placeFrames(page, id, last);
+        await expect.poll(() => moved(page, id)).toBeCloseTo(1, 2);
+        expect(await panelHeight(page, id)).toBe(height);
       });
-      await placeFrames(page, last);
-      await expect.poll(() => moved(page)).toBeCloseTo(1, 2);
-      expect(await panelHeight(page, "work-legacy-trivia")).toBe(height);
-    });
+    }
   }
 
   test("the motion loads only when the panel comes near", async ({ page }) => {
@@ -230,7 +247,7 @@ test.describe("not pinned", () => {
     await page.goto("/");
     await page.waitForLoadState("networkidle");
     const atTop = scripts.length;
-    await placeFrames(page, 0.5);
+    await placeFrames(page, "work-legacy-trivia", 0.5);
     await expect.poll(() => scripts.length).toBeGreaterThan(atTop);
   });
 
@@ -256,9 +273,11 @@ test.describe("not pinned", () => {
       await page.setViewportSize(viewport);
       await page.emulateMedia({ reducedMotion: "reduce" });
       await page.goto("/");
-      await placeFrames(page, 0.3);
-      await page.waitForTimeout(500);
-      expect(await moved(page)).toBe(0);
+      for (const [, id] of LONG_PAGES) {
+        await placeFrames(page, id, 0.3);
+        await page.waitForTimeout(500);
+        expect(await moved(page, id)).toBe(0);
+      }
       await button(page, "Analytics").click();
       await expectScreen(page, 1);
     });
@@ -274,7 +293,7 @@ test.describe("not pinned", () => {
       });
       const page = await context.newPage();
       await page.goto("/");
-      for (const panel of [trivia(page), arnio(page)]) {
+      for (const panel of [trivia(page), arnio(page), nimbu(page)]) {
         expect((await panel.boundingBox())?.height).toBeLessThan(1300);
       }
       await expect(arnio(page).getByRole("button")).toHaveCount(0);
@@ -286,7 +305,8 @@ test.describe("not pinned", () => {
       await expect(arnio(page).getByRole("img")).toHaveAccessibleName(
         "Arnio Inbox screen",
       );
-      await expect(trivia(page).getByRole("img")).toHaveCount(2);
+      for (const panel of [trivia(page), nimbu(page)])
+        await expect(panel.getByRole("img")).toHaveCount(2);
       await context.close();
     });
   }
@@ -296,9 +316,7 @@ test("links open the live sites in a new tab and say so", async ({ page }) => {
   await page.goto("/");
   for (const [name, href] of [
     ["Visit pairpel.com", "https://pairpel.com"],
-    ["Visit the site Ultra Fit Mealz", "https://ultrafitmealz.com"],
-    ["Visit the site Xtreme Fence", "https://xtremefencefl.com"],
-    ["Visit the site Wappr", "https://wappr-landing-page.vercel.app"],
+    ["Visit Nimbu", "https://nimbu-web.vercel.app"],
   ] as const) {
     const link = page.getByRole("link", {
       name: `${name} (opens in a new tab)`,
@@ -316,24 +334,68 @@ test("links open the live sites in a new tab and say so", async ({ page }) => {
       panel.getByRole("link", { name: "Read the case study" }),
     ).toHaveAttribute("href", href);
   }
+  await expect(nimbu(page).getByRole("link")).toHaveCount(1);
 });
 
-test("headings: h2, two h3, h2, three h3", async ({ page }) => {
+test("text, line, focus ring and keycap edges follow the panel", async ({
+  page,
+}) => {
+  await page.goto("/");
+  for (const [panel, text, edge] of [
+    [trivia(page), "--white", "--edge"],
+    [arnio(page), "--white", "--edge"],
+    [nimbu(page), "--ink", "--nimbu-edge"],
+  ] as const) {
+    // A real Tab press, so that the browser shows the ring.
+    await panel.getByRole("link").first().focus();
+    await page.keyboard.press("Shift+Tab");
+    await page.keyboard.press("Tab");
+    const seen = await panel.evaluate(
+      (el, [textToken, edgeToken]) => {
+        const resolve = (token: string) => {
+          const probe = document.createElement("span");
+          probe.style.color = `var(${token})`;
+          document.body.append(probe);
+          const { color } = getComputedStyle(probe);
+          probe.remove();
+          return color;
+        };
+        const style = (selector: string) => {
+          const part = el.querySelector(selector);
+          if (!part) throw new Error(`No ${selector}`);
+          return getComputedStyle(part);
+        };
+        const link = el.querySelector("a[target=_blank]");
+        return {
+          text: resolve(textToken),
+          edge: resolve(edgeToken),
+          heading: style("h3").color,
+          fact: style("dd").color,
+          line: style("dl").borderTopColor,
+          ring: style("a:focus-visible").outlineColor,
+          tools: [...el.querySelectorAll('[aria-label="Built with"] li')].map(
+            (key) => getComputedStyle(key).boxShadow,
+          ),
+          live: link && getComputedStyle(link).boxShadow,
+        };
+      },
+      [text, edge] as const,
+    );
+    for (const part of ["heading", "fact", "line", "ring"] as const)
+      expect(seen[part], part).toBe(seen.text);
+    for (const shadow of seen.tools) expect(shadow).toContain(seen.edge);
+    if (seen.live !== null) expect(seen.live).toContain(seen.edge);
+  }
+});
+
+test("headings: h2, then three h3", async ({ page }) => {
   await page.goto("/");
   await expect(
     page.locator(
-      ":is(#work, #work-legacy-trivia, #work-arnio, #work-sites) :is(h1, h2, h3, h4)",
+      ":is(#work, #work-legacy-trivia, #work-arnio, #work-nimbu) :is(h1, h2, h3, h4)",
     ),
-  ).toHaveText([
-    "Selected work",
-    "Legacy Trivia",
-    "Arnio",
-    "Sites for real businesses",
-    "Ultra Fit Mealz",
-    "Xtreme Fence",
-    "Wappr",
-  ]);
-  await expect(page.locator("#work h2, #work-sites h2")).toHaveCount(2);
+  ).toHaveText(["Selected work", "Legacy Trivia", "Arnio", "Nimbu"]);
+  await expect(page.locator("#work h2")).toHaveCount(1);
 });
 
 test("every picture is lazy, loads, and has its true proportions", async ({
@@ -341,7 +403,7 @@ test("every picture is lazy, loads, and has its true proportions", async ({
 }) => {
   await page.goto("/");
   const pictures = page.locator("[id^=work] img");
-  await expect(pictures).toHaveCount(10);
+  await expect(pictures).toHaveCount(8);
   for (const picture of await pictures.all()) {
     await expect(picture).toHaveAttribute("loading", "lazy");
     await picture.evaluate((el) =>

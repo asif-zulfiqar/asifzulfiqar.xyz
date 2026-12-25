@@ -4,7 +4,7 @@ import { faqEntries } from "./faq";
 import { process } from "./process";
 import { sectionIds, site } from "./site";
 import { targets } from "./targets";
-import { sites } from "./work";
+import { nimbu } from "./work";
 
 describe("faq", () => {
   it("has eight different questions, cost first", () => {
@@ -24,7 +24,7 @@ describe("faq", () => {
 });
 
 it("every target is a place on the homepage or a case study", () => {
-  const places = [...sectionIds, sites.id, process.id, site.localTime.id];
+  const places = [...sectionIds, nimbu.id, process.id, site.localTime.id];
   const known = [...places.map((id) => `#${id}`), ...caseSlugs.map(casePath)];
   for (const href of Object.values(targets)) expect(known).toContain(href);
 });

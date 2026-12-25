@@ -1,6 +1,6 @@
 # State (replace this file at the end of every task)
 
-- **Last updated:** 2026-12-25, after K09 (contact and brief form; two FAQ texts).
+- **Last updated:** 2026-12-26, after K10 (Nimbu replaces the three business sites).
 - **Next task:** Launch: SEO, Lighthouse, real phones.
 - **Owner: to switch on sending** (until then the form opens the visitor's email app, which works):
   1. Create a Resend account and verify the domain asifzulfiqar.xyz there (it gives DNS records to add).
@@ -36,16 +36,18 @@
   tells Lenis the real position, because Lenis hears of a native scroll one event late.
 - Services (`src/components/services/`, copy in `src/content/services.ts`): Server Components, no motion.
   Its link targets are one map, `targets`: case study pages or places on the homepage.
-- Work (`src/components/work/`, copy in `src/content/work.ts`): intro, two `ProductPanel`s, `Sites`. A
-  product's case study button shows when its `caseStudy` link is set.
+- Work (`src/components/work/`, copy in `src/content/work.ts`): intro and three `ProductPanel`s: Legacy
+  Trivia, Arnio, Nimbu. The case study button shows when `caseStudy` is set. `GROUND` in `ProductPanel` sets two
+  variables per panel: `--on-panel` (text, line, focus ring) and `--panel-edge` (edge of its grey and white keycaps).
 - Case studies (`/work/legacy-trivia`, `/work/arnio`): page and share image in `src/app/work/[slug]/`,
   components in `src/components/case/`, copy in `src/content/caseStudies.ts`. A new one needs an entry there,
   with its measured `nameWidth`. Only `AnswerFlow` (the five steps) is a Client Component.
 - Links to other pages use `next/link`, so Back returns to the kept homepage. It stays in the document,
   hidden: tests must look for visible elements (`main:visible`). Read ADR-031 before adding motion.
 - A panel is pinned by the `pinned` CSS variant; `usePinned` is the same condition in JavaScript
-  (ADR-028). `TriviaMotion` and `ArnioMotion` hold the GSAP code and load when their panel comes near
-  (`useNearScreen`). Unpinned, Legacy Trivia moves as it passes (`passingRange`), Arnio's buttons swap.
+  (ADR-028). `LongPageMotion` and `ArnioMotion` hold the GSAP code and load when their panel comes near
+  (`useNearScreen`). `LongPageScreens` takes its pictures as a prop and serves Legacy Trivia and Nimbu. Unpinned, it
+  moves as it passes (`passingRange`); Arnio's buttons swap.
 - `scrollToPosition(top)` in `sectionJump.ts` scrolls to a place that is not an element.
 - `KeycapList` (`src/components/ui/`): small static keycaps that name tools. A key that is `hot` in
   `keyRows` is orange. Reuse it in later sections.
@@ -100,8 +102,9 @@
 - `src/lib/cx.ts` and `motion/useClosestSection.ts` are unused until later tasks.
 - The form has no rate limit (it would need storage). Only the bot field, the server checks and Resend's own account
   limits stand in the way of a flood. Accepted by the owner for now.
+- In e2e tests, wait until `html` has no `lenis-scrolling` class before `window.scrollTo`: Lenis takes back a scroll
+  made by a script while it glides.
 - Playwright treats `aria-disabled="true"` as disabled: `click()` waits for it. Use `click({ force: true })` to test a
   second click while sending.
 - On the loaded laptop a build can pass Playwright's 240 s webServer limit. Then build, start the server yourself and
   run the tests: they reuse it outside CI. On Windows, stopping the shell can leave `next start` running: check the port.
-- Waiting on the owner: confirmation of the process steps.

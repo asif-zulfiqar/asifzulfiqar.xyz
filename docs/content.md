@@ -4,7 +4,7 @@
 Approved copy for the homepage and both case studies is in `docs/reference/keyboard-v2/`
 (`content.js` and `index.html`). Move it into typed files in `src/content`. Do not rewrite it.
 
-The owner has read the FAQ answers and changed two (K09). He still has to confirm the process steps.
+The owner has read the FAQ answers and changed two (K09). He has confirmed the process steps.
 Once copy is in `src/content`, that file is the source, not the reference.
 
 ## Facts
@@ -19,7 +19,9 @@ Once copy is in `src/content`, that file is the source, not the reference.
   end and back end. Another developer built the Unity game. Always say so.
 - **Arnio**: he built the front end from a Figma design. Screens show demo data and say so.
   The owner approved showing them (`public/work/ar-*.webp`).
-- **Ultra Fit Mealz** (WordPress, Elementor), **Xtreme Fence** (WordPress), **Wappr** (Next.js).
+- **Nimbu** (Next.js, React, Tailwind, GSAP, front end only): https://nimbu-web.vercel.app. He first built this
+  site for a startup and rebuilt it with an invented brand. Never call Nimbu a client or a real company, and
+  keep the sentence that says so.
 
 The project list stays as it is for launch. The owner will review it later.
 

@@ -25,11 +25,12 @@ no all caps, no small label above headings, no coloured words inside a heading.
 
 ## Colour
 Tokens are in `src/styles/tokens.css`. Orange belongs to things you press, plus the Process band.
-Text on orange is `on-hot`, never white. Each project owns one full-width colour. There is no
-dark theme.
+Text on orange is `on-hot`, never white. Each project owns one full-width colour, and with
+it the colour of its text, line and focus ring: white on Legacy Trivia and Arnio, `ink` on Nimbu's lilac. The
+keycap edge on lilac is `nimbu-edge`, because the grey one does not show there. There is no dark theme.
 
 Order of grounds: hero `ground`, services `white`, work intro `ink`, Legacy Trivia `trivia`,
-Arnio `arnio`, sites `ground`, stack `night`, process `hot`, about `ground`, FAQ `white`, contact
+Arnio `arnio`, Nimbu `nimbu`, stack `night`, process `hot`, about `ground`, FAQ `white`, contact
 `ground`, footer `ink`.
 
 ## Keycaps

@@ -26,8 +26,8 @@ const SERVICES = [
     text: /^People search for what you do/,
     result: /A fast site in Next\.js/,
     keys: ["Next.js", "Tailwind", "WordPress", "Elementor"],
-    link: "See the sites",
-    href: "#work-sites",
+    link: "See Nimbu",
+    href: "#work-nimbu",
   },
   {
     name: "Voice or chat agent",
@@ -84,7 +84,7 @@ test("complete with JavaScript off", async ({ browser }) => {
   await context.close();
 });
 
-test("links land on their targets", async ({ page }) => {
+test("links land on their targets", async ({ page, isMobile }) => {
   for (const { link, href } of SERVICES) {
     await page.goto("/");
     await page.waitForLoadState("networkidle");
@@ -103,10 +103,12 @@ test("links land on their targets", async ({ page }) => {
     }
     await expect(page).toHaveURL(`/${href}`);
     const goal = page.locator(href);
-    // It rests under the header bar (scroll-padding-top is 72 px).
+    // It rests under the header bar (scroll-padding-top is 72 px). A pinned
+    // panel starts at the very top, and phones do not pin it.
+    const place = href === "#work-nimbu" && !isMobile ? 0 : 72;
     await expect
       .poll(() => goal.evaluate((el) => el.getBoundingClientRect().top))
-      .toBeCloseTo(72, -0.5);
+      .toBeCloseTo(place, -0.5);
     if (href !== "#contact") {
       const name = await goal.getByRole("heading").first().boundingBox();
       expect(name?.y).toBeGreaterThan(72);

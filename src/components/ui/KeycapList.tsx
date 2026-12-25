@@ -16,7 +16,8 @@ type KeycapListProps = {
 
 /**
  * Small keycaps that name tools. They do nothing, so they do not use the
- * `keycap` utility, which reacts to the pointer.
+ * `keycap` utility, which reacts to the pointer. A coloured panel can set
+ * `--panel-edge` where the usual grey edge would not show.
  */
 export function KeycapList({ label, keys }: KeycapListProps) {
   return (
@@ -28,7 +29,7 @@ export function KeycapList({ label, keys }: KeycapListProps) {
           className={`rounded-[10px] px-3.5 pt-2 pb-[9px] text-small leading-tight font-semibold ${
             hotKeys.has(key)
               ? "bg-hot text-on-hot shadow-[0_4px_0_var(--hot-edge)]"
-              : "bg-ground text-ink shadow-[0_4px_0_var(--edge)]"
+              : "bg-ground text-ink shadow-[0_4px_0_var(--panel-edge,var(--edge))]"
           }`}
         >
           {key}

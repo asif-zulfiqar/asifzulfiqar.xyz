@@ -1,10 +1,16 @@
-import { arnio, trivia, work } from "@/content/work";
+import {
+  arnio,
+  nimbu,
+  nimbuScreens,
+  trivia,
+  triviaScreens,
+  work,
+} from "@/content/work";
 import { ArnioScreens } from "./ArnioScreens";
+import { LongPageScreens } from "./LongPageScreens";
 import { ProductPanel } from "./ProductPanel";
-import { Sites } from "./Sites";
-import { TriviaScreens } from "./TriviaScreens";
 
-/** Selected work: the intro, two product panels and the business sites. */
+/** Selected work: the intro and three product panels. */
 export function Work() {
   return (
     <>
@@ -18,12 +24,14 @@ export function Work() {
         </p>
       </section>
       <ProductPanel product={trivia}>
-        <TriviaScreens />
+        <LongPageScreens screens={triviaScreens} />
       </ProductPanel>
       <ProductPanel product={arnio}>
         <ArnioScreens />
       </ProductPanel>
-      <Sites />
+      <ProductPanel product={nimbu}>
+        <LongPageScreens screens={nimbuScreens} />
+      </ProductPanel>
     </>
   );
 }

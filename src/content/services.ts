@@ -44,7 +44,7 @@ export const serviceList: readonly Service[] = [
       "People search for what you do, and your current site does not make them call.",
     result:
       "A fast site in Next.js, or in WordPress if you want to edit it yourself, with quote and order buttons where they matter.",
-    link: { label: "See the sites", href: targets.sites },
+    link: { label: "See Nimbu", href: targets.nimbu },
     keys: ["Next.js", "Tailwind", "WordPress", "Elementor"],
   },
   {

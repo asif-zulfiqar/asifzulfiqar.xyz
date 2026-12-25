@@ -32,6 +32,7 @@ const TEXT_PAIRS: readonly (readonly [text: string, ground: string])[] = [
   ["--muted-on-ink", "--night"],
   ["--white", "--trivia"],
   ["--white", "--arnio"],
+  ["--ink", "--nimbu"],
   ["--white", "--device"],
   ["--white", "--key-dark"],
   ["--ink", "--key-light"],
@@ -43,6 +44,18 @@ describe("tokens.css", () => {
     expect(contrastRatio(token(text), token(ground))).toBeGreaterThanOrEqual(
       4.5,
     );
+  });
+
+  it("text on the lilac panel has a contrast of 7:1", () => {
+    expect(
+      contrastRatio(token("--ink"), token("--nimbu")),
+    ).toBeGreaterThanOrEqual(7);
+  });
+
+  it("keycap edges show on the lilac panel", () => {
+    expect(
+      contrastRatio(token("--nimbu-edge"), token("--nimbu")),
+    ).toBeGreaterThan(2.5);
   });
 });
 

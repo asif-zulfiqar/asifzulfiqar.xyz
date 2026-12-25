@@ -7,24 +7,28 @@ import { useMotionAllowed } from "@/components/motion/useMotionAllowed";
 import { useNearScreen } from "@/components/motion/useNearScreen";
 import { BrowserFrame } from "@/components/ui/BrowserFrame";
 import { PhoneFrame } from "@/components/ui/PhoneFrame";
-import { triviaScreens } from "@/content/work";
+import type { LongPages } from "@/content/work";
 import { usePinned } from "./usePinned";
 
-const TriviaMotion = dynamic(
-  () => import("./TriviaMotion").then((module) => module.TriviaMotion),
+const LongPageMotion = dynamic(
+  () => import("./LongPageMotion").then((module) => module.LongPageMotion),
   { ssr: false },
 );
 
+type LongPageScreensProps = {
+  screens: LongPages;
+};
+
 /**
- * The live page in a browser and on a phone. Without motion both show the top
- * of the page. With it, scrolling moves the long pages inside their frames.
+ * A long page in a browser and on a phone. Without motion both show the top of
+ * the page. With it, scrolling moves the long pages inside their frames.
  */
-export function TriviaScreens() {
+export function LongPageScreens({ screens }: LongPageScreensProps) {
   const [frames, setFrames] = useState<HTMLDivElement | null>(null);
   const motionAllowed = useMotionAllowed();
   const near = useNearScreen(frames);
   const pinned = usePinned();
-  const { frameLabel, page, phone } = triviaScreens;
+  const { frameLabel, page, phone } = screens;
   return (
     <div
       ref={setFrames}
@@ -49,7 +53,7 @@ export function TriviaScreens() {
         />
       </PhoneFrame>
       {motionAllowed && near && (
-        <TriviaMotion frames={frames} pinned={pinned} />
+        <LongPageMotion frames={frames} pinned={pinned} />
       )}
     </div>
   );

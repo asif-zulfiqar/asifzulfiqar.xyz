@@ -11,14 +11,12 @@ const WHITE = "rgb(255, 255, 255)";
 const SERVICE_LINKS = [
   "See Legacy Trivia",
   "See Arnio",
-  "See the sites",
+  "See Nimbu",
   "Ask me about it",
 ];
 const SCREEN_BUTTONS = ["Inbox", "Analytics", "Campaigns", "Admin"];
 const STACK_BUTTONS = ["Front end", "Back end", "Voice", "Websites"];
-const SITE_LINKS = ["Ultra Fit Mealz", "Xtreme Fence", "Wappr"].map(
-  (name) => `Visit the site ${name} (opens in a new tab)`,
-);
+const NIMBU_LINK = "Visit Nimbu (opens in a new tab)";
 const QUESTIONS = [
   "How much will it cost?",
   "Will I own the code?",
@@ -48,7 +46,7 @@ const ON_LIGHT = [
   "See the work",
   "Let's talk",
   ...SERVICE_LINKS,
-  ...SITE_LINKS,
+  NIMBU_LINK,
   ...QUESTIONS,
   ...CONTACT_CONTROLS,
 ];
@@ -368,7 +366,7 @@ test.describe("keyboard", () => {
     await page.setViewportSize({ width: 1440, height: 900 });
     await page.goto("/");
     const names: string[] = [];
-    for (let i = 0; i < 51; i += 1) {
+    for (let i = 0; i < 49; i += 1) {
       await page.keyboard.press("Tab");
       const ring = await focusedRing(page);
       expect(ring).not.toBeNull();
@@ -376,7 +374,7 @@ test.describe("keyboard", () => {
       names.push(ring.name);
       expect(ring.outline, ring.name).toBe("solid");
       expect(ring.width, ring.name).toBeGreaterThanOrEqual(3);
-      // Bar, footer, stack, product panels and the open answer are dark: white ring. The rest is on a light ground: ink ring.
+      // Bar, footer, stack, the first two product panels and the open answer are dark: white ring. The rest is on a light ground: ink ring.
       expect(ring.colour, ring.name).toBe(
         ON_LIGHT.includes(ring.name) && !ring.inBar && !ring.inFooter
           ? ring.ink
@@ -397,7 +395,7 @@ test.describe("keyboard", () => {
       "Visit pairpel.com (opens in a new tab)",
       "Read the case study",
       ...SCREEN_BUTTONS,
-      ...SITE_LINKS,
+      NIMBU_LINK,
       ...STACK_BUTTONS,
       ...QUESTIONS.slice(0, 1),
       "Describe your project",

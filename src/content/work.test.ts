@@ -4,21 +4,21 @@ import { describe, expect, it } from "vitest";
 import {
   arnio,
   arnioScreens,
-  siteList,
+  nimbu,
+  nimbuScreens,
   trivia,
   triviaScreens,
   type Product,
 } from "./work";
 
 const PUBLIC_DIR = fileURLToPath(new URL("../../public", import.meta.url));
-const products: readonly Product[] = [trivia, arnio];
+const products: readonly Product[] = [trivia, arnio, nimbu];
 const pictures = [
   triviaScreens.page,
   triviaScreens.phone,
   ...arnioScreens.list.map((screen) => screen.picture),
-  ...siteList.flatMap(({ picture, phone }) =>
-    phone === undefined ? [picture] : [picture, phone],
-  ),
+  nimbuScreens.page,
+  nimbuScreens.phone,
 ];
 
 describe("work", () => {
@@ -33,18 +33,16 @@ describe("work", () => {
   );
 
   it("links only to https pages", () => {
-    const links = [
-      ...products.flatMap(({ live }) => (live ? [live.href] : [])),
-      ...siteList.map((site) => site.href),
-    ];
-    expect(links).toHaveLength(4);
+    const links = products.flatMap(({ live }) => (live ? [live.href] : []));
+    expect(links).toHaveLength(2);
     for (const href of links) expect(new URL(href).protocol).toBe("https:");
   });
 
-  it("offers a case study for both products", () => {
+  it("offers a case study for Legacy Trivia and Arnio only", () => {
     expect(products.map((product) => product.caseStudy)).toEqual([
       "/work/legacy-trivia",
       "/work/arnio",
+      undefined,
     ]);
   });
 
@@ -52,5 +50,10 @@ describe("work", () => {
     expect(trivia.needed).toMatch(/built by another developer/);
     expect(arnio.built).toMatch(/^The front end/);
     expect(arnioScreens.note).toBe("Screens show demo data.");
+    expect(nimbu.built).toMatch(/^The whole front end/);
+  });
+
+  it("says that the Nimbu brand is not the original one", () => {
+    expect(nimbu.needed).toMatch(/Shown here with a new brand\.$/);
   });
 });
