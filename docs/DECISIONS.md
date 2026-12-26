@@ -142,3 +142,17 @@ stands still and keeps the pointer, so a pointer on the edge never makes the key
 margin of exactly the size of the walls, so rows need no extra gaps; a key must not be `w-full` (use a grid, as in
 `FaqList`). The focus ring is the outline of `::after`, in the element's `outline-color`, and the element's own is
 off. The walls count as overflow: tests that look for cut text call `hideKeyWalls` first, and a target is measured with them.
+
+**ADR-038 The sideways sections: CSS makes the height, the scroll moves the track.** Panel widths and gaps are variables, and
+the section is one screen plus what the track is wider than the window, so nothing shifts at load. `useSideways` measures on
+every scroll and keeps no positions. The way is measured against the stage (`100svh`), not the window, which changes with
+a phone's address bar. The stage never grows: a window where something would be cut must not match `pinned-side`, so it
+gets the plain row. After a change of copy or size, run `e2e/sideways.spec.ts`. A swipe is handled on `pointerup` with
+`touch-action: pan-y`, so the browser keeps vertical and slanted ones. It scrolls one frame later, because Lenis ends every
+glide on the `touchend` that follows. The pictures are lazy, which is too late inside a clipped stage, so they become eager
+after `load`.
+
+**ADR-039 The cable is drawn in pieces that need no measuring.** The steps share two grid rows (`subgrid`), so every drawing
+has its centre in the middle of the first row. Each step holds the piece to the next centre, always one step wide; the first
+piece is as wide as the way from the left edge to the first centre. The pieces are stretched, the line is not
+(`non-scaling-stroke`). A panel gap other than 0 would break the joints.

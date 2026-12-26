@@ -65,7 +65,7 @@ export function ArnioScreens() {
       <div
         role="group"
         aria-label={groupLabel}
-        className="mt-[18px] flex flex-wrap gap-2 max-[359px]:grid max-[359px]:grid-cols-2 noscript:hidden"
+        className="mt-[18px] flex flex-wrap gap-2 max-[640px]:gap-0.5 max-[390px]:grid max-[390px]:grid-cols-2 max-[390px]:gap-2 noscript:hidden"
       >
         {list.map(({ name }, index) => (
           <button
@@ -74,7 +74,7 @@ export function ArnioScreens() {
             aria-pressed={index === current}
             aria-describedby={`${textId}-${index}`}
             onClick={() => choose(index)}
-            className="keycap keycap-small min-h-11 cursor-pointer keycap-dark px-4 text-small font-semibold focus-visible:outline-white aria-pressed:keycap-hot max-[640px]:px-3"
+            className="keycap keycap-small min-h-11 cursor-pointer keycap-dark px-4 text-small font-semibold focus-visible:outline-white aria-pressed:keycap-hot max-[640px]:px-2"
           >
             {name}
           </button>

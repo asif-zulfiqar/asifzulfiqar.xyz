@@ -507,3 +507,26 @@ for (const viewport of [WIDE, PHONE]) {
     expect(results.violations).toEqual([]);
   });
 }
+
+for (const [width, rows] of [
+  [430, 1],
+  [390, 1],
+  [389, 2],
+  [320, 2],
+] as const) {
+  test(`the Arnio buttons stand in ${rows} full row(s) at ${width}px`, async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width, height: 800 });
+    await page.goto("/");
+    await page.evaluate(() => document.fonts.ready);
+    const tops = await arnio(page)
+      .getByRole("group")
+      .evaluate((el) =>
+        [...el.children].map((key) => (key as HTMLElement).offsetTop),
+      );
+    expect(new Set(tops).size).toBe(rows);
+    // Never one alone on the last row.
+    expect(tops.filter((top) => top === tops.at(-1))).toHaveLength(4 / rows);
+  });
+}

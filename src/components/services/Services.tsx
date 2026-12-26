@@ -1,23 +1,34 @@
+import { Sideways } from "@/components/sideways/Sideways";
 import { serviceList, services } from "@/content/services";
-import { ServiceRow } from "./ServiceRow";
+import { ServiceCard } from "./ServiceCard";
 
 /** What a client can hire Asif for. The white ground covers the keyboard. */
 export function Services() {
   return (
-    <section
+    <Sideways
       id="services"
-      className="relative z-1 bg-white px-gutter py-section"
+      className="bg-white [--side-gap:clamp(14px,2vw,30px)] [--side-panel:min(86vw,1080px)]"
+      title={
+        <div className="grid h-full content-center gap-6">
+          <h2 className="text-display pinned-side:text-[length:min(var(--text-display),15svh)]">
+            {services.heading}
+          </h2>
+          <p className="max-w-[24em] text-lead">{services.lead}</p>
+        </div>
+      }
+      as="ul"
+      listClassName="flex gap-(--side-gap)"
+      names={serviceList.map(({ shortName }) => shortName)}
+      label={services.rowLabel}
+      currentKey="hot"
     >
-      <div className="mb-[clamp(30px,5vw,80px)] grid gap-6">
-        <h2 className="text-display">{services.heading}</h2>
-        <p className="max-w-[31em] text-lead">{services.lead}</p>
-      </div>
-      {/* Safari drops the list role from unstyled lists unless it is explicit. */}
-      <ul role="list">
-        {serviceList.map((service) => (
-          <ServiceRow key={service.name} service={service} />
-        ))}
-      </ul>
-    </section>
+      {serviceList.map((service, index) => (
+        <ServiceCard
+          key={service.name}
+          service={service}
+          tone={index % 2 === 0 ? "light" : "dark"}
+        />
+      ))}
+    </Sideways>
   );
 }

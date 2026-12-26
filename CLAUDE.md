@@ -58,7 +58,8 @@ Playwright + axe. Node 22.12 or newer.
 - **Text never animates on scroll.** No fades, slides, fills, letter or word effects, and no
   size, width or weight changes. The owner rejected this twice. Text is simply there.
 - What moves: the 3D keyboard, the rotating word in the hero, project screens inside their
-  frames, keycap presses on buttons, and the FAQ answer panel.
+  frames, the panels of Services and Process, sideways and as a whole, keycap presses on buttons,
+  and the FAQ answer panel.
 - One Lenis instance, driven by the GSAP ticker (`src/components/motion`). Create animations in
   `useGSAP` with a scope and clean up fully. Animate transform and opacity only.
 - `prefers-reduced-motion` turns off smooth scroll, pinning, the rotating word and keyboard

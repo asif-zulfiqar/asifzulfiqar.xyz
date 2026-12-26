@@ -45,37 +45,6 @@ test("sits between the stack and About", async ({ page }) => {
   ]);
 });
 
-for (const [width, columns] of [
-  [1440, 4],
-  [1024, 4],
-  [901, 4],
-  [900, 2],
-  [820, 2],
-  [521, 2],
-  [520, 1],
-  [390, 1],
-  [320, 1],
-] as const) {
-  test(`fits at ${width}px in ${columns} columns`, async ({ page }) => {
-    await page.setViewportSize({ width, height: 800 });
-    await page.goto("/");
-    await page.evaluate(() => document.fonts.ready);
-    const layout = await section(page).evaluate((el) => ({
-      page: document.documentElement.scrollWidth - window.innerWidth,
-      cut: [...el.querySelectorAll("h2, h3, p, li")]
-        .filter((part) => part.scrollWidth > part.clientWidth + 1)
-        .map((part) => part.textContent),
-      columns: new Set(
-        [...el.querySelectorAll("li")].map(
-          (step) => step.getBoundingClientRect().left,
-        ),
-      ).size,
-    }));
-    expect(layout).toEqual({ page: expect.any(Number), cut: [], columns });
-    expect(layout.page).toBeLessThanOrEqual(0);
-  });
-}
-
 test("axe: no violations", async ({ page }) => {
   await page.goto("/");
   await page.waitForLoadState("networkidle");

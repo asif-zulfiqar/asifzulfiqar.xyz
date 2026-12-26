@@ -48,6 +48,8 @@ function keyBoxes(page: Page) {
         return {
           name: el.textContent ?? "",
           inBar: el.closest("header") !== null,
+          // Panels start outside the window and slide in.
+          inPanel: el.closest("#services li") !== null,
           left: box.left + parseFloat(walls.left),
           right: box.right - parseFloat(walls.right),
           top: box.top + shift + parseFloat(walls.top),
@@ -73,7 +75,7 @@ for (const [width, height] of SIZES) {
     expect(boxes.length).toBeGreaterThan(20);
     for (const box of boxes) {
       expect(box.bottom - box.top, box.name).toBeGreaterThanOrEqual(44);
-      if (box.inBar) continue;
+      if (box.inBar || box.inPanel) continue;
       expect(box.left, box.name).toBeGreaterThanOrEqual(gutter - 0.5);
       expect(box.right, box.name).toBeLessThanOrEqual(width - gutter + 0.5);
     }

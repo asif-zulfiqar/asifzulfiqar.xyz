@@ -3,6 +3,7 @@
 import { useCallback, useSyncExternalStore } from "react";
 import { scrollToPosition } from "@/components/motion/sectionJump";
 import { useMediaQuery } from "@/components/motion/useMediaQuery";
+import { subscribeToScroll } from "@/components/motion/windowScroll";
 import { screenAt, screenMiddle } from "@/lib/screenProgress";
 import { STACK_PINNED_QUERY } from "@/lib/stackLayout";
 
@@ -10,15 +11,6 @@ import { STACK_PINNED_QUERY } from "@/lib/stackLayout";
 function travel(section: HTMLElement) {
   const { top, height } = section.getBoundingClientRect();
   return { top, length: height - window.innerHeight };
-}
-
-function subscribe(onChange: () => void): () => void {
-  window.addEventListener("scroll", onChange, { passive: true });
-  window.addEventListener("resize", onChange);
-  return () => {
-    window.removeEventListener("scroll", onChange);
-    window.removeEventListener("resize", onChange);
-  };
 }
 
 /**
@@ -36,7 +28,7 @@ export function useStackGroup(
     const { top, length } = travel(section);
     return length > 0 ? screenAt(-top / length, count) : 0;
   };
-  const current = useSyncExternalStore(subscribe, read, () => 0);
+  const current = useSyncExternalStore(subscribeToScroll, read, () => 0);
 
   const scrollToGroup = useCallback(
     (index: number) => {

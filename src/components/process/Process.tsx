@@ -1,28 +1,57 @@
+import { Sideways } from "@/components/sideways/Sideways";
 import { process, processSteps } from "@/content/process";
+import { Cable } from "./Cable";
+import { StepArt } from "./StepArt";
 
-/** How a project runs, in four steps. The orange ground covers the keyboard. */
+/**
+ * How a project runs, in four steps on one cable. All steps share two grid rows,
+ * so the drawings are level whatever the text below them needs. The orange
+ * ground covers the keyboard.
+ */
 export function Process() {
   return (
-    <section
+    <Sideways
       id={process.id}
-      className="relative z-1 bg-hot px-gutter py-section text-on-hot"
+      className="bg-hot text-on-hot [--side-gap:0px] [--side-panel:min(88vw,820px)] [--step-end:clamp(20px,5vw,80px)]"
+      title={
+        <h2 className="text-display pinned-side:pt-[min(9svh,80px)]">
+          {process.heading}
+        </h2>
+      }
+      as="ol"
+      listClassName="isolate grid grid-flow-col grid-rows-[minmax(0,1fr)_auto]"
+      names={processSteps.map(({ name }) => name)}
+      label={process.rowLabel}
+      currentKey="white"
     >
-      <h2 className="text-display">{process.heading}</h2>
-      {/* Safari drops the list role from unstyled lists unless it is explicit. */}
-      <ol
-        role="list"
-        className="mt-[clamp(40px,6vw,100px)] grid gap-[clamp(20px,3vw,48px)] min-[521px]:grid-cols-2 min-[901px]:grid-cols-4"
-      >
-        {processSteps.map(({ name, text, result }) => (
-          <li key={name} className="border-t-3 border-on-hot pt-[18px]">
-            <h3 className="mb-4 text-heading">{name}</h3>
-            <p>{text}</p>
-            <p className="mt-3 font-bold">
+      {processSteps.map(({ name, art, text, result }, index) => (
+        <li
+          key={name}
+          className="relative row-span-2 grid w-(--side-panel) snap-start grid-rows-subgrid pr-(--step-end)"
+        >
+          <div className="grid min-h-0 place-items-center">
+            <StepArt name={art} />
+          </div>
+          <div>
+            <h3 className="text-[length:clamp(3.75rem,min(11.5vw,18svh),10.75rem)] leading-[1.08] tracking-large">
+              {name}
+            </h3>
+            <p className="mt-2 max-w-[29em] text-[length:clamp(1rem,1.5vw,1.25rem)] leading-[1.35]">
+              {text}
+            </p>
+            <p className="mt-2 max-w-[29em] text-[length:clamp(1rem,1.5vw,1.25rem)] leading-[1.35] font-bold">
               {process.resultLabel} {result}
             </p>
-          </li>
-        ))}
-      </ol>
-    </section>
+          </div>
+          {/* Placed on the first row, behind the drawings. */}
+          <div className="absolute inset-x-0 top-0 -z-1 row-[1/2] h-full">
+            {index === 0 && <Cable piece="start" />}
+            {index < processSteps.length - 1 && (
+              <Cable piece={index % 2 === 0 ? "up" : "down"} />
+            )}
+          </div>
+        </li>
+      ))}
+    </Sideways>
   );
 }

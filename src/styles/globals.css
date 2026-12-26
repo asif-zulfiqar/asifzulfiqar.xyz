@@ -15,6 +15,12 @@
 @custom-variant pinned-stack (@media (min-height: 600px) and (prefers-reduced-motion: no-preference) and (scripting: enabled) and ((min-width: 821px) or ((min-width: 360px) and (max-width: 820px) and (min-device-height: 780px))));
 
 /*
+ * When Services and Process move sideways. `SIDE_PINNED_QUERY` in
+ * sidewaysLayout.ts is the same condition for JavaScript; a test compares them.
+ */
+@custom-variant pinned-side (@media (min-height: 560px) and (prefers-reduced-motion: no-preference) and (scripting: enabled) and ((min-width: 821px) or ((min-width: 360px) and (max-width: 820px) and (min-device-height: 640px))));
+
+/*
  * When a list that needs JavaScript may look like one: without it, the plain
  * version stays (ADR-028).
  */
@@ -37,6 +43,9 @@
   --color-key-light: var(--key-light);
   --color-key-mid: var(--key-mid);
   --color-key-dark: var(--key-dark);
+  --color-card: var(--card);
+  --color-tint: var(--tint);
+  --color-cable-dot: var(--cable-dot);
   --color-trivia: var(--trivia);
   --color-arnio: var(--arnio);
   --color-nimbu: var(--nimbu);

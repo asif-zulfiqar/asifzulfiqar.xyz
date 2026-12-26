@@ -258,10 +258,11 @@ async function followLink(page: Page, index: number) {
     await expect(goal).toBeInViewport({ ratio: 1 });
     return;
   }
-  // It rests under the header bar (scroll-padding-top is 72 px).
+  // It rests under the header bar (scroll-padding-top is 72 px). The process is
+  // pinned: its stage starts at the very top.
   await expect
     .poll(() => goal.evaluate((el) => el.getBoundingClientRect().top))
-    .toBeCloseTo(72, -0.5);
+    .toBeCloseTo(href === "#process" ? 0 : 72, -0.5);
 }
 
 test("all links go to the right place, also after Back from Arnio", async ({

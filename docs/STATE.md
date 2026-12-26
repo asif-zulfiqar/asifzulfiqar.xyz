@@ -1,8 +1,9 @@
 # State (replace this file at the end of every task)
 
-- **Last updated:** 2026-12-26, after K11 (buttons are real keys).
-- **Next task:** K12, `docs/tasks/K12-sideways.md` (Services and Process move sideways). Then Launch: SEO, Lighthouse,
-  real phones.
+- **Last updated:** 2026-12-26, after K12 (Services and Process move sideways).
+- **Next task:** Launch: SEO, Lighthouse, real phones.
+- **Check on phones after the K12 push:** scroll slowly through Services and Process, so that the address bar hides and
+  returns: the stage must stay pinned and the row must not jump. Then swipe a card sideways, and tap its orange key.
 - **Check on phones after the K11 push:** tap a question and a form choice. The key must go down and no key may keep
   a hover look. Safari could not be tested here.
 - **Owner: to switch on sending** (until then the form opens the visitor's email app, which works):
@@ -39,8 +40,9 @@
   the keyboard is running; the stack uses it to keep its night ground without one.
 - `jumpToSection(id)` in `src/components/motion/sectionJump.ts` scrolls with Lenis or natively. It first
   tells Lenis the real position, because Lenis hears of a native scroll one event late.
-- Services (`src/components/services/`, copy in `src/content/services.ts`): Server Components, no motion.
-  Its link targets are one map, `targets`: case study pages or places on the homepage.
+- `Sideways` (`src/components/sideways/`, `src/lib/sidewaysLayout.ts`, variant `pinned-side`, ADR-038): one pinned screen, a track that
+  the scroll moves, and keys. Services and Process pass the heading and the `li` panels as server nodes, and the panel width.
+- Services (`src/components/services/`, copy in `src/content/services.ts`): `ServiceCard`. The alt text of a picture is made from `keys`.
 - Work (`src/components/work/`, copy in `src/content/work.ts`): intro and three `ProductPanel`s: Legacy
   Trivia, Arnio, Nimbu. The case study button shows when `caseStudy` is set. `GROUND` in `ProductPanel` sets two
   variables per panel: `--on-panel` (text, line, focus ring) and `--panel-edge` (edge of its grey and white keycaps).
@@ -62,8 +64,8 @@
   `keyboardControl.ts` lights the row. Not pinned, it is a plain list on night and not a keyboard stage.
 - The keyboard fits itself into `data-keyboard-room` (ADR-033). `StaticKeys` stand there if 3D cannot start.
 - Large type: one letter spacing, `--type-tracking` in `tokens.css`, also used by the case study share images.
-- Process (`src/components/process/`, copy in `src/content/process.ts`): a Server Component, no motion. `process` is
-  not in `sectionIds`, which lists header targets.
+- Process (`src/components/process/`, copy in `src/content/process.ts`): `StepArt` (four drawings) and `Cable` (ADR-039), both server
+  nodes. `process` is not in `sectionIds`, which lists header targets.
 - About (`src/components/about/`, copy in `src/content/about.ts`): a Server Component. It ends with the learning path.
 - Questions (`src/components/faq/`, copy in `src/content/faq.ts`): `FaqList` is the only Client Component, the
   answers are server nodes. The `scripted` CSS variant makes the plain list into keycaps and a panel. From 861 px
@@ -85,7 +87,7 @@
   `listenForContactKey`. `StaticContactKey` stands there if 3D cannot start or JavaScript is off.
 - E2E: `npm run test:e2e` uses a build without the key, `npm run test:e2e:send` a second build with a fake key and the
   fake Resend in `e2e/fakeResend.mjs` (ports 3001 and 3002). Both write `.next`: never run them at the same time.
-- Initial JS, gzip: about 164 kB for `/` (limit 170, now close), 150 kB for a case study, which never loads three.js.
+- Initial JS, gzip: about 165 kB for `/` (limit 170, now close), 150 kB for a case study, which never loads three.js.
   three.js and the engine: 135.7 kB, GSAP and Lenis: 50.4 kB, both loaded after hydration. The form added about 3.6 kB.
 
 ## Known issues

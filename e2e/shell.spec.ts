@@ -14,6 +14,8 @@ const SERVICE_LINKS = [
   "See Nimbu",
   "Ask me about it",
 ];
+const SERVICE_KEYS = ["Web app", "Dashboard", "Website", "Voice"];
+const PROCESS_KEYS = ["Talk", "Scope", "Build", "Launch"];
 const SCREEN_BUTTONS = ["Inbox", "Analytics", "Campaigns", "Admin"];
 const STACK_BUTTONS = ["Front end", "Back end", "Voice", "Websites"];
 const NIMBU_LINK = "Visit Nimbu (opens in a new tab)";
@@ -45,7 +47,11 @@ const ON_LIGHT = [
   "Start a project",
   "See the work",
   "Let's talk",
-  ...SERVICE_LINKS,
+  // The other two are on ink cards.
+  "See Legacy Trivia",
+  "See Nimbu",
+  ...SERVICE_KEYS,
+  ...PROCESS_KEYS,
   NIMBU_LINK,
   ...QUESTIONS,
   ...CONTACT_CONTROLS,
@@ -373,6 +379,8 @@ test.describe("keyboard", () => {
         name: (field ? el.labels?.[0] : el)?.textContent?.trim() ?? "",
         inBar: el.closest("nav") !== null,
         inFooter: el.closest("footer") !== null,
+        // "Voice" is a key of the services too, on white.
+        inStack: el.closest("#stack") !== null,
         outline: style.outlineStyle,
         width: parseFloat(style.outlineWidth),
         colour: style.outlineColor,
@@ -387,7 +395,7 @@ test.describe("keyboard", () => {
     await page.setViewportSize({ width: 1440, height: 900 });
     await page.goto("/");
     const names: string[] = [];
-    for (let i = 0; i < 49; i += 1) {
+    for (let i = 0; i < 57; i += 1) {
       await page.keyboard.press("Tab");
       const ring = await focusedRing(page);
       expect(ring).not.toBeNull();
@@ -397,7 +405,10 @@ test.describe("keyboard", () => {
       expect(ring.width, ring.name).toBeGreaterThanOrEqual(3);
       // Bar, footer, stack, the first two product panels and the open answer are dark: white ring. The rest is on a light ground: ink ring.
       expect(ring.colour, ring.name).toBe(
-        ON_LIGHT.includes(ring.name) && !ring.inBar && !ring.inFooter
+        ON_LIGHT.includes(ring.name) &&
+          !ring.inBar &&
+          !ring.inFooter &&
+          !ring.inStack
           ? ring.ink
           : WHITE,
       );
@@ -412,12 +423,14 @@ test.describe("keyboard", () => {
       "See the work",
       "Let's talk",
       ...SERVICE_LINKS,
+      ...SERVICE_KEYS,
       "Read the case study",
       "Visit pairpel.com (opens in a new tab)",
       "Read the case study",
       ...SCREEN_BUTTONS,
       NIMBU_LINK,
       ...STACK_BUTTONS,
+      ...PROCESS_KEYS,
       ...QUESTIONS.slice(0, 1),
       "Describe your project",
       ...QUESTIONS.slice(1),

@@ -59,9 +59,9 @@ async function expectComplete(page: Page) {
     await expect(row.getByRole("heading", { level: 3 })).toHaveText(
       service.name,
     );
-    await expect(
-      row.getByRole("list", { name: "Built with" }).getByRole("listitem"),
-    ).toHaveText(service.keys);
+    await expect(row.getByRole("img")).toHaveAccessibleName(
+      `Built with ${service.keys.join(", ")}`,
+    );
     await expect(row.getByText(service.text)).toBeVisible();
     await expect(row.getByText(service.result)).toBeVisible();
     const link = row.getByRole("link", { name: service.link });
@@ -71,7 +71,7 @@ async function expectComplete(page: Page) {
   }
 }
 
-test("four rows with name, keys, text and link", async ({ page }) => {
+test("four cards with name, picture, text and link", async ({ page }) => {
   await page.goto("/");
   await expectComplete(page);
 });
@@ -126,32 +126,6 @@ test("headings go h1, h2, h3", async ({ page }) => {
     .evaluateAll((all) => all.slice(0, 6).map((el) => el.tagName));
   expect(levels).toEqual(["H1", "H2", "H3", "H3", "H3", "H3"]);
 });
-
-for (const width of [1440, 1024, 800, 390, 320]) {
-  test(`fits at ${width}px, in the right number of columns`, async ({
-    page,
-  }) => {
-    await page.setViewportSize({ width, height: 900 });
-    await page.goto("/");
-    await page.evaluate(() => document.fonts.ready);
-    const layout = await section(page).evaluate((el) => ({
-      page: document.documentElement.scrollWidth - window.innerWidth,
-      // Text wider than its own box: a word that does not fit.
-      cut: [...el.querySelectorAll("h2, h3, p, a, li")]
-        .filter((part) => part.scrollWidth > part.clientWidth + 1)
-        .map((part) => part.textContent),
-    }));
-    expect(layout.page).toBeLessThanOrEqual(0);
-    expect(layout.cut.filter((text) => text !== "")).toEqual([]);
-
-    const row = rows(page).first();
-    const name = await row.getByRole("heading").boundingBox();
-    const text = await row.getByText(SERVICES[0]?.text ?? "").boundingBox();
-    if (name === null || text === null) throw new Error("Row is not drawn");
-    if (width > 800) expect(text.x).toBeGreaterThan(name.x + name.width);
-    else expect(text.x).toBe(name.x);
-  });
-}
 
 test("axe: no violations", async ({ page }) => {
   await page.goto("/");

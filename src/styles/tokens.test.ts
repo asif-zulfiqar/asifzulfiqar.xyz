@@ -25,6 +25,7 @@ const TEXT_PAIRS: readonly (readonly [text: string, ground: string])[] = [
   ["--muted", "--ground"],
   ["--muted", "--white"],
   ["--on-hot", "--hot"],
+  ["--ink", "--card"],
   ["--white", "--ink"],
   ["--white", "--night"],
   ["--muted-on-ink", "--ink"],

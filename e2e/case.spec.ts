@@ -387,7 +387,8 @@ test.describe("moving between pages", () => {
       .getByRole("link", { name: "Services" })
       .click();
     await expect(page).toHaveURL("/#services");
-    await expectAt(page, "services", 72);
+    // Pinned, the stage starts at the very top.
+    await expectAt(page, "services", 0);
   });
 
   test("a glide ends with the page it began on", async ({ page, isMobile }) => {

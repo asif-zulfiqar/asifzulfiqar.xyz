@@ -33,6 +33,14 @@
   --wall-shade: color-mix(in srgb, var(--ink) 22%, transparent);
   --wall-foot: color-mix(in srgb, var(--ink) 28%, transparent);
 
+  /* Service cards. White keys in the pictures must stand out on it. */
+  --card: #d9dce1;
+
+  /* The drawings of the process steps and their cable */
+  --tint: #ffd9b8;
+  --cable-dot: #54433d;
+  --shadow-art: color-mix(in srgb, black 11%, transparent);
+
   /* 3D keyboard */
   --key-light: #f4f4f2;
   --key-mid: #c4c7cc;
