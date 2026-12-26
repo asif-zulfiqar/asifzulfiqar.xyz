@@ -27,7 +27,7 @@ export const site = {
   title: "Asif Zulfiqar, full-stack developer",
   description:
     "I design and build web apps, dashboards, websites and voice agents. Full-stack developer in Lahore, working with clients anywhere.",
-  url: "https://asifzulfiqar.xyz",
+  url: "https://asifzulfiqar.vercel.app",
   homeHref: sectionHref("top"),
   nav: [
     { label: "Services", href: sectionHref("services") },
@@ -38,7 +38,7 @@ export const site = {
   ],
   cta: { label: "Start a project", href: sectionHref("contact") },
   menuLabel: "Menu",
-  email: "hello@asifzulfiqar.xyz",
+  email: "asifzulfiqar43@gmail.com",
   profiles: [
     { label: "GitHub", href: "https://github.com/asif-zulfiqar" },
     { label: "LinkedIn", href: "https://linkedin.com/in/asif-zulfiqar" },

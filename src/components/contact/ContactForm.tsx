@@ -25,7 +25,7 @@ export function ContactForm({ canSend }: { canSend: boolean }) {
     initialBriefState,
   );
   const form = useRef<HTMLFormElement>(null);
-  const sentNote = useRef<HTMLParagraphElement>(null);
+  const sentNote = useRef<HTMLDivElement>(null);
   const shownSent = useRef(state.status === "sent");
   const { values, errors, attempt, setField, press, submit } = useBrief(
     state,
@@ -85,10 +85,11 @@ export function ContactForm({ canSend }: { canSend: boolean }) {
         value={values.now}
         onChange={(value) => setField("now", value)}
       />
-      <div className="grid gap-4 min-[1100px]:grid-cols-2 max-[820px]:min-[560px]:grid-cols-2 [&>:last-child:nth-child(odd)]:col-span-full">
+      <div className="grid gap-x-4 gap-y-[22px] max-[820px]:min-[560px]:grid-cols-2 min-[1100px]:grid-cols-2 [&>:only-child]:col-span-full">
         <BriefField
           field="name"
           label={contact.nameLabel}
+          placeholder={contact.placeholders.name}
           value={values.name}
           error={errors.name}
           onChange={(value) => setField("name", value)}
@@ -98,24 +99,29 @@ export function ContactForm({ canSend }: { canSend: boolean }) {
           <BriefField
             field="email"
             label={contact.emailLabel}
+            placeholder={contact.placeholders.email}
             value={values.email}
             error={errors.email}
             onChange={(value) => setField("email", value)}
             input={{ type: "email", autoComplete: "email", required: true }}
           />
         )}
-        <BriefField
-          field="link"
-          label={contact.linkLabel}
-          value={values.link}
-          error={errors.link}
-          onChange={(value) => setField("link", value)}
-          input={{ inputMode: "url", autoComplete: "url" }}
-        />
       </div>
+      <BriefField
+        field="link"
+        label={contact.linkLabel}
+        placeholder={contact.placeholders.link}
+        optional
+        value={values.link}
+        error={errors.link}
+        onChange={(value) => setField("link", value)}
+        input={{ inputMode: "url", autoComplete: "url" }}
+      />
       <BriefField
         field="message"
         label={contact.messageLabel}
+        placeholder={contact.placeholders.message}
+        optional
         value={values.message}
         error={errors.message}
         onChange={(value) => setField("message", value)}

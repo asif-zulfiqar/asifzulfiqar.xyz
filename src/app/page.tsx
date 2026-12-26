@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import { About } from "@/components/about/About";
 import { Contact } from "@/components/contact/Contact";
 import { Faq } from "@/components/faq/Faq";
@@ -7,6 +8,9 @@ import { Process } from "@/components/process/Process";
 import { Services } from "@/components/services/Services";
 import { Stack } from "@/components/stack/Stack";
 import { Work } from "@/components/work/Work";
+
+// Here and not in the layout, where every other page would inherit it.
+export const metadata: Metadata = { alternates: { canonical: "/" } };
 
 export default function HomePage() {
   return (

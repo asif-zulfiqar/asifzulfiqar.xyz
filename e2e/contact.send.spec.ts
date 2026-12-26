@@ -1,5 +1,12 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test, type Page } from "@playwright/test";
+import { site } from "../src/content/site";
+import {
+  CONTACT_SIZES,
+  expectFormFits,
+  NO_OUTLINE,
+  wellLook,
+} from "./contactForm";
 
 // The build with a Resend key (playwright.send.config.ts). Emails go to
 // e2e/fakeResend.mjs: a name starting "Fail" is refused, "Slow" times out.
@@ -16,7 +23,9 @@ type Sent = {
 const form = (page: Page) => page.getByRole("form", { name: "Project brief" });
 const send = (page: Page) => form(page).getByRole("button", { name: /^Send/ });
 const sentNote = (page: Page) =>
-  page.getByText("Sent. I read every message myself and will reply by email.");
+  page.getByRole("status").filter({
+    hasText: /^Sent\.\s*I read every message myself and will reply by email\.$/,
+  });
 const failure = (page: Page) => form(page).getByRole("alert");
 
 /** A name no other test or earlier run uses, so the fake's list can be searched for it. */
@@ -39,9 +48,7 @@ async function fill(page: Page, name: string, email = "dana@example.com") {
   await form(page).getByText("I have a design").click();
   await form(page).getByLabel("Your name").fill(name);
   await form(page).getByLabel("Your email").fill(email);
-  await form(page)
-    .getByLabel("A link, if you have one")
-    .fill("figma.com/file/abc");
+  await form(page).getByLabel("A link").fill("figma.com/file/abc");
   await form(page)
     .getByLabel("Anything else I should know?")
     .fill("Two pages.\nSoon.");
@@ -66,9 +73,7 @@ test("a visitor's brief, link included, arrives exactly as previewed", async ({
   await form(page)
     .getByLabel("Your email")
     .pressSequentially("dana@example.com");
-  await form(page)
-    .getByLabel("A link, if you have one")
-    .pressSequentially("figma.com/file/abc");
+  await form(page).getByLabel("A link").pressSequentially("figma.com/file/abc");
   await form(page)
     .getByLabel("Anything else I should know?")
     .fill("Two pages.\nSoon.");
@@ -104,16 +109,19 @@ test("a refused send keeps every word and offers the other ways", async ({
   );
   await expect(
     failure(page).getByRole("link", { name: "Open it in your email app" }),
-  ).toHaveAttribute("href", /^mailto:hello@asifzulfiqar\.xyz\?subject=/);
+  ).toHaveAttribute(
+    "href",
+    new RegExp(`^mailto:${site.email.replaceAll(".", "\\.")}\\?subject=`),
+  );
   await expect(
-    failure(page).getByRole("link", { name: "hello@asifzulfiqar.xyz" }),
+    failure(page).getByRole("link", { name: site.email }),
   ).toBeVisible();
   await expect(send(page)).toBeFocused();
   await expect(form(page).getByLabel("Your name")).toHaveValue(name);
   await expect(form(page).getByLabel("Your email")).toHaveValue(
     "dana@example.com",
   );
-  await expect(form(page).getByLabel("A link, if you have one")).toHaveValue(
+  await expect(form(page).getByLabel("A link")).toHaveValue(
     "figma.com/file/abc",
   );
   await expect(
@@ -136,8 +144,19 @@ test("while sending: Sending, no second send, then a timeout is a failure", asyn
   const name = unique("Slow");
   await open(page);
   await fill(page, name);
+  // The only key, and no second link to the email app.
+  await expect(form(page).getByRole("button")).toHaveCount(1);
+  await expect(form(page).getByRole("link")).toHaveCount(1);
+  const size = () =>
+    send(page).evaluate((el: HTMLElement) => [el.offsetWidth, el.offsetHeight]);
+  const before = await size();
   await send(page).click();
   await expect(send(page)).toHaveText("Sending");
+  expect(await size()).toEqual(before);
+  // Under the pointer, and still it does not sink.
+  await expect
+    .poll(() => send(page).evaluate((el) => getComputedStyle(el).translate))
+    .toMatch(/^(none|0px( 0px)?)$/);
   await expect(send(page)).toHaveAttribute("aria-disabled", "true");
   // Playwright waits for an aria-disabled button; a hurried visitor does not.
   await send(page).click({ force: true });
@@ -161,6 +180,14 @@ test("errors in words beside their fields, before anything is sent", async ({
   await expect(form(page).getByLabel("Your email")).toHaveAccessibleDescription(
     "Write your email, so I can reply.",
   );
+  // Both are wrong; the one in focus shows that it has the focus.
+  expect(await wellLook(nameField)).toEqual({
+    edge: "focus",
+    outline: NO_OUTLINE,
+  });
+  expect((await wellLook(form(page).getByLabel("Your email"))).edge).toBe(
+    "error",
+  );
   expect(await axe(page)).toEqual([]);
 
   await nameField.fill(name);
@@ -174,6 +201,12 @@ test("errors in words beside their fields, before anything is sent", async ({
   expect(await received(name)).toEqual([]);
 });
 
+for (const [width, height] of CONTACT_SIZES) {
+  test(`fits at ${width} x ${height}`, async ({ page }) => {
+    await expectFormFits(page, width, height);
+  });
+}
+
 test("the right mobile keyboard and autofill", async ({ page }) => {
   await open(page);
   await expect(form(page).getByLabel("Your name")).toHaveAttribute(
@@ -183,9 +216,10 @@ test("the right mobile keyboard and autofill", async ({ page }) => {
   const email = form(page).getByLabel("Your email");
   await expect(email).toHaveAttribute("type", "email");
   await expect(email).toHaveAttribute("autocomplete", "email");
-  await expect(
-    form(page).getByLabel("A link, if you have one"),
-  ).toHaveAttribute("inputmode", "url");
+  await expect(form(page).getByLabel("A link")).toHaveAttribute(
+    "inputmode",
+    "url",
+  );
 });
 
 test("the bot field is out of reach and unknown to autofill", async ({
@@ -246,7 +280,7 @@ test.describe("without JavaScript", () => {
     await form(page).getByLabel("Your email").fill("dana@example.com");
     await send(page).click();
     await expect(failure(page)).toContainText("It did not send.");
-    await expect(form(page).getByLabel("A link, if you have one")).toHaveValue(
+    await expect(form(page).getByLabel("A link")).toHaveValue(
       "figma.com/file/abc",
     );
   });

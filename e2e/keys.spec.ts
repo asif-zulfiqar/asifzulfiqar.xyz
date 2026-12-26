@@ -253,23 +253,8 @@ test("reduced motion: the state changes without a transition", async ({
 test("touch: a key comes back up after a tap", async ({ page, isMobile }) => {
   test.skip(!isMobile, "Touch only");
   await open(page);
-  const key = main(page).getByRole("button", { name: "Copy the email" });
+  const key = heroKey(page);
   await key.tap();
   await page.waitForTimeout(300);
   expect((await state(key)).down).toBe(0);
-});
-
-test("the answer of a pressed key does not change its size", async ({
-  page,
-  context,
-}) => {
-  await context.grantPermissions(["clipboard-write"]);
-  await open(page);
-  const key = main(page).getByRole("button", { name: /^(Copy the|Copied)/ });
-  const size = () =>
-    key.evaluate((el: HTMLElement) => [el.offsetWidth, el.offsetHeight]);
-  const before = await size();
-  await key.click();
-  await expect(key).toHaveText("Copied");
-  expect(await size()).toEqual(before);
 });

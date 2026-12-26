@@ -37,6 +37,12 @@ const TEXT_PAIRS: readonly (readonly [text: string, ground: string])[] = [
   ["--white", "--key-dark"],
   ["--ink", "--key-light"],
   ["--ink", "--key-mid"],
+  // The contact form: placeholders, error text, the display.
+  ["--muted", "--card"],
+  ["--muted", "--key-light"],
+  ["--hot-edge", "--white"],
+  ["--hot-edge", "--key-light"],
+  ["--key-light", "--night"],
 ];
 
 /** Text on the keys: [text, face]. */
@@ -72,6 +78,17 @@ describe("tokens.css", () => {
       4.5,
     );
   });
+
+  it.each(["--hot", "--hot-edge"])(
+    "the %s edge of a field shows on the field and on the card",
+    (edge) => {
+      for (const ground of ["--white", "--key-light"]) {
+        expect(
+          contrastRatio(token(edge), token(ground)),
+        ).toBeGreaterThanOrEqual(3);
+      }
+    },
+  );
 
   it("text on the lilac panel has a contrast of 7:1", () => {
     expect(

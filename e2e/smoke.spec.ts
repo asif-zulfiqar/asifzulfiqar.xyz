@@ -1,4 +1,5 @@
 import { expect, test } from "@playwright/test";
+import { site } from "../src/content/site";
 import { slowFrames } from "./slowFrames";
 
 test.beforeEach(async ({ page }) => {
@@ -56,10 +57,13 @@ test("metadata: title, description, Open Graph and Twitter card", async ({
   expect(await meta('name="description"')).toBe(DESCRIPTION);
   expect(await meta('property="og:title"')).toBe(TITLE);
   expect(await meta('property="og:description"')).toBe(DESCRIPTION);
-  expect(await meta('property="og:url"')).toBe("https://asifzulfiqar.xyz");
-  expect(await meta('property="og:image"')).toMatch(
-    /^https:\/\/asifzulfiqar\.xyz\/opengraph-image/,
+  expect(await meta('property="og:url"')).toBe(site.url);
+  await expect(page.locator('head link[rel="canonical"]')).toHaveAttribute(
+    "href",
+    site.url,
   );
+  const image = (await meta('property="og:image"')) ?? "";
+  expect(image.startsWith(`${site.url}/opengraph-image`)).toBe(true);
   expect(await meta('property="og:image:alt"')).toMatch(/^"Asif Zulfiqar"/);
   expect(await meta('name="twitter:card"')).toBe("summary_large_image");
   expect(await meta('name="twitter:title"')).toBe(TITLE);

@@ -4,7 +4,7 @@ import { canSendEmail, sendBrief, type SendEnv } from "./sendBrief";
 
 const ENV: SendEnv = {
   RESEND_API_KEY: "re_test",
-  CONTACT_FROM: "Website <form@asifzulfiqar.xyz>",
+  CONTACT_FROM: "Website <form@example.com>",
   CONTACT_TO: "owner@example.com",
 };
 
@@ -43,7 +43,7 @@ describe("sendBrief", () => {
     });
     expect(init?.signal).toBeInstanceOf(AbortSignal);
     expect(JSON.parse(String(init?.body))).toEqual({
-      from: "Website <form@asifzulfiqar.xyz>",
+      from: "Website <form@example.com>",
       to: ["owner@example.com"],
       reply_to: "dana@example.com",
       subject: "Project: dashboard",

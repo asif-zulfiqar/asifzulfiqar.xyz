@@ -1,11 +1,12 @@
 import { describe, expect, it } from "vitest";
+import { site } from "@/content/site";
 import { sameDocumentHashTarget, type LinkClick } from "./sameDocumentHash";
 
-const HOME = "https://asifzulfiqar.xyz/";
+const HOME = `${site.url}/`;
 
 function click(overrides: Partial<LinkClick> = {}): LinkClick {
   return {
-    href: "https://asifzulfiqar.xyz/#work",
+    href: `${site.url}/#work`,
     target: "",
     download: false,
     button: 0,
@@ -26,10 +27,7 @@ describe("sameDocumentHashTarget", () => {
 
   it("decodes the id", () => {
     expect(
-      sameDocumentHashTarget(
-        click({ href: "https://asifzulfiqar.xyz/#caf%C3%A9" }),
-        HOME,
-      ),
+      sameDocumentHashTarget(click({ href: `${site.url}/#caf%C3%A9` }), HOME),
     ).toBe("café");
   });
 
@@ -49,7 +47,7 @@ describe("sameDocumentHashTarget", () => {
   });
 
   it("leaves links to other pages, queries and origins alone", () => {
-    const page = "https://asifzulfiqar.xyz/work/arnio";
+    const page = `${site.url}/work/arnio`;
     expect(sameDocumentHashTarget(click(), page)).toBeNull();
     expect(sameDocumentHashTarget(click(), `${HOME}?ref=x`)).toBeNull();
     expect(
@@ -62,25 +60,16 @@ describe("sameDocumentHashTarget", () => {
 
   it("ignores links without a usable hash", () => {
     expect(
-      sameDocumentHashTarget(
-        click({ href: "https://asifzulfiqar.xyz/" }),
-        HOME,
-      ),
+      sameDocumentHashTarget(click({ href: `${site.url}/` }), HOME),
     ).toBeNull();
     expect(
-      sameDocumentHashTarget(
-        click({ href: "https://asifzulfiqar.xyz/#" }),
-        HOME,
-      ),
+      sameDocumentHashTarget(click({ href: `${site.url}/#` }), HOME),
     ).toBeNull();
     expect(
       sameDocumentHashTarget(click({ href: "mailto:hello@x.y" }), HOME),
     ).toBeNull();
     expect(
-      sameDocumentHashTarget(
-        click({ href: "https://asifzulfiqar.xyz/#%E0%A4%A" }),
-        HOME,
-      ),
+      sameDocumentHashTarget(click({ href: `${site.url}/#%E0%A4%A` }), HOME),
     ).toBeNull();
   });
 });

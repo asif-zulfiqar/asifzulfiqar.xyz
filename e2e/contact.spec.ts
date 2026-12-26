@@ -1,18 +1,17 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test, type Page } from "@playwright/test";
-import { hideKeyWalls } from "./keyWalls";
+import { site } from "../src/content/site";
+import {
+  CONTACT_SIZES,
+  countShifts,
+  expectFormFits,
+  NO_OUTLINE,
+  wellLook,
+} from "./contactForm";
 
 // The default build has no Resend key: the visitor's email app sends (K09).
 // The section is a keyboard stage; 3D is off here (ADR-024), so the still key shows.
 test.use({ launchOptions: { args: ["--disable-3d-apis"] } });
-
-const SIZES = [
-  [1440, 900],
-  [1366, 640],
-  [820, 1180],
-  [390, 844],
-  [320, 640],
-] as const;
 
 const section = (page: Page) => page.locator("section#contact");
 const form = (page: Page) => page.getByRole("form", { name: "Project brief" });
@@ -55,9 +54,7 @@ test("the header link lands on the title", async ({ page }) => {
 
 test("the whole form by keyboard, with the email app as the main button", async ({
   page,
-  context,
 }) => {
-  await context.grantPermissions(["clipboard-read", "clipboard-write"]);
   await open(page);
   await expect(form(page).getByRole("button", { name: "Send" })).toHaveCount(0);
   await expect(form(page).getByLabel("Your email")).toHaveCount(0);
@@ -89,7 +86,7 @@ test("the whole form by keyboard, with the email app as the main button", async 
   await expect(form(page).getByLabel("Your name")).toBeFocused();
   await page.keyboard.type("Dana Smith");
   await page.keyboard.press("Tab");
-  await expect(form(page).getByLabel("A link, if you have one")).toBeFocused();
+  await expect(form(page).getByLabel("A link")).toBeFocused();
   await page.keyboard.type("dana.example.com");
   await page.keyboard.press("Tab");
   await page.keyboard.type("Spring launch.");
@@ -98,27 +95,19 @@ test("the whole form by keyboard, with the email app as the main button", async 
     "Hi Asif,\n\nI need a dashboard.\nI have a live site today.\nLink: dana.example.com\n\nSpring launch.\n\nDana Smith";
   await expect(preview(page)).toHaveText(`Project: dashboard${body}`);
   expect(await mailBody(page)).toEqual({
-    to: "hello@asifzulfiqar.xyz",
+    to: site.email,
     subject: "Project: dashboard",
     body,
   });
 
   await page.keyboard.press("Tab");
   await expect(mailApp(page)).toBeFocused();
+  // One key, then the plain address.
+  await expect(form(page).getByRole("button")).toHaveCount(0);
   await page.keyboard.press("Tab");
-  // Its name changes when it copies.
-  const copy = form(page).getByRole("button", {
-    name: /^(Copy the email|Copied|Select the text above to copy)$/,
-  });
-  await expect(copy).toBeFocused();
-  await page.keyboard.press("Enter");
-  await expect(copy).toHaveText("Copied");
-  // Windows hands back \r\n.
-  const copied = await page.evaluate(() => navigator.clipboard.readText());
-  expect(copied.replace(/\r\n/g, "\n")).toBe(
-    `To: hello@asifzulfiqar.xyz\nSubject: Project: dashboard\n\n${body}`,
-  );
-  await expect(copy).toHaveText("Copy the email", { timeout: 5_000 });
+  await expect(
+    form(page).getByRole("link", { name: site.email }),
+  ).toBeFocused();
 });
 
 test("a role leaves out the second answer", async ({ page }) => {
@@ -155,7 +144,7 @@ test("what was typed survives Back from a case study", async ({ page }) => {
   ).toBeChecked();
 });
 
-test("without JavaScript: the fields and a plain email link, no preview or copy", async ({
+test("without JavaScript: the fields and a plain email link, no preview", async ({
   browser,
 }) => {
   const context = await browser.newContext({ javaScriptEnabled: false });
@@ -164,9 +153,8 @@ test("without JavaScript: the fields and a plain email link, no preview or copy"
   await expect(form(page).getByRole("radio")).toHaveCount(10);
   await expect(form(page).getByLabel("Your name")).toBeVisible();
   await expect(preview(page)).toBeHidden();
-  await expect(form(page).getByText("Copy the email")).toBeHidden();
   await expect(mailApp(page)).toBeVisible();
-  expect((await mailBody(page)).to).toBe("hello@asifzulfiqar.xyz");
+  expect((await mailBody(page)).to).toBe(site.email);
   await expect(page.getByTestId("static-contact-key")).toBeVisible();
   await context.close();
 });
@@ -194,73 +182,66 @@ test("axe finds nothing, empty and filled", async ({ page }) => {
       .violations;
   expect(await violations()).toEqual([]);
   await form(page).getByLabel("Your name").fill("Dana");
-  await form(page).getByLabel("A link, if you have one").fill("x.com");
+  await form(page).getByLabel("A link").fill("x.com");
   expect(await violations()).toEqual([]);
 });
 
-for (const [width, height] of SIZES) {
-  test(`fits at ${width}px: no overflow, 44 px controls, the key clear of title and form`, async ({
-    page,
-  }) => {
-    await page.addInitScript(() => {
-      const totals = window as Window & { shift?: number };
-      totals.shift = 0;
-      new PerformanceObserver((list) => {
-        for (const entry of list.getEntries()) {
-          const { value } = entry as PerformanceEntry & { value: number };
-          totals.shift = (totals.shift ?? 0) + value;
-        }
-      }).observe({ type: "layout-shift", buffered: true });
-    });
-    await page.setViewportSize({ width, height });
-    await page.goto("/#contact");
-    await page.waitForLoadState("networkidle");
-    expect(
-      await page.evaluate(() => (window as Window & { shift?: number }).shift),
-    ).toBeLessThan(0.05);
-    await hideKeyWalls(page);
-    const layout = await section(page).evaluate((el) => {
-      const box = (selector: string) =>
-        el.querySelector(selector)?.getBoundingClientRect();
-      const visible = [
-        ...el.querySelectorAll<HTMLElement>(
-          "label, input, textarea, a, button",
-        ),
-      ].filter(
-        (part) =>
-          part.offsetParent !== null &&
-          !part.closest("[aria-hidden]") &&
-          !(part instanceof HTMLInputElement && part.type === "radio") &&
-          // A field's label is text; a radio's label is the keycap.
-          (!(part instanceof HTMLLabelElement) ||
-            part.querySelector("input[type=radio]") !== null),
-      );
-      return {
-        page: document.documentElement.scrollWidth - window.innerWidth,
-        cut: [...el.querySelectorAll("h2, p, label, a, button, legend")]
-          .filter((part) => part.scrollWidth > part.clientWidth + 1)
-          .map((part) => part.textContent),
-        low: visible
-          .filter((part) => !part.closest("p"))
-          .filter((part) => part.getBoundingClientRect().height < 44)
-          .map((part) => part.outerHTML.slice(0, 80)),
-        title: box("h2")?.bottom ?? 0,
-        lead: box("p")?.bottom ?? 0,
-        room: box("[data-contact-room]")?.toJSON() as DOMRect,
-        form: box("form")?.toJSON() as DOMRect,
-      };
-    });
-    expect(layout.page).toBeLessThanOrEqual(0);
-    expect(layout.cut).toEqual([]);
-    expect(layout.low).toEqual([]);
-    // The key's room is below the title and lead, and beside or above the form.
-    expect(layout.room.top).toBeGreaterThanOrEqual(layout.lead);
-    const apart =
-      layout.room.right <= layout.form.left ||
-      layout.room.bottom <= layout.form.top;
-    expect(apart).toBe(true);
+for (const [width, height] of CONTACT_SIZES) {
+  test(`fits at ${width} x ${height}`, async ({ page }) => {
+    await expectFormFits(page, width, height);
   });
 }
+
+test("a field in focus shows the orange edge and no ring", async ({ page }) => {
+  await open(page);
+  const name = form(page).getByLabel("Your name");
+  expect((await wellLook(name)).edge).toBe("rest");
+  await name.focus();
+  expect(await wellLook(name)).toEqual({ edge: "focus", outline: NO_OUTLINE });
+});
+
+test("typing moves nothing above the display", async ({ page }) => {
+  await countShifts(page);
+  await open(page);
+  const places = () =>
+    form(page).evaluate((el) => {
+      const top = el.getBoundingClientRect().top;
+      return [...el.querySelectorAll("legend, label, .well")].map((part) => {
+        const box = part.getBoundingClientRect();
+        return [box.top - top, box.left, box.width, box.height].map(Math.round);
+      });
+    });
+  const before = await places();
+  await form(page).getByLabel("Your name").fill("Dana Smith");
+  await form(page).getByLabel("A link").fill("dana.example.com");
+  await form(page).getByLabel("Anything else I should know?").fill("Hello.");
+  await page.mouse.move(0, 0);
+  // The chosen keys sink, the rest stands still.
+  expect(await places()).toEqual(before);
+});
+
+test("the text cursor blinks three times after a change, then stands still", async ({
+  page,
+}) => {
+  await open(page);
+  const cursor = preview(page).locator("[aria-hidden]");
+  const running = () =>
+    cursor.evaluate(
+      (el) =>
+        el.getAnimations().filter(({ playState }) => playState === "running")
+          .length,
+    );
+  await expect.poll(running).toBe(0);
+  await form(page).getByLabel("Your name").fill("D");
+  expect(await running()).toBe(1);
+  await expect(cursor).toHaveCSS("animation-iteration-count", "3");
+  await expect.poll(running).toBe(0);
+  await expect(cursor).toHaveCSS("opacity", "1");
+
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await form(page).getByLabel("Your name").fill("Dana");
+  await expect(cursor).toHaveCSS("animation-name", "none");
+});
 
 test("heading order and one form landmark", async ({ page }) => {
   await page.goto("/");

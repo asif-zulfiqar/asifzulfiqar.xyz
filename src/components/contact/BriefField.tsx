@@ -6,6 +6,9 @@ import { errorId, fieldId } from "./useBrief";
 type Props = {
   field: Exclude<Field, "kind" | "now">;
   label: string;
+  /** An example of what to write, never the only label. */
+  placeholder: string;
+  optional?: boolean;
   value: string;
   error: FieldError | undefined;
   onChange: (value: string) => void;
@@ -24,13 +27,12 @@ function errorText(field: Props["field"], error: FieldError): string {
   return "";
 }
 
-const CONTROL =
-  "block min-h-11 w-full rounded-none border-0 border-b-2 border-ink bg-transparent px-0 py-2 text-[1.0625rem] focus-visible:outline-ink aria-invalid:border-hot-edge";
-
-/** A labelled text field with its error, in words, right below it. */
+/** A labelled text field in its well, with its error in words right below it. */
 export function BriefField({
   field,
   label,
+  placeholder,
+  optional = false,
   value,
   error,
   onChange,
@@ -42,32 +44,46 @@ export function BriefField({
     id: fieldId(field),
     name: field,
     value,
+    placeholder,
     maxLength: LIMITS[field],
     "aria-invalid": message === "" ? undefined : true,
     "aria-describedby": message === "" ? undefined : errorId(field),
   } as const;
   return (
     <div>
-      <label htmlFor={shared.id} className="mb-2.5 block font-bold">
+      <label
+        htmlFor={shared.id}
+        className="mb-2.5 flex items-baseline justify-between gap-2.5 font-semibold"
+      >
         {label}
+        {optional && (
+          <span className="text-small font-normal text-muted">
+            {" "}
+            {contact.optional}
+          </span>
+        )}
       </label>
-      {multiline ? (
-        <textarea
-          {...shared}
-          onChange={(event) => onChange(event.target.value)}
-          className={`${CONTROL} min-h-[74px] resize-y`}
-        />
-      ) : (
-        <input
-          {...shared}
-          {...input}
-          type={input.type ?? "text"}
-          onChange={(event) => onChange(event.target.value)}
-          className={CONTROL}
-        />
-      )}
+      <div className="well">
+        {multiline ? (
+          <textarea
+            {...shared}
+            onChange={(event) => onChange(event.target.value)}
+            className="min-h-32 resize-y"
+          />
+        ) : (
+          <input
+            {...shared}
+            {...input}
+            type={input.type ?? "text"}
+            onChange={(event) => onChange(event.target.value)}
+          />
+        )}
+      </div>
       {message !== "" && (
-        <p id={errorId(field)} className="mt-2 text-small font-semibold">
+        <p
+          id={errorId(field)}
+          className="mt-2 text-small font-semibold text-hot-edge"
+        >
           {message}
         </p>
       )}

@@ -1,5 +1,6 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test, type Page } from "@playwright/test";
+import { site } from "../src/content/site";
 import { hideKeyWalls } from "./keyWalls";
 
 // The case studies do not use the keyboard, so 3D is off (ADR-024).
@@ -130,7 +131,7 @@ for (const study of CASES) {
 
     test("metadata and share image", async ({ page, request }) => {
       await page.goto(study.path);
-      const url = `https://asifzulfiqar.xyz${study.path}`;
+      const url = `${site.url}${study.path}`;
       const title = `${study.name} case study | Asif Zulfiqar`;
       const meta = async (selector: string) =>
         (await page

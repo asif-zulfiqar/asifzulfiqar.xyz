@@ -64,6 +64,9 @@
 
   --font-sans: var(--font-inter-tight), Arial, sans-serif;
 
+  /* The text cursor on the display of the contact form: three blinks, then still. */
+  --animate-cursor: cursor 1.1s steps(1) 3;
+
   /* For the names and words sized to the page width. */
   --tracking-large: var(--type-tracking);
 
@@ -218,6 +221,97 @@
   --key-hover: 3px;
   --key-down: 5px;
   --key-radius: 10px;
+}
+
+/*
+ * A text field: the recess in the case that a key sits in. It goes around the
+ * input, so that text scrolling in a textarea never runs over the edge. The
+ * orange edge is the focus indicator, there is no ring.
+ */
+@utility well {
+  --well-face: var(--card);
+  padding: 6px 3px 3px;
+  border-radius: 14px;
+  background-color: var(--well-face);
+  box-shadow:
+    inset 0 5px 0 var(--edge),
+    inset 0 0 0 2px var(--key-mid),
+    0 2px 0 var(--white);
+  @media (prefers-reduced-motion: no-preference) {
+    transition: background-color 0.12s;
+  }
+  @media (hover: hover) {
+    &:hover {
+      --well-face: var(--ground);
+    }
+  }
+  &:has([aria-invalid="true"]) {
+    --well-face: var(--white);
+    box-shadow:
+      inset 0 5px 0 var(--hot-edge),
+      inset 0 0 0 2px var(--hot-edge),
+      0 2px 0 var(--white);
+  }
+  /* After the error: a wrong field in focus shows that it has the focus. */
+  &:focus-within {
+    --well-face: var(--white);
+    box-shadow:
+      inset 0 6px 0 var(--hot),
+      inset 0 0 0 3px var(--hot),
+      0 2px 0 var(--white);
+  }
+  & > input {
+    min-height: 54px;
+  }
+  & > :is(input, textarea) {
+    display: block;
+    width: 100%;
+    padding: 14px 16px;
+    border-radius: 11px;
+    /* Never under 16 px: Safari would zoom in. */
+    font-size: 1.0625rem;
+    line-height: 1.4;
+    caret-color: var(--hot);
+    /* Unseen, except in high contrast mode, which removes the shadows. */
+    outline-color: transparent;
+    &::placeholder {
+      color: var(--muted);
+      opacity: 1;
+    }
+    /* Browsers paint their own ground on a filled in field. Paint over it. */
+    &:autofill {
+      box-shadow: inset 0 0 0 100vmax var(--well-face);
+      -webkit-text-fill-color: var(--ink);
+    }
+  }
+}
+
+/* The dark display of the contact form. The block after its text is the cursor. */
+@utility lit-display {
+  padding: 20px 20px 18px;
+  border-radius: 16px;
+  background-color: var(--night);
+  color: var(--key-light);
+  font-size: 1rem;
+  line-height: 1.5;
+  box-shadow:
+    inset 0 5px 0 var(--edge-ink),
+    inset 0 0 0 2px var(--key-dark),
+    0 2px 0 var(--white);
+  & > [aria-hidden] {
+    display: inline-block;
+    width: 10px;
+    height: 1.1em;
+    margin-left: 3px;
+    background-color: var(--hot);
+    vertical-align: -0.18em;
+  }
+}
+
+@keyframes cursor {
+  50% {
+    opacity: 0;
+  }
 }
 
 /* The colours of a key: face, text and walls always change together. */

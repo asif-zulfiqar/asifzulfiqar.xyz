@@ -1,5 +1,7 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test, type Locator, type Page } from "@playwright/test";
+import { site } from "../src/content/site";
+import { NO_OUTLINE, wellLook } from "./contactForm";
 
 // The shell does not depend on the keyboard, and drawing it without a GPU makes
 // every test here slow. smoke.spec.ts and hero.spec.ts run with it.
@@ -35,11 +37,10 @@ const CONTACT_CONTROLS = [
   "Web app",
   "Just an idea",
   "Your name",
-  "A link, if you have one",
-  "Anything else I should know?",
+  "A link optional",
+  "Anything else I should know? optional",
   "Open in your email app",
-  "Copy the email",
-  "hello@asifzulfiqar.xyz",
+  site.email,
 ];
 const ON_LIGHT = [
   "Skip to content",
@@ -326,7 +327,7 @@ test.describe("footer", () => {
       expect(fit.text).toBeGreaterThan(fit.row * 0.97);
       await expectTargetsAtLeast44(footer.getByRole("link"));
       await expect(footer.getByRole("link")).toHaveText([
-        "hello@asifzulfiqar.xyz",
+        site.email,
         /^GitHub/,
         /^LinkedIn/,
         "Back to top",
@@ -377,6 +378,7 @@ test.describe("keyboard", () => {
       probe.remove();
       return {
         name: (field ? el.labels?.[0] : el)?.textContent?.trim() ?? "",
+        inWell: el.closest(".well") !== null,
         inBar: el.closest("nav") !== null,
         inFooter: el.closest("footer") !== null,
         // "Voice" is a key of the services too, on white.
@@ -395,7 +397,7 @@ test.describe("keyboard", () => {
     await page.setViewportSize({ width: 1440, height: 900 });
     await page.goto("/");
     const names: string[] = [];
-    for (let i = 0; i < 57; i += 1) {
+    for (let i = 0; i < 56; i += 1) {
       await page.keyboard.press("Tab");
       const ring = await focusedRing(page);
       expect(ring).not.toBeNull();
@@ -403,6 +405,14 @@ test.describe("keyboard", () => {
       names.push(ring.name);
       expect(ring.outline, ring.name).toBe("solid");
       expect(ring.width, ring.name).toBeGreaterThanOrEqual(3);
+      if (ring.inWell) {
+        // A field shows an orange edge in place of the ring.
+        expect(await wellLook(page.locator(":focus")), ring.name).toEqual({
+          edge: "focus",
+          outline: NO_OUTLINE,
+        });
+        continue;
+      }
       // Bar, footer, stack, the first two product panels and the open answer are dark: white ring. The rest is on a light ground: ink ring.
       expect(ring.colour, ring.name).toBe(
         ON_LIGHT.includes(ring.name) &&
@@ -435,7 +445,7 @@ test.describe("keyboard", () => {
       "Describe your project",
       ...QUESTIONS.slice(1),
       ...CONTACT_CONTROLS,
-      "hello@asifzulfiqar.xyz",
+      site.email,
       "GitHub (opens in a new tab)",
       "LinkedIn (opens in a new tab)",
       "Back to top",

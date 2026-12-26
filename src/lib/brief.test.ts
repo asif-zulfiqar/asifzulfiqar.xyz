@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { kindOptions, nowOptions } from "@/content/contact";
+import { site } from "@/content/site";
 import {
-  briefText,
   checkBrief,
   composeBrief,
   emptyBrief,
@@ -77,21 +77,13 @@ describe("composeBrief", () => {
   });
 });
 
-describe("mailto and copy", () => {
+describe("mailto", () => {
   it("encodes subject and body", () => {
     const href = mailtoHref(brief({ message: "a & b?" }));
-    expect(href.startsWith("mailto:hello@asifzulfiqar.xyz?subject=")).toBe(
-      true,
-    );
+    expect(href.startsWith(`mailto:${site.email}?subject=`)).toBe(true);
     const url = new URL(href);
     expect(url.searchParams.get("subject")).toBe("Project: web app");
     expect(url.searchParams.get("body")).toContain("a & b?");
-  });
-
-  it("copies the whole email with To and Subject", () => {
-    expect(briefText(brief())).toBe(
-      "To: hello@asifzulfiqar.xyz\nSubject: Project: web app\n\nHi Asif,\n\nI need a web app.\nRight now it is just an idea.\n\nDana Smith",
-    );
   });
 });
 

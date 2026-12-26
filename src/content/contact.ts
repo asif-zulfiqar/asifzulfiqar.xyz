@@ -64,9 +64,6 @@ export const email = {
   linkPrefix: "Link: ",
   /** Stands in for the name in the preview until one is typed. */
   namePlaceholder: "[your name]",
-  /** Lines added to the copied text. */
-  toPrefix: "To: ",
-  subjectPrefix: "Subject: ",
 } as const;
 
 export type FieldError = "missing" | "invalid" | "tooLong";
@@ -79,18 +76,26 @@ export const contact = {
   nowQuestion: "Where are you now?",
   nameLabel: "Your name",
   emailLabel: "Your email",
-  linkLabel: "A link, if you have one",
+  linkLabel: "A link",
   messageLabel: "Anything else I should know?",
+  /** Stands beside the label of a field that may stay empty. */
+  optional: "optional",
+  placeholders: {
+    name: "First name is fine",
+    email: "you@company.com",
+    link: "Your site or a Figma file",
+    message: "What is not working today, a date you have in mind, a budget",
+  },
   /** Names the live preview for screen readers. */
   previewLabel: "The email",
   send: "Send",
   sending: "Sending",
-  copy: "Copy the email",
-  copied: "Copied",
-  copyFailed: "Select the text above to copy",
   openApp: "Open in your email app",
   writeTo: "Or write to",
-  sent: "Sent. I read every message myself and will reply by email.",
+  sent: {
+    title: "Sent.",
+    text: "I read every message myself and will reply by email.",
+  },
   failed: {
     before: "It did not send. Everything you wrote is still here.",
     openApp: "Open it in your email app",

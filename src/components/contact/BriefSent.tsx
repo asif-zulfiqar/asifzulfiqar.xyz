@@ -3,17 +3,18 @@ import { contact } from "@/content/contact";
 import { CARD } from "./styles";
 
 /** Takes the place of the form once the email has gone. */
-export function BriefSent({ ref }: { ref: Ref<HTMLParagraphElement> }) {
+export function BriefSent({ ref }: { ref: Ref<HTMLDivElement> }) {
   return (
     <div className={CARD}>
-      <p
+      <div
         ref={ref}
         role="status"
         tabIndex={-1}
-        className="text-lead focus-visible:outline-ink"
+        className="py-10 focus-visible:outline-ink"
       >
-        {contact.sent}
-      </p>
+        <p className="text-heading font-semibold">{contact.sent.title}</p>
+        <p className="mt-[18px]">{contact.sent.text}</p>
+      </div>
     </div>
   );
 }

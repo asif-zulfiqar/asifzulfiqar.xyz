@@ -153,9 +153,3 @@ export function mailtoHref(values: BriefValues): string {
   const { subject, body } = composeBrief(values);
   return `mailto:${email.to}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
 }
-
-/** The whole email as text, for the clipboard. */
-export function briefText(values: BriefValues): string {
-  const { subject, body } = composeBrief(values);
-  return `${email.toPrefix}${email.to}\n${email.subjectPrefix}${subject}\n\n${body}`;
-}

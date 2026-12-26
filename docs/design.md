@@ -42,8 +42,8 @@ Add `keycap-small` for keys in a group (4 px sides, 7 px below). The header key 
 start at the gutter line, not outside it. The focus ring goes around the walls.
 
 - **Keys:** "Start a project" in the header, the hero buttons and the focus-only "Let's talk" link, "Read the case
-  study", "Visit ...", the Arnio screen buttons, the stack buttons, the questions, the form choices, "Send", "Open in
-  your email app", "Copy the email", the buttons in the case studies.
+  study", "Visit ...", the Arnio screen buttons, the stack buttons, the questions, the form choices, "Send" or "Open
+  in your email app" (one wide key with an Enter arrow), the buttons in the case studies.
 - **Not keys:** header links, Menu, footer links, links in text, Pause, cards, panels, tool chips, the five case
   study steps.
 
@@ -57,6 +57,15 @@ Large soft shadows are only for device frames inside project panels.
 The portrait in About is a photo cut out like paper, with a white border and a dark outline, in front of
 an orange keycap with a dot pattern. Marker strokes stand around the head, and two small keycaps, "React"
 and "Node.js", lie on the jacket. It is one transparent picture. This cut-out style is for the portrait only.
+
+## Contact form
+- **Wells:** a text field is the recess in the case that a key sits in (`well` utility), never a raised key. `card` grey with a darker
+  top edge, radius 14 px. Under the pointer `ground`. In focus white with an orange edge, 3 px and 6 px at the top, and an orange
+  text cursor: this edge is the focus indicator, fields have no black ring. Wrong: white with a thinner `hot-edge` edge and
+  the message in words below. A wrong field in focus shows the focus edge.
+- **Display:** the email stands on a `night` display (`lit-display` utility) with an orange block after its last line. The block
+  blinks three times after a change, then stands still. It never blinks under reduced motion.
+- **After sending:** "Sent." in `text-heading`, one sentence below.
 
 ## Sideways sections
 Services and Process are one screen each (`Sideways`). Scrolling down moves their panels to the left, 1 px for 1 px, as a

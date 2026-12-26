@@ -19,7 +19,7 @@ export function BriefChoices({
 }: Props) {
   return (
     <fieldset>
-      <legend className="mb-2.5 font-bold">{legend}</legend>
+      <legend className="mb-2.5 font-semibold">{legend}</legend>
       <div className="flex flex-wrap gap-1.5">
         {options.map(({ label }, index) => (
           <label

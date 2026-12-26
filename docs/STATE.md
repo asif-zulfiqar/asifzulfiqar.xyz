@@ -1,7 +1,7 @@
 # State (replace this file at the end of every task)
 
-- **Last updated:** 2026-12-26, after K13 (small phones, shorter stack).
-- **Next task:** K14, the contact form (`docs/tasks/K14-contact-form.md`). Launch (SEO, Lighthouse, real phones) comes after it.
+- **Last updated:** 2026-12-26, after K14 (contact form).
+- **Next task:** K15, the footer's design (the owner writes the task). Then "Launch: SEO, Lighthouse, real phones".
 - **Check on the iPhone SE after the K13 push** (Safari could not be tested here):
   1. Services, stack and Process are all pinned, and the stack shows the 3D keyboard.
   2. Scroll slowly through each one, down and up, so that Safari's bars hide and return: nothing jumps, no text changes size,
@@ -13,14 +13,21 @@
   returns: the stage must stay pinned and the row must not jump. Then swipe a card sideways, and tap its orange key.
 - **Check on phones after the K11 push:** tap a question and a form choice. The key must go down and no key may keep
   a hover look. Safari could not be tested here.
+- **Check on the iPhone after the K14 push** (Safari could not be tested here): tap a field, the page must not zoom in; let Safari
+  fill in name and email, the fields must keep their look; the focus edge is orange and there is no other ring.
 - **Owner: to switch on sending** (until then the form opens the visitor's email app, which works):
-  1. Create a Resend account and verify the domain asifzulfiqar.xyz there (it gives DNS records to add).
-  2. Create an API key that can only send.
-  3. In Vercel, Project settings, Environment Variables, Production: set `RESEND_API_KEY`, `CONTACT_FROM`
-     (for example `Website <form@asifzulfiqar.xyz>`, on the verified domain) and `CONTACT_TO` (the inbox that
-     receives briefs). Never `RESEND_API_URL`.
-  4. Redeploy. The choice is made at build time, so the old build keeps "Open in your email app".
-  5. Send yourself one brief from the live site, and reply to it, to check that `reply_to` is the visitor.
+  1. Create a Resend account with the inbox that shall receive briefs, and an API key that can only send.
+  2. In Vercel, Project settings, Environment Variables, Production: set `RESEND_API_KEY`, `CONTACT_FROM` =
+     `Website <onboarding@resend.dev>` and `CONTACT_TO` = the address of that Resend account. Resend's test sender delivers to no
+     other address. Never set `RESEND_API_URL`.
+  3. Redeploy. The choice is made at build time, so the old build keeps "Open in your email app".
+  4. Send yourself one brief from the live site, and reply to it, to check that `reply_to` is the visitor.
+- **When the domain is bought:**
+  1. `src/content/site.ts`: `url` = `https://asifzulfiqar.xyz`, `email` = `hello@asifzulfiqar.xyz` (an inbox that works). Tests read both.
+     Correct the address in `docs/content.md`.
+  2. Add the domain to the Vercel project.
+  3. Verify the domain in Resend (it gives DNS records to add).
+  4. Set `CONTACT_FROM` in Vercel to a sender on it, for example `Website <form@asifzulfiqar.xyz>`, and redeploy.
 - **Check on real phones after the K06 push:** scroll slowly through the stack on one iPhone and one Android
   phone, so that the address bar hides and returns. The section must stay pinned and not jump. Remove this
   item then.
@@ -88,16 +95,19 @@
 - `src/app/opengraph-image.png` is a finished picture: a new name or spacing means drawing it again.
 - Contact (`src/components/contact/`, copy in `src/content/contact.ts`): `Contact` is a Server Component that decides
   at build time, with `canSendEmail(process.env)`, whether the form sends (ADR-035). `ContactForm` is the only Client
-  Component; the email is written by `composeBrief` in `src/lib/brief.ts`, the same rules on both sides. Sending:
+  Component. Fields are `well`s, the email stands on a `lit-display` (both in `globals.css`);
+  the email is written by `composeBrief` in `src/lib/brief.ts`, the same rules on both sides. Sending:
   `sendBriefAction` calls `sendBrief` in `src/lib/sendBrief.ts` (Resend over `fetch`, 10 s limit, logs nothing). The
-  bot field is `kb_hp_7f3`. Without the key the main button opens the visitor's email app. Without JavaScript the form
+  bot field is `kb_hp_7f3`. There is one wide key. Without the Resend key it opens the visitor's email app. Without JavaScript the form
   posts to the action and still works.
 - The "Let's talk" key fits itself into `data-contact-room` (`contactPose.ts`, ADR-036). A click on it goes through
   `listenForContactKey`. `StaticContactKey` stands there if 3D cannot start or JavaScript is off.
+- `e2e/contactForm.ts` holds the layout check of the form, used by the specs of both builds.
 - E2E: `npm run test:e2e` uses a build without the key, `npm run test:e2e:send` a second build with a fake key and the
   fake Resend in `e2e/fakeResend.mjs` (ports 3001 and 3002). Both write `.next`: never run them at the same time.
-- Initial JS, gzip: about 165 kB for `/` (limit 170, now close), 150 kB for a case study, which never loads three.js.
-  three.js and the engine: 135.7 kB, GSAP and Lenis: 50.4 kB, both loaded after hydration. The form added about 3.6 kB.
+- Initial JS, gzip: 164.9 kB for `/` (limit 170, now close), 150 kB for a case study, which never loads three.js.
+  three.js and the engine: 135.7 kB, GSAP and Lenis: 50.4 kB, both loaded after hydration.
+  K14 added nothing: put the look of the form in CSS, long class strings count.
 
 ## Known issues
 - Accepted by the owner: antialiasing stays on, so the oldest laptop (Intel HD 5500, 1440 x 900) runs
@@ -110,6 +120,8 @@
 - "links land on their targets" (services) and "largest paint" (case study, 390 px) each failed once in a full
   local run and passed every time alone. Cause not proven; probably load on the laptop. One failure there
   makes Playwright skip all 3D specs: run them with `--project=webgl --no-deps`.
+- In the full K14 run with 4 workers two phone tests of `sideways.spec.ts` failed ("survives a resize and Back", "#services: from the
+  header"), and passed 5 of 5 times alone. Cause not proven; probably load.
 - Lighthouse has not been run yet.
 - Vitest fails from a lowercase `d:\` working directory. Run it from `D:\`.
 - Under reduced motion, header links are handled by Next, which scrolls but does not move focus to
