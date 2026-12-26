@@ -1,10 +1,10 @@
 # State (replace this file at the end of every task)
 
-- **Last updated:** 2026-12-26, after K16 (search texts, share pictures, structured data).
+- **Last updated:** 2026-12-27, after K16 and a new title, text and picture for the shared link of the homepage.
 - **Next task:** "Launch: Lighthouse, e2e once, real phones". It updates the e2e suite and runs it once.
 - **E2e specs that K16 made out of date** (read, not run):
   - `smoke.spec.ts`: homepage title and description, share title and description (now different from them), `og:image:alt`. `homeSearch` in
-    `src/content/search.ts` has the texts. The image address still starts with `/opengraph-image`, now a JPEG.
+    `src/content/search.ts` has the texts. The share image is now `/share/asif-portrait.jpg`, and `/opengraph-image` is gone.
   - `case.spec.ts`: titles (`searchTitle`, one has 61 characters, the limit is 65), share image `/share/<slug>.jpg` of type `image/jpeg`.
   - Missing, to write: `robots.txt`, `sitemap.xml`, one JSON-LD script per page, a 404 has `noindex` and no "index".
 - **Owner, after the K16 push:** test the live homepage and one case study in Google's Rich Results Test, and send yourself a link in
@@ -117,7 +117,8 @@
   At any other time it says "(UTC+5)". `RollingDigit` moves a strip of digits (ADR-041). Its width is fixed. `#local-time` is a link target.
 - The portrait `public/about/asif.webp` can be replaced by another transparent 1200 x 1675 WebP without a code change.
   Then correct its description in `docs/design.md`.
-- `src/app/opengraph-image.jpg` and `public/share/` are finished pictures: a new name or look means drawing them again (ADR-030).
+- `public/share/` holds finished pictures: a new name or look means drawing them again (ADR-030). The homepage shares `asif-portrait.jpg`;
+  `asif-1x1`, `asif-4x3` and `asif-16x9` are for structured data only. The 404 title is `person.nameAndRole`, not the share title.
 - Contact (`src/components/contact/`, copy in `src/content/contact.ts`): `Contact` is a Server Component that decides
   at build time, with `canSendEmail(process.env)`, whether the form sends (ADR-035). `ContactForm` is the only Client
   Component. Fields are `well`s, the email stands on a `lit-display` (both in `globals.css`);

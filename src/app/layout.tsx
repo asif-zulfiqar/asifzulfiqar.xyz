@@ -5,7 +5,7 @@ import { SiteHeader } from "@/components/layout/SiteHeader";
 import { SkipLink } from "@/components/layout/SkipLink";
 import { LenisProvider } from "@/components/motion/LenisProvider";
 import { RouteScroll } from "@/components/motion/RouteScroll";
-import { homeSearch } from "@/content/search";
+import { person } from "@/content/search";
 import { site } from "@/content/site";
 import "@/styles/globals.css";
 
@@ -20,7 +20,7 @@ const interTight = localFont({
 // from the files in src/app by name.
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
-  title: { default: homeSearch.shareTitle, template: `%s | ${site.name}` },
+  title: { default: person.nameAndRole, template: `%s | ${site.name}` },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

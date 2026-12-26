@@ -22,14 +22,13 @@ export const homeSearch = {
   title: `${nameAndRole} | Next.js, React, Node.js`,
   description:
     "Full-stack developer in Lahore, working with clients worldwide. I build web apps, dashboards, websites and AI voice agents in Next.js, React and Node.js.",
-  shareTitle: nameAndRole,
-  shareDescription: `I design and build web apps, dashboards and AI voice agents. ${apps.count} web apps and ${websites.count} WordPress sites so far. Tell me what you need.`,
+  shareTitle: `${nameAndRole} for web apps and AI voice agents`,
+  shareDescription: `Next.js, React and Node.js, from the first screen to launch. ${apps.count} web apps and ${websites.count} WordPress sites built. You talk to the developer who writes the code.`,
 } as const;
 
-/** `src/app/opengraph-image.jpg`, which Next serves at this address. */
 export const homeSharePicture: SharePicture = {
-  src: "/opengraph-image.jpg",
-  alt: "Asif Zulfiqar, full-stack developer, beside keys that read Next.js, Voice agents and Node.js. Web apps, dashboards and AI voice agents.",
+  src: "/share/asif-portrait.jpg",
+  alt: "Portrait of Asif Zulfiqar",
   width: 1200,
   height: 630,
 };

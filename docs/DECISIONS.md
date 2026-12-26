@@ -96,7 +96,7 @@ two. A browser that does not know `scripting` gets the unpinned version in both.
 because the empty shell is sent first. With this setting Next waits for the full result: a real 404.
 
 **ADR-030 Share images are finished pictures.** They were drawn at build time with `next/og`, which needed a second font file. Since K16
-they are JPEG files in `public/share/` and `src/app/opengraph-image.jpg`, under 300 kB because WhatsApp drops heavier ones. A new
+they are JPEG files in `public/share/`, under 300 kB because WhatsApp drops heavier ones. A new
 project name or look means drawing the picture again.
 
 **ADR-031 What a page needs to survive Back.** When React shows a hidden page again, the effects of children

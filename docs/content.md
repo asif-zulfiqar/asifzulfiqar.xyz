@@ -41,4 +41,4 @@ closing line that repeats the paragraph.
 
 ## SEO
 Real text in the HTML. One `h1` with name and role. Title at most 65 characters, description at
-most 160, both unique per page. Link text says where it goes. Alt text says what the picture shows.
+most 160, both unique per page. The title of a shared link may have up to 70. Link text says where it goes. Alt text says what the picture shows.

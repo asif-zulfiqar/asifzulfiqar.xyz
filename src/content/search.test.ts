@@ -41,6 +41,10 @@ describe("search texts", () => {
     );
   });
 
+  it("the homepage share title is at most 70 characters", () => {
+    expectUnique([homeSearch.shareTitle], 70);
+  });
+
   it("descriptions are unique and at most 160 characters", () => {
     expectUnique(
       [
@@ -73,16 +77,13 @@ describe("search texts", () => {
 
 describe("share pictures", () => {
   const pictures = [
-    { ...homeSharePicture, file: `src/app${homeSharePicture.src}` },
-    ...studies.map(({ sharePicture }) => ({
-      ...sharePicture,
-      file: `public${sharePicture.src}`,
-    })),
+    homeSharePicture,
+    ...studies.map(({ sharePicture }) => sharePicture),
   ];
 
   // WhatsApp drops heavier ones.
   it.each(pictures)("$src is 1200 x 630 and under 300 kB", (picture) => {
-    const file = readFileSync(picture.file);
+    const file = readFileSync(`public${picture.src}`);
     expect(jpegSize(file)).toEqual({ width: 1200, height: 630 });
     expect(picture).toMatchObject({ width: 1200, height: 630 });
     expect(file.length).toBeLessThan(300_000);
