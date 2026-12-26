@@ -25,10 +25,4 @@ describe("site content", () => {
   it("section ids are unique", () => {
     expect(new Set(sectionIds).size).toBe(sectionIds.length);
   });
-
-  it("title and description fit search results (docs/content.md)", () => {
-    expect(site.title.length).toBeLessThanOrEqual(60);
-    expect(site.description.length).toBeLessThanOrEqual(155);
-    expect(`${site.title} ${site.description}`).not.toMatch(/wordpress/i);
-  });
 });

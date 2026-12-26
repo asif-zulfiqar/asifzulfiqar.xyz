@@ -1,6 +1,6 @@
 /*
  * The only file with colour values. It also holds the letter spacing of large
- * type, which the share images read from here. Everything else uses these variables,
+ * type. Everything else uses these variables,
  * through Tailwind (`bg-ground`, `text-ink`) or `var(--hot)`. One light
  * palette: the site has no dark theme. Contrast is tested in tokens.test.ts.
  */

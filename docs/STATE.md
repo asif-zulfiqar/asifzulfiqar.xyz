@@ -1,7 +1,14 @@
 # State (replace this file at the end of every task)
 
-- **Last updated:** 2026-12-26, after K15 (footer, logos, selection, scroll bar).
-- **Next task:** "Launch: SEO, Lighthouse, real phones". It also updates and runs the e2e suite, once.
+- **Last updated:** 2026-12-26, after K16 (search texts, share pictures, structured data).
+- **Next task:** "Launch: Lighthouse, e2e once, real phones". It updates the e2e suite and runs it once.
+- **E2e specs that K16 made out of date** (read, not run):
+  - `smoke.spec.ts`: homepage title and description, share title and description (now different from them), `og:image:alt`. `homeSearch` in
+    `src/content/search.ts` has the texts. The image address still starts with `/opengraph-image`, now a JPEG.
+  - `case.spec.ts`: titles (`searchTitle`, one has 61 characters, the limit is 65), share image `/share/<slug>.jpg` of type `image/jpeg`.
+  - Missing, to write: `robots.txt`, `sitemap.xml`, one JSON-LD script per page, a 404 has `noindex` and no "index".
+- **Owner, after the K16 push:** test the live homepage and one case study in Google's Rich Results Test, and send yourself a link in
+  WhatsApp. Search Console: put its code in `site.googleVerification` and push, then submit `/sitemap.xml`.
 - **E2e specs that K15 made out of date** (read, not run; tasks no longer touch e2e, see rule 6 in `CLAUDE.md`):
   - `shell.spec.ts`: the footer block (large name, list and order of the links); the Tab order at the end is now "Email me", "Upwork",
     "LinkedIn", "GitHub", "Back to top", one stop more than the loop of 56 and "Back to top" has its name in `aria-label`, not in its text.
@@ -38,9 +45,10 @@
 - **When the domain is bought:**
   1. `src/content/site.ts`: `url` = `https://asifzulfiqar.xyz`, `email` = `hello@asifzulfiqar.xyz` (an inbox that works). Tests read both.
      Correct the address in `docs/content.md`.
-  2. Add the domain to the Vercel project.
+  2. Add the domain to the Vercel project, and redirect the vercel.app address to it (Vercel, Domains).
   3. Verify the domain in Resend (it gives DNS records to add).
   4. Set `CONTACT_FROM` in Vercel to a sender on it, for example `Website <form@asifzulfiqar.xyz>`, and redeploy.
+  5. Add the domain in Search Console, submit the sitemap, and refresh the link in LinkedIn's Post Inspector.
 - **Check on real phones after the K06 push:** scroll slowly through the stack on one iPhone and one Android
   phone, so that the address bar hides and returns. The section must stay pinned and not jump. Remove this
   item then.
@@ -52,6 +60,8 @@
 ## What exists
 - Keys: `keycap` in `globals.css`, with `keycap-small`, `keycap-hot`, `keycap-dark` (ADR-037, `docs/design.md`). Sizes are the
   variables `--key-side`, `--key-top`, `--key-base`, `--key-hover`, `--key-down`, `--key-radius`. `e2e/keys.spec.ts` tests them.
+- Search: texts in `src/content/search.ts` and `caseStudies.ts`, `src/lib/pageMetadata.ts`, `src/lib/structuredData.ts` (`JsonLd`),
+  `src/app/robots.ts`, `src/app/sitemap.ts` (ADR-042). A new page needs an entry in the sitemap. Change `updated` with a case study.
 - Shell from K01: `SkipLink`, `SiteHeader`, `MobileMenu`, `SiteFooter`, metadata, Lenis.
 - Hero (`src/components/hero/`, copy in `src/content/hero.ts`): rotating word with Pause, two keycap
   links, and a "Let's talk" link that shows only on keyboard focus (the 3D key cannot take focus).
@@ -76,9 +86,9 @@
 - Work (`src/components/work/`, copy in `src/content/work.ts`): intro and three `ProductPanel`s: Legacy
   Trivia, Arnio, Nimbu. The case study button shows when `caseStudy` is set. `GROUND` in `ProductPanel` sets
   `--on-panel` (text, line, focus ring), and on lilac `--key-edge` (walls of the white key).
-- Case studies (`/work/legacy-trivia`, `/work/arnio`): page and share image in `src/app/work/[slug]/`,
+- Case studies (`/work/legacy-trivia`, `/work/arnio`): page in `src/app/work/[slug]/`,
   components in `src/components/case/`, copy in `src/content/caseStudies.ts`. A new one needs an entry there,
-  with its measured `nameWidth`. Only `AnswerFlow` (the five steps) is a Client Component.
+  with its measured `nameWidth` and a share picture in `public/share/`. Only `AnswerFlow` (the five steps) is a Client Component.
 - Links to other pages use `next/link`, so Back returns to the kept homepage. It stays in the document,
   hidden: tests must look for visible elements (`main:visible`). Read ADR-031 before adding motion.
 - A panel is pinned by the `pinned` CSS variant; `usePinned` is the same condition in JavaScript
@@ -94,7 +104,7 @@
   only source of the current group (`useStackGroup`); buttons and keys only scroll. `showGroup` in
   `keyboardControl.ts` lights the row. Not pinned, it is a plain list on night and not a keyboard stage.
 - The keyboard fits itself into `data-keyboard-room` (ADR-033). `StaticKeys` stand there if 3D cannot start.
-- Large type: one letter spacing, `--type-tracking` in `tokens.css`, also used by the case study share images.
+- Large type: one letter spacing, `--type-tracking` in `tokens.css`.
 - Process (`src/components/process/`, copy in `src/content/process.ts`): `StepArt` (four drawings) and `Cable` (ADR-039), both server
   nodes. `process` is not in `sectionIds`, which lists header targets.
 - About (`src/components/about/`, copy in `src/content/about.ts`): a Server Component. It ends with the learning path.
@@ -107,7 +117,7 @@
   At any other time it says "(UTC+5)". `RollingDigit` moves a strip of digits (ADR-041). Its width is fixed. `#local-time` is a link target.
 - The portrait `public/about/asif.webp` can be replaced by another transparent 1200 x 1675 WebP without a code change.
   Then correct its description in `docs/design.md`.
-- `src/app/opengraph-image.png` is a finished picture: a new name or spacing means drawing it again.
+- `src/app/opengraph-image.jpg` and `public/share/` are finished pictures: a new name or look means drawing them again (ADR-030).
 - Contact (`src/components/contact/`, copy in `src/content/contact.ts`): `Contact` is a Server Component that decides
   at build time, with `canSendEmail(process.env)`, whether the form sends (ADR-035). `ContactForm` is the only Client
   Component. Fields are `well`s, the email stands on a `lit-display` (both in `globals.css`);
@@ -120,10 +130,10 @@
 - `e2e/contactForm.ts` holds the layout check of the form, used by the specs of both builds.
 - E2E: `npm run test:e2e` uses a build without the key, `npm run test:e2e:send` a second build with a fake key and the
   fake Resend in `e2e/fakeResend.mjs` (ports 3001 and 3002). Both write `.next`: never run them at the same time.
-- Initial JS, gzip: 165.6 kB for `/` (limit 170, now close), 150 kB for a case study, which never loads three.js.
+- Initial JS, gzip: 164.5 kB for `/` (limit 170, close), 149.3 kB for a case study, which never loads three.js.
   three.js and the engine: 135.7 kB, GSAP and Lenis: 50.4 kB, both loaded after hydration.
   Long class strings in Client Components count. The HTML of `/` grew from 26.6 to 41.5 kB gzip in K15: the logos are inline, and
-  React sends them twice (markup and page data). Look at it in the Lighthouse run.
+  React sends them twice (markup and page data). K16 made it 44.6 kB (tags and structured data). Look at it in the Lighthouse run.
 
 ## Known issues
 - Accepted by the owner: antialiasing stays on, so the oldest laptop (Intel HD 5500, 1440 x 900) runs

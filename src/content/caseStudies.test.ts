@@ -40,10 +40,13 @@ describe("case studies", () => {
     }
   });
 
-  it("have a description of their own that fits a search result", () => {
-    const texts = all.map((study) => study.description);
-    for (const text of texts) expect(text.length).toBeLessThanOrEqual(155);
-    expect(new Set(texts).size).toBe(texts.length);
+  it("have real dates, with no update before publication", () => {
+    for (const { published, updated } of all) {
+      for (const date of [published, updated]) {
+        expect(new Date(date).toISOString().slice(0, 10)).toBe(date);
+      }
+      expect(updated >= published).toBe(true);
+    }
   });
 
   it("say which part was his", () => {

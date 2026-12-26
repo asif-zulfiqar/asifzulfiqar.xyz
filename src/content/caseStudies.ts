@@ -1,3 +1,4 @@
+import type { SharePicture } from "./search";
 import type { WorkPicture } from "./work";
 
 /** Copy and pictures for the case study pages, `/work/[slug]`. */
@@ -44,7 +45,14 @@ export type CaseStudy = {
    */
   readonly nameWidth: number;
   readonly ground: "trivia" | "arnio";
-  /** For search results and shared links. At most 155 characters. */
+  /** The page title, without the name of the site. */
+  readonly searchTitle: string;
+  /** For link previews. A finished picture: a new name means drawing it again. */
+  readonly sharePicture: SharePicture;
+  /** Dates as YYYY-MM-DD. Change `updated` when the page says something new. */
+  readonly published: string;
+  readonly updated: string;
+  /** For search results and shared links. At most 160 characters. */
   readonly description: string;
   readonly intro: string;
   readonly facts: readonly CaseFact[];
@@ -68,11 +76,14 @@ export const caseLabels = {
   decisions: "What I decided, and why",
   contact: { label: "Start a project like this", href: "/#contact" },
   next: "Next case study",
-  share: "Case study by Asif Zulfiqar",
 } as const;
 
 export function casePath(slug: CaseSlug): `/work/${CaseSlug}` {
   return `/work/${slug}`;
+}
+
+export function caseHeadline({ name }: Pick<CaseStudy, "name">): string {
+  return `${name} case study`;
 }
 
 const legacyTrivia: CaseStudy = {
@@ -80,6 +91,15 @@ const legacyTrivia: CaseStudy = {
   name: "Legacy Trivia",
   nameWidth: 5.757,
   ground: "trivia",
+  searchTitle: "Legacy Trivia case study: Next.js and Node.js",
+  sharePicture: {
+    src: "/share/legacy-trivia.jpg",
+    alt: "Case study: Legacy Trivia. Next.js, Node.js, MongoDB. Front end and back end. Beside it, the landing page of the live site, Pairpel.",
+    width: 1200,
+    height: 630,
+  },
+  published: "2026-12-24",
+  updated: "2026-12-24",
   description:
     "A trivia game people play in the browser. I built the site that sells it, the accounts, and the server that decides who really won.",
   intro:
@@ -201,6 +221,15 @@ const arnio: CaseStudy = {
   name: "Arnio",
   nameWidth: 2.348,
   ground: "arnio",
+  searchTitle: "Arnio case study: Next.js dashboard",
+  sharePicture: {
+    src: "/share/arnio.jpg",
+    alt: "Case study: Arnio. Next.js, React, Socket.io. The complete front end. Beside it, the inbox with demo conversations.",
+    width: 1200,
+    height: 630,
+  },
+  published: "2026-12-24",
+  updated: "2026-12-24",
   description:
     "A messaging platform for businesses: talk to customers, send campaigns, and see which ones led to sales. I built the front end from a Figma design.",
   intro:

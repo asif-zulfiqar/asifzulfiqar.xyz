@@ -5,6 +5,7 @@ import { SiteHeader } from "@/components/layout/SiteHeader";
 import { SkipLink } from "@/components/layout/SkipLink";
 import { LenisProvider } from "@/components/motion/LenisProvider";
 import { RouteScroll } from "@/components/motion/RouteScroll";
+import { homeSearch } from "@/content/search";
 import { site } from "@/content/site";
 import "@/styles/globals.css";
 
@@ -15,23 +16,11 @@ const interTight = localFont({
   display: "swap",
 });
 
-// Image, icon and apple icon come from the files in src/app by name.
+// Only what a 404 may inherit too. The rest is on each page. The icons come
+// from the files in src/app by name.
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
-  title: { default: site.title, template: `%s | ${site.name}` },
-  description: site.description,
-  openGraph: {
-    type: "website",
-    url: "/",
-    siteName: site.name,
-    title: site.title,
-    description: site.description,
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: site.title,
-    description: site.description,
-  },
+  title: { default: homeSearch.shareTitle, template: `%s | ${site.name}` },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

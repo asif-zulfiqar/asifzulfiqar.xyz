@@ -1,7 +1,5 @@
 Files in this folder covered by this licence:
 - inter-tight-latin-wght-normal.woff2: the site font.
-- inter-tight-600-share-images-only.ttf: weight 600, basic letters and digits, from Google Fonts.
-  It only draws the share images at build time and is never sent to visitors.
 
 Copyright 2022 The Inter Project Authors (https://github.com/rsms/inter-tight) InterTight-Italic[wght].ttf: Copyright 2022 The Inter Project Authors (https://github.com/rsms/inter-tight)
 

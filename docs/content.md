@@ -13,7 +13,8 @@ Once copy is in `src/content`, that file is the source, not the reference.
   or calls are a problem for him.
 - 40+ web apps, dashboards and CRMs, and 50+ WordPress sites (his own counts).
 - **Focus: MERN and Next.js.** Lead with web apps, dashboards and voice agents. WordPress is a
-  second service: keep it visible, never first, and never in the page title or description.
+  second service: keep it visible, never first, and never in the page title or description. The text of
+  shared links may name it, after the web apps.
 - asifzulfiqar43@gmail.com (until the domain is bought, then hello@asifzulfiqar.xyz), github.com/asif-zulfiqar, linkedin.com/in/asif-zulfiqar,
   upwork.com/freelancers/~01d9d098817326de17
 - **Legacy Trivia** (live at pairpel.com under the name Pairpel): he built the landing page, front
@@ -39,5 +40,5 @@ unlock, empower, "digital experiences", "not just X but Y", three adjectives in 
 closing line that repeats the paragraph.
 
 ## SEO
-Real text in the HTML. One `h1` with name and role. Title at most 60 characters, description at
-most 155, both unique per page. Link text says where it goes. Alt text says what the picture shows.
+Real text in the HTML. One `h1` with name and role. Title at most 65 characters, description at
+most 160, both unique per page. Link text says where it goes. Alt text says what the picture shows.

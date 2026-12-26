@@ -95,8 +95,9 @@ two. A browser that does not know `scripting` gets the unpinned version in both.
 `cacheComponents`, and `notFound()` alone answers the first visit to an unknown address with status 200,
 because the empty shell is sent first. With this setting Next waits for the full result: a real 404.
 
-**ADR-030 A second font file, for share images only.** The renderer behind `next/og` cannot read woff2, so
-`inter-tight-600-share-images-only.ttf` (basic letters and digits) is read at build time and never served.
+**ADR-030 Share images are finished pictures.** They were drawn at build time with `next/og`, which needed a second font file. Since K16
+they are JPEG files in `public/share/` and `src/app/opengraph-image.jpg`, under 300 kB because WhatsApp drops heavier ones. A new
+project name or look means drawing the picture again.
 
 **ADR-031 What a page needs to survive Back.** When React shows a hidden page again, the effects of children
 run before the ref of their parent is set, so motion code gets its element as state (`ref={setFrames}`), not
@@ -167,3 +168,8 @@ and below, their first and last child have margins.
 **ADR-041 The footer clock changes only an attribute and transforms.** The digits are strips inside one `role="img"`, and the time is its
 `aria-label`: a changed text node would cost a layout every second. React sets the resting transform and the Web Animations API plays the
 way to it. Each strip ends with a second 0, so 9 to 0 rolls on and not back through all digits.
+
+**ADR-042 Search metadata belongs to the pages, with the share image named in it.** A 404 inherits the metadata of the layout, so "index" or
+the homepage's address there would contradict its `noindex`. The layout holds only the base address and the title template. The Turbopack build
+of Next 16.5 ignores `opengraph-image.alt.txt`, so `pageMetadata` names the image with its alt text. The texts are in `content/search.ts`, not
+`site.ts`: Client Components import that one. The `datePublished` of a case study is in its structured data but not on the page, by the owner's choice.

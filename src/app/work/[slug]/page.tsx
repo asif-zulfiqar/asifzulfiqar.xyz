@@ -1,8 +1,17 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { CaseStudyPage } from "@/components/case/CaseStudyPage";
-import { casePath, caseSlugs, findCaseStudy } from "@/content/caseStudies";
+import { JsonLd } from "@/components/seo/JsonLd";
+import {
+  caseHeadline,
+  casePath,
+  caseSlugs,
+  findCaseStudy,
+} from "@/content/caseStudies";
+import { person } from "@/content/search";
 import { site } from "@/content/site";
+import { pageMetadata } from "@/lib/pageMetadata";
+import { caseStructuredData } from "@/lib/structuredData";
 
 /**
  * Any other slug waits for its complete result, so it is a real 404. Without
@@ -19,28 +28,30 @@ export async function generateMetadata({
 }: PageProps<"/work/[slug]">): Promise<Metadata> {
   const study = findCaseStudy((await params).slug);
   if (study === undefined) return { title: "Page not found" };
-  const { name, description, slug } = study;
-  const title = `${name} case study`;
-  const fullTitle = `${title} | ${site.name}`;
-  // The share image comes from opengraph-image.tsx in this folder.
-  return {
-    title,
+  const { searchTitle, description, slug, sharePicture } = study;
+  return pageMetadata({
+    siteName: site.name,
+    path: casePath(slug),
+    type: "article",
+    title: searchTitle,
     description,
-    alternates: { canonical: casePath(slug) },
-    openGraph: {
-      type: "article",
-      url: casePath(slug),
-      siteName: site.name,
-      title: fullTitle,
-      description,
-    },
-    twitter: { card: "summary_large_image", title: fullTitle, description },
-  };
+    shareTitle: `${searchTitle} | ${site.name}`,
+    shareDescription: description,
+    picture: sharePicture,
+  });
 }
 
 export default async function CasePage({ params }: PageProps<"/work/[slug]">) {
   const study = findCaseStudy((await params).slug);
   if (study === undefined) notFound();
+  const data = caseStructuredData(site.url, person, {
+    path: casePath(study.slug),
+    name: study.name,
+    headline: caseHeadline(study),
+    description: study.intro,
+    picture: study.hero,
+    published: study.published,
+  });
   return (
     // The same target for the skip link and "Back to top" as on the homepage.
     <main
@@ -48,6 +59,7 @@ export default async function CasePage({ params }: PageProps<"/work/[slug]">) {
       tabIndex={-1}
       className="relative z-1 bg-white focus:outline-none"
     >
+      <JsonLd data={data} />
       <CaseStudyPage study={study} />
     </main>
   );

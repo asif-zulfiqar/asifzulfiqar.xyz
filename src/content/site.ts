@@ -1,4 +1,4 @@
-/** Site-wide copy: name, metadata, navigation and contact details. */
+/** Site-wide copy: name, address, navigation and contact details. Search texts are in `search.ts`. */
 
 /** Every homepage section the navigation can jump to, in page order. */
 export const sectionIds = [
@@ -24,10 +24,9 @@ function sectionHref(id: SectionId | "top"): string {
 
 export const site = {
   name: "Asif Zulfiqar",
-  title: "Asif Zulfiqar, full-stack developer",
-  description:
-    "I design and build web apps, dashboards, websites and voice agents. Full-stack developer in Lahore, working with clients anywhere.",
   url: "https://asifzulfiqar.vercel.app",
+  /** The code from Search Console ("HTML tag"). Empty means no tag. */
+  googleVerification: "",
   homeHref: sectionHref("top"),
   nav: [
     { label: "Services", href: sectionHref("services") },
