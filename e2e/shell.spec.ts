@@ -306,36 +306,6 @@ test.describe("header on phones", () => {
   }
 });
 
-test.describe("footer", () => {
-  for (const width of [1440, 820, 390, 320]) {
-    test(`the name fills the row without overflow at ${width}px`, async ({
-      page,
-    }) => {
-      await page.setViewportSize({ width, height: 900 });
-      await page.goto("/");
-      await page.evaluate(() => document.fonts.ready);
-      const footer = page.getByRole("contentinfo");
-      const fit = await footer.locator("[aria-hidden=true]").evaluate((el) => {
-        const range = document.createRange();
-        range.selectNodeContents(el);
-        return {
-          text: range.getBoundingClientRect().width,
-          row: el.getBoundingClientRect().width,
-        };
-      });
-      expect(fit.text).toBeLessThanOrEqual(fit.row);
-      expect(fit.text).toBeGreaterThan(fit.row * 0.97);
-      await expectTargetsAtLeast44(footer.getByRole("link"));
-      await expect(footer.getByRole("link")).toHaveText([
-        site.email,
-        /^GitHub/,
-        /^LinkedIn/,
-        "Back to top",
-      ]);
-    });
-  }
-});
-
 test.describe("keyboard", () => {
   test.skip(
     ({ isMobile }) => isMobile,
@@ -377,7 +347,10 @@ test.describe("keyboard", () => {
       const ink = getComputedStyle(probe).color;
       probe.remove();
       return {
-        name: (field ? el.labels?.[0] : el)?.textContent?.trim() ?? "",
+        name:
+          el.getAttribute("aria-label") ??
+          (field ? el.labels?.[0] : el)?.textContent?.trim() ??
+          "",
         inWell: el.closest(".well") !== null,
         inBar: el.closest("nav") !== null,
         inFooter: el.closest("footer") !== null,
@@ -397,7 +370,17 @@ test.describe("keyboard", () => {
     await page.setViewportSize({ width: 1440, height: 900 });
     await page.goto("/");
     const names: string[] = [];
-    for (let i = 0; i < 56; i += 1) {
+    for (let i = 0; i < 57; i += 1) {
+      // The arrow key rises when the footer is in view. This loop is faster than the smooth scroll.
+      if (i === 56) {
+        await expect(page.locator("html")).not.toHaveClass(/lenis-scrolling/);
+        await page
+          .locator("footer")
+          .evaluate((el) => el.scrollIntoView({ behavior: "instant" }));
+        await expect(
+          page.locator(`footer [aria-label="${site.backToTop.label}"]`),
+        ).toBeVisible();
+      }
       await page.keyboard.press("Tab");
       const ring = await focusedRing(page);
       expect(ring).not.toBeNull();
@@ -445,10 +428,9 @@ test.describe("keyboard", () => {
       "Describe your project",
       ...QUESTIONS.slice(1),
       ...CONTACT_CONTROLS,
-      site.email,
-      "GitHub (opens in a new tab)",
-      "LinkedIn (opens in a new tab)",
-      "Back to top",
+      site.emailLabel,
+      ...site.profiles.map(({ label }) => `${label} ${site.newTabHint}`),
+      site.backToTop.label,
     ]);
   });
 

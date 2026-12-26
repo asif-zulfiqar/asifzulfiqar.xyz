@@ -98,6 +98,9 @@ export function controlKeyboard(
           host.clientHeight,
         );
     stage = choice?.stage ?? null;
+    // The stack keeps its own night ground until the canvas has it (Stack.tsx).
+    if (stage === null) delete host.dataset.stage;
+    else host.dataset.stage = stage;
     handle.setVisible(choice !== null);
     if (choice === null) {
       setHand(false);
@@ -158,6 +161,7 @@ export function controlKeyboard(
     stopWatchingRoom();
     cancelAnimationFrame(hoverFrame);
     setHand(false);
+    delete host.dataset.stage;
     handle.setVisible(false);
   };
 }

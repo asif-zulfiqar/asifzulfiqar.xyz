@@ -13,7 +13,8 @@ import { useStackGroup } from "./useStackGroup";
 /**
  * What each row of the keyboard does for the client. While `pinned-stack`, the
  * scroll chooses one group and the keyboard lights its row; the ground is night
- * until the live canvas draws the same colour behind it. Otherwise all four
+ * until the live canvas draws the same colour behind it, so contrast checkers
+ * see it too. Otherwise all four
  * groups are a plain list on night.
  */
 export function Stack() {
@@ -40,7 +41,7 @@ export function Stack() {
       id="stack"
       data-keyboard="stack"
       // Pinned, a link lands where the stage starts to stick: this cancels scroll-padding-top.
-      className="relative z-1 bg-night text-white peer-data-[status=failed]:[--static-keys:visible] pinned-stack:h-[calc(100svh+4*clamp(240px,36svh,340px))] pinned-stack:-scroll-mt-[4.5rem] pinned-stack:peer-data-[status=live]:bg-transparent"
+      className="relative z-1 bg-night text-white peer-data-[status=failed]:[--static-keys:visible] pinned-stack:h-[calc(100svh+4*clamp(240px,36svh,340px))] pinned-stack:-scroll-mt-[4.5rem] pinned-stack:peer-[[data-status=live][data-stage=stack]]:bg-transparent"
     >
       <div className="px-gutter py-section pinned-stack:sticky pinned-stack:top-0 pinned-stack:[container:stack-stage/size] pinned-stack:flex pinned-stack:h-svh pinned-stack:flex-col pinned-stack:py-0">
         <h2 className="pinned-stack:mt-[78px] min-[821px]:pinned-stack:mt-[90px] max-[821px]:low-stack:mt-[76px] text-body font-normal min-[821px]:text-lead max-[821px]:low-stack:leading-tight">

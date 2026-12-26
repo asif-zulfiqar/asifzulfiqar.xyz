@@ -338,7 +338,7 @@ test("links open the live sites in a new tab and say so", async ({ page }) => {
   await expect(nimbu(page).getByRole("link")).toHaveCount(1);
 });
 
-test("text, line, focus ring and keycap edges follow the panel", async ({
+test("text, line, focus ring, tools and key walls follow the panel", async ({
   page,
 }) => {
   await page.goto("/");
@@ -375,7 +375,7 @@ test("text, line, focus ring and keycap edges follow the panel", async ({
           line: style("dl").borderTopColor,
           ring: style("a:focus-visible").outlineColor,
           tools: [...el.querySelectorAll('[aria-label="Built with"] li')].map(
-            (key) => getComputedStyle(key).boxShadow,
+            (tool) => getComputedStyle(tool).color,
           ),
           live: link && getComputedStyle(link, "::after").backgroundColor,
         };
@@ -384,7 +384,8 @@ test("text, line, focus ring and keycap edges follow the panel", async ({
     );
     for (const part of ["heading", "fact", "line", "ring"] as const)
       expect(seen[part], part).toBe(seen.text);
-    for (const shadow of seen.tools) expect(shadow).toContain(seen.edge);
+    expect(seen.tools.length).toBeGreaterThan(0);
+    for (const colour of seen.tools) expect(colour).toBe(seen.text);
     if (seen.live !== null) expect(seen.live).toContain(seen.edge);
   }
 });

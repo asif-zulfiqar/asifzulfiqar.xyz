@@ -137,12 +137,12 @@ async function expectLit(page: Page, group: number) {
 test("scrolling lights the row of the group, in both directions", async ({
   page,
 }) => {
-  await expect(page.locator("#stack")).toHaveCSS(
-    "background-color",
-    "rgba(0, 0, 0, 0)",
-  );
+  const stack = page.locator("#stack");
+  // Its own night ground, until the canvas behind it has the same colour.
+  await expect(stack).toHaveCSS("background-color", "rgb(18, 19, 21)");
   for (const group of [0, 3, 1]) {
     await scrollStack(page, (group + 0.5) / 4);
+    await expect(stack).toHaveCSS("background-color", "rgba(0, 0, 0, 0)");
     await expectLit(page, group);
   }
 });

@@ -1,5 +1,6 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test, type Page } from "@playwright/test";
+import { projectCounts } from "../src/content/about";
 
 // The section covers the keyboard, so 3D is off (ADR-024).
 test.use({ launchOptions: { args: ["--disable-3d-apis"] } });
@@ -25,7 +26,10 @@ test("complete with JavaScript off", async ({ browser }) => {
   ).toBeVisible();
   await expect(section(page).getByText(/^I started with plain/)).toBeVisible();
   await expect(section(page).getByText(/^That order helps/)).toBeVisible();
-  for (const text of ["25+", "React and Node projects", "70+", ...PATH]) {
+  for (const text of [
+    ...projectCounts.flatMap(({ count, label }) => [count, label]),
+    ...PATH,
+  ]) {
     await expect(section(page).getByText(text, { exact: true })).toBeVisible();
   }
   await expect(

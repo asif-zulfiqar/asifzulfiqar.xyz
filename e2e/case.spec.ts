@@ -1,5 +1,6 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test, type Page } from "@playwright/test";
+import { caseStudies } from "../src/content/caseStudies";
 import { site } from "../src/content/site";
 import { hideKeyWalls } from "./keyWalls";
 
@@ -8,6 +9,7 @@ test.use({ launchOptions: { args: ["--disable-3d-apis"] } });
 
 const CASES = [
   {
+    slug: "legacy-trivia",
     path: "/work/legacy-trivia",
     name: "Legacy Trivia",
     description: /^A trivia game people play in the browser\./,
@@ -32,11 +34,13 @@ const CASES = [
     pictures: 3,
   },
   {
+    slug: "arnio",
     path: "/work/arnio",
     name: "Arnio",
     description: /^A messaging platform for businesses:/,
     next: {
       name: "Next case study Legacy Trivia",
+      slug: "legacy-trivia",
       path: "/work/legacy-trivia",
     },
     headings: [
@@ -132,14 +136,15 @@ for (const study of CASES) {
     test("metadata and share image", async ({ page, request }) => {
       await page.goto(study.path);
       const url = `${site.url}${study.path}`;
-      const title = `${study.name} case study | Asif Zulfiqar`;
+      const { searchTitle, sharePicture } = caseStudies[study.slug];
+      const title = `${searchTitle} | ${site.name}`;
       const meta = async (selector: string) =>
         (await page
           .locator(`head meta[${selector}]`)
           .first()
           .getAttribute("content")) ?? "";
       await expect(page).toHaveTitle(title);
-      expect(title.length).toBeLessThanOrEqual(60);
+      expect(title.length).toBeLessThanOrEqual(65);
       expect(await meta('name="description"')).toMatch(study.description);
       await expect(page.locator('head link[rel="canonical"]')).toHaveAttribute(
         "href",
@@ -149,10 +154,11 @@ for (const study of CASES) {
       expect(await meta('property="og:url"')).toBe(url);
       expect(await meta('name="twitter:title"')).toBe(title);
       const image = await meta('property="og:image"');
-      expect(image.startsWith(`${url}/opengraph-image`)).toBe(true);
+      expect(image).toBe(`${site.url}${sharePicture.src}`);
+      expect(await meta('property="og:image:alt"')).toBe(sharePicture.alt);
       const file = await request.get(new URL(image).pathname);
       expect(file.status()).toBe(200);
-      expect(file.headers()["content-type"]).toBe("image/png");
+      expect(file.headers()["content-type"]).toBe("image/jpeg");
     });
 
     for (const width of WIDTHS) {
@@ -232,7 +238,6 @@ test("any other address is a 404, on the first visit too", async ({
   for (const path of paths) {
     expect((await request.get(path)).status(), path).toBe(404);
   }
-  expect((await request.get(`${fresh}/opengraph-image`)).status()).toBe(404);
 });
 
 test("the keyboard engine does not load here", async ({ page }) => {

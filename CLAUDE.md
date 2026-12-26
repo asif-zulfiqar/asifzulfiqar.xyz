@@ -15,9 +15,9 @@ whether to send a message, and a developer judging the code. Build it like a pro
 4. Do only that task. Other ideas go in your final message, not in code.
 5. Done means: every acceptance point met, `npm run check` and `npm run format:check` green, the
    Verify steps run without e2e specs, screenshots of the finished build compared with the reference,
-   and the handoff completed, with the e2e specs that the task makes out of date listed in `docs/STATE.md`.
-6. Do not run, write or change e2e specs in a task. The full suite is updated and run once, in the
-   Launch task.
+   and the handoff completed.
+6. Do not run e2e specs on the owner's laptop. The suite is up to date since the launch check: change the specs your task
+   touches, and the owner runs the suite on GitHub (Actions, CI, "Run workflow").
 
 ## Handoff (end of every task)
 - Replace `docs/STATE.md` (short: what exists, what is next, known issues).

@@ -3,8 +3,9 @@ import { expect, test, type Page } from "@playwright/test";
 test.use({ launchOptions: { args: ["--disable-3d-apis"] } });
 
 const line = (page: Page) => page.locator("footer #local-time");
+const digits = (page: Page) => line(page).getByRole("img");
 const STILL = "Lahore, PK (UTC+5)";
-const LIVE = /^Lahore, PK \d\d:\d\d:\d\d [AP]M$/;
+const LIVE = /^\d\d:\d\d:\d\d [AP]M$/;
 
 const toFooter = (page: Page) =>
   line(page).evaluate((el) => el.scrollIntoView({ behavior: "instant" }));
@@ -21,7 +22,7 @@ async function setHidden(page: Page, hidden: boolean) {
   }, hidden);
 }
 
-/** Counts how often the line changes in the next 2.5 seconds. */
+/** Counts how often the time changes in the next 2.5 seconds. It is an attribute: text never changes. */
 const changes = (page: Page) =>
   line(page).evaluate(
     (el) =>
@@ -29,6 +30,7 @@ const changes = (page: Page) =>
         let count = 0;
         const observer = new MutationObserver(() => (count += 1));
         observer.observe(el, {
+          attributeFilter: ["aria-label"],
           childList: true,
           characterData: true,
           subtree: true,
@@ -41,7 +43,7 @@ const changes = (page: Page) =>
   );
 
 async function expectTicking(page: Page) {
-  await expect(line(page)).toHaveText(LIVE);
+  await expect(digits(page)).toHaveAttribute("aria-label", LIVE);
   const count = await changes(page);
   expect(count).toBeGreaterThanOrEqual(2);
   expect(count).toBeLessThanOrEqual(3);
@@ -73,14 +75,14 @@ test("shows the time in Lahore, whatever the visitor's time zone", async ({
   await page.clock.setFixedTime("2026-07-15T18:18:42Z");
   await page.goto("/");
   await toFooter(page);
-  await expect(line(page)).toHaveText("Lahore, PK 11:18:42 PM");
+  await expect(digits(page)).toHaveAttribute("aria-label", "11:18:42 PM");
   await context.close();
 });
 
 test("changes just after the full second", async ({ page }) => {
   await page.goto("/work/arnio");
   await toFooter(page);
-  await expect(line(page)).toHaveText(LIVE);
+  await expect(digits(page)).toHaveAttribute("aria-label", LIVE);
   const late = await line(page).evaluate(
     (el) =>
       new Promise<number[]>((done) => {
@@ -88,7 +90,7 @@ test("changes just after the full second", async ({ page }) => {
         new MutationObserver(() => {
           at.push(Date.now() % 1000);
           if (at.length === 3) done(at);
-        }).observe(el, { characterData: true, childList: true, subtree: true });
+        }).observe(el, { attributeFilter: ["aria-label"], subtree: true });
       }),
   );
   for (const ms of late) expect(ms).toBeLessThan(250);
@@ -132,7 +134,7 @@ test("goes on from page to page and after Back", async ({ page }) => {
 test("ticks are not announced", async ({ page }) => {
   await page.goto("/");
   await toFooter(page);
-  await expect(line(page)).toHaveText(LIVE);
+  await expect(digits(page)).toHaveAttribute("aria-label", LIVE);
   await expect(
     page.locator(
       "footer :is([aria-live], [role=timer], [role=status], [role=log])",
@@ -141,7 +143,7 @@ test("ticks are not announced", async ({ page }) => {
 });
 
 for (const width of [1440, 390, 320]) {
-  test(`nothing moves when the digits change at ${width}px`, async ({
+  test(`nothing moves when the time comes or changes at ${width}px`, async ({
     page,
   }) => {
     await page.setViewportSize({ width, height: 800 });
@@ -149,27 +151,13 @@ for (const width of [1440, 390, 320]) {
     await page.goto("/");
     await page.evaluate(() => document.fonts.ready);
     const measure = () =>
-      page.locator("footer").evaluate((el) => {
-        const time = el.querySelector("#local-time span span");
-        const range = document.createRange();
-        if (time) range.selectNodeContents(time);
-        return {
-          boxes: [...el.querySelectorAll("li, li span, [aria-hidden]")].map(
-            (part) => {
-              const {
-                left,
-                width: wide,
-                height,
-              } = part.getBoundingClientRect();
-              return [left, wide, height];
-            },
-          ),
-          spare:
-            (time?.getBoundingClientRect().width ?? 0) -
-            range.getBoundingClientRect().width,
-          overflow: document.documentElement.scrollWidth - window.innerWidth,
-        };
-      });
+      page.locator("footer").evaluate((el) => ({
+        boxes: [...el.querySelectorAll("li, #local-time")].map((part) => {
+          const { left, width: wide, height } = part.getBoundingClientRect();
+          return [left, wide, height];
+        }),
+        overflow: document.documentElement.scrollWidth - window.innerWidth,
+      }));
     const still = await measure();
     for (const [instant, shown] of [
       ["2026-01-15T06:11:11Z", "11:11:11 AM"],
@@ -180,11 +168,19 @@ for (const width of [1440, 390, 320]) {
       await toTop(page);
       await expect(line(page)).toHaveText(STILL);
       await toFooter(page);
-      await expect(line(page)).toHaveText(`Lahore, PK ${shown}`);
+      await expect(digits(page)).toHaveAttribute("aria-label", shown);
       const live = await measure();
       expect(live.boxes).toEqual(still.boxes);
-      expect(live.spare).toBeGreaterThanOrEqual(0);
       expect(live.overflow).toBeLessThanOrEqual(0);
+      // The digits and AM or PM stay inside the fixed width.
+      const spare = await line(page).evaluate((el) => {
+        const last = el.querySelector("[role=img]")?.lastElementChild;
+        return (
+          el.getBoundingClientRect().right -
+          (last?.getBoundingClientRect().right ?? Infinity)
+        );
+      });
+      expect(spare).toBeGreaterThanOrEqual(0);
     }
   });
 }

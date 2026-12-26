@@ -1,24 +1,12 @@
 # State (replace this file at the end of every task)
 
-- **Last updated:** 2026-12-27, after K16 and a new title, text and picture for the shared link of the homepage.
-- **Next task:** "Launch: Lighthouse, e2e once, real phones". It updates the e2e suite and runs it once.
-- **E2e specs that K16 made out of date** (read, not run):
-  - `smoke.spec.ts`: homepage title and description, share title and description (now different from them), `og:image:alt`. `homeSearch` in
-    `src/content/search.ts` has the texts. The share image is now `/share/asif-portrait.jpg`, and `/opengraph-image` is gone.
-  - `case.spec.ts`: titles (`searchTitle`, one has 61 characters, the limit is 65), share image `/share/<slug>.jpg` of type `image/jpeg`.
-  - Missing, to write: `robots.txt`, `sitemap.xml`, one JSON-LD script per page, a 404 has `noindex` and no "index".
+- **Last updated:** 2026-12-27, after the launch check: e2e suite brought up to date and run in full, own 404 page, the stack section
+  keeps its night ground until the canvas behind it is dark (Lighthouse counted its white text as unreadable: 97, now 100).
+- **Next task:** none planned. Open: the owner's points below (Resend, domain, Search Console, phones).
+- **Lighthouse** (production build): desktop 100 in all categories. PageSpeed Insights on the live site, by the owner: 100 on phone and
+  desktop, except this one point.
 - **Owner, after the K16 push:** test the live homepage and one case study in Google's Rich Results Test, and send yourself a link in
   WhatsApp. Search Console: put its code in `site.googleVerification` and push, then submit `/sitemap.xml`.
-- **E2e specs that K15 made out of date** (read, not run; tasks no longer touch e2e, see rule 6 in `CLAUDE.md`):
-  - `shell.spec.ts`: the footer block (large name, list and order of the links); the Tab order at the end is now "Email me", "Upwork",
-    "LinkedIn", "GitHub", "Back to top", one stop more than the loop of 56 and "Back to top" has its name in `aria-label`, not in its text.
-  - `footer-time.spec.ts`: the time is the `aria-label` of `#local-time [role=img]`, not text. A tick changes attributes only, so the
-    observers must watch `aria-label`. The boxes measured in "nothing moves" are gone.
-  - `about.spec.ts`: the counts are "40+" and "50+", with new labels.
-  - `work.spec.ts`: "text, line, focus ring and keycap edges follow the panel" reads a shadow of the tools, which have none now.
-  - Check too: `keys.spec.ts` (the footer has keys now, and a hidden one), `contact*.spec.ts` (30 px more under the form from 821 px),
-    `case.spec.ts` (the "Next case study" link ends 84 to 108 px above the footer).
-  - Missing, to write: the footer (sizes, "Back to top", rolling digits), selection colours, the scroll bar.
 - **CI:** a push runs only the `check` job. The `e2e` job starts by hand: Actions, CI, "Run workflow".
 - **Check on phones after the K15 push:** scroll to the footer: the arrow key rises in above it and covers nothing, the digits roll
   smoothly, a tap on the arrow goes to the top. In Safari on a computer look at the scroll bar, in Firefox too.
@@ -58,6 +46,8 @@
   place above the form, and typing in the form must press it when it is in view.
 
 ## What exists
+- 404 page: `src/app/not-found.tsx`, copy in `src/content/notFound.ts`. One large key leads home. Next adds `noindex`.
+- `data-stage` on the keyboard host names the section it draws now. The stack is transparent only while it says "stack".
 - Keys: `keycap` in `globals.css`, with `keycap-small`, `keycap-hot`, `keycap-dark` (ADR-037, `docs/design.md`). Sizes are the
   variables `--key-side`, `--key-top`, `--key-base`, `--key-hover`, `--key-down`, `--key-radius`. `e2e/keys.spec.ts` tests them.
 - Search: texts in `src/content/search.ts` and `caseStudies.ts`, `src/lib/pageMetadata.ts`, `src/lib/structuredData.ts` (`JsonLd`),
@@ -149,7 +139,8 @@
   makes Playwright skip all 3D specs: run them with `--project=webgl --no-deps`.
 - In the full K14 run with 4 workers two phone tests of `sideways.spec.ts` failed ("survives a resize and Back", "#services: from the
   header"), and passed 5 of 5 times alone. Cause not proven; probably load.
-- Lighthouse has not been run yet.
+- Tab pressed faster than about ten times a second can leave the focus ahead of the smooth scroll for a moment. At a person's
+  speed it does not happen. `shell.spec.ts` waits for the scroll before the last stop.
 - Vitest fails from a lowercase `d:\` working directory. Run it from `D:\`.
 - Under reduced motion, header links are handled by Next, which scrolls but does not move focus to
   the section (Lenis does when motion is allowed).

@@ -1,4 +1,5 @@
 import { expect, test } from "@playwright/test";
+import { homeSearch, homeSharePicture } from "../src/content/search";
 import { site } from "../src/content/site";
 import { slowFrames } from "./slowFrames";
 
@@ -6,10 +7,6 @@ test.beforeEach(async ({ page }) => {
   test.slow();
   await slowFrames(page);
 });
-
-const TITLE = "Asif Zulfiqar, full-stack developer";
-const DESCRIPTION =
-  "I design and build web apps, dashboards, websites and voice agents. Full-stack developer in Lahore, working with clients anywhere.";
 
 test("home page loads with the shell, one h1 and no console errors", async ({
   page,
@@ -50,23 +47,26 @@ test("metadata: title, description, Open Graph and Twitter card", async ({
   page,
 }) => {
   await page.goto("/");
-  await expect(page).toHaveTitle(TITLE);
+  await expect(page).toHaveTitle(homeSearch.title);
   const meta = (selector: string) =>
     page.locator(`head meta[${selector}]`).first().getAttribute("content");
 
-  expect(await meta('name="description"')).toBe(DESCRIPTION);
-  expect(await meta('property="og:title"')).toBe(TITLE);
-  expect(await meta('property="og:description"')).toBe(DESCRIPTION);
+  expect(await meta('name="description"')).toBe(homeSearch.description);
+  expect(await meta('property="og:title"')).toBe(homeSearch.shareTitle);
+  expect(await meta('property="og:description"')).toBe(
+    homeSearch.shareDescription,
+  );
   expect(await meta('property="og:url"')).toBe(site.url);
   await expect(page.locator('head link[rel="canonical"]')).toHaveAttribute(
     "href",
     site.url,
   );
-  const image = (await meta('property="og:image"')) ?? "";
-  expect(image.startsWith(`${site.url}/opengraph-image`)).toBe(true);
-  expect(await meta('property="og:image:alt"')).toMatch(/^"Asif Zulfiqar"/);
+  expect(await meta('property="og:image"')).toBe(
+    `${site.url}${homeSharePicture.src}`,
+  );
+  expect(await meta('property="og:image:alt"')).toBe(homeSharePicture.alt);
   expect(await meta('name="twitter:card"')).toBe("summary_large_image");
-  expect(await meta('name="twitter:title"')).toBe(TITLE);
+  expect(await meta('name="twitter:title"')).toBe(homeSearch.shareTitle);
   await expect(page.locator('head link[rel="icon"]')).not.toHaveCount(0);
   await expect(page.locator('head link[rel="apple-touch-icon"]')).toHaveCount(
     1,
