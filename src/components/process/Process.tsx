@@ -29,11 +29,11 @@ export function Process() {
           key={name}
           className="relative row-span-2 grid w-(--side-panel) snap-start grid-rows-subgrid pr-(--step-end)"
         >
-          <div className="grid min-h-0 place-items-center">
+          <div className="grid min-h-0 place-items-center low-side:grid-rows-[minmax(0,1fr)] low-side:py-2.5">
             <StepArt name={art} />
           </div>
           <div>
-            <h3 className="text-[length:clamp(3.75rem,min(11.5vw,18svh),10.75rem)] leading-[1.08] tracking-large">
+            <h3 className="text-[length:clamp(3.75rem,min(11.5vw,18svh),10.75rem)] leading-[1.08] tracking-large low-side:text-[length:clamp(2.75rem,min(11.5vw,14svh),4.5rem)]">
               {name}
             </h3>
             <p className="mt-2 max-w-[29em] text-[length:clamp(1rem,1.5vw,1.25rem)] leading-[1.35]">

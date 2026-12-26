@@ -12,6 +12,9 @@ describe("the pinned stack", () => {
       css,
     )?.[1];
     expect(condition?.replace(/\s+/g, " ")).toBe(STACK_PINNED_QUERY);
+    // An iPhone SE with Safari's bars has a window of 375 x 553.
+    expect(STACK_PINNED_QUERY).toContain("(min-height: 500px)");
+    expect(STACK_PINNED_QUERY).toContain("(min-device-height: 640px)");
   });
 
   it("changes layout where the condition changes", () => {

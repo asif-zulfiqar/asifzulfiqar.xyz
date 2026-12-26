@@ -7,10 +7,14 @@ import { subscribeToScroll } from "@/components/motion/windowScroll";
 import { screenAt, screenMiddle } from "@/lib/screenProgress";
 import { STACK_PINNED_QUERY } from "@/lib/stackLayout";
 
-/** The way the window travels through a section while its stage is pinned. */
+/**
+ * The way the stage travels through its section. The stage, not the window: a
+ * phone's address bar changes the window only, and must not change the group.
+ */
 function travel(section: HTMLElement) {
   const { top, height } = section.getBoundingClientRect();
-  return { top, length: height - window.innerHeight };
+  const stage = section.firstElementChild?.clientHeight ?? 0;
+  return { top, length: height - stage };
 }
 
 /**

@@ -5,7 +5,7 @@
  * them. A phone is judged by its device height as well (ADR-032).
  */
 export const SIDE_PINNED_QUERY =
-  "(min-height: 560px) and (prefers-reduced-motion: no-preference) and (scripting: enabled) and ((min-width: 821px) or ((min-width: 360px) and (max-width: 820px) and (min-device-height: 640px)))";
+  "(min-height: 500px) and (prefers-reduced-motion: no-preference) and (scripting: enabled) and ((min-width: 821px) or ((min-width: 360px) and (max-width: 820px) and (min-device-height: 640px)))";
 
 const clamp = (value: number, max: number) =>
   Math.min(Math.max(0, max), Math.max(0, value));

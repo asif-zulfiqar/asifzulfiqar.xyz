@@ -105,10 +105,13 @@ run before the ref of their parent is set, so motion code gets its element as st
 as a ref. Lenis lives longer than a page: `RouteScroll` calls `lenis.reset()` after every route change, so a
 glide does not go on. Not `scrollTo`, which is limited to the height of the page before.
 
-**ADR-032 A phone's stack is pinned by its device height.** The window height grows when the address bar
-hides, so a phone near a `min-height` limit would lose a 420vh section in the middle of a scroll.
-`min-device-height: 780px` does not change. `min-height: 600px` is only a floor for small windows. The feature
-is deprecated in the standard but supported everywhere, and nothing else in CSS knows the screen.
+**ADR-032 A phone's pinned sections go by its device height.** The window height grows when the address bar
+hides, so a phone near a `min-height` limit would lose a pinned section in the middle of a scroll. The device height
+does not change: `min-device-height: 640px`, for the stack and the sideways sections alike. `min-height: 500px` is only
+a floor: an iPhone SE (375 x 667) has 553 px with Safari's bars. The stack had its own limit of 780 px, which gave that
+phone the plain list. The feature is deprecated in the standard but supported everywhere, and nothing else in CSS knows
+the screen. Positions inside a pinned section are measured against the stage (`100svh`), never the window: the stack is
+short, and the 75 px of Safari's bars would change its group.
 
 **ADR-033 The keyboard fits the space the layout leaves.** On the stack stage an empty box
 (`data-keyboard-room`) takes what heading, text and buttons do not need. The controller reports it, and
@@ -156,3 +159,9 @@ after `load`.
 has its centre in the middle of the first row. Each step holds the piece to the next centre, always one step wide; the first
 piece is as wide as the way from the left edge to the first centre. The pieces are stretched, the line is not
 (`non-scaling-stroke`). A panel gap other than 0 would break the joints.
+
+**ADR-040 A low stage is tightened by a container query, not by a media query.** `max-height` in a media query follows
+the window, so the layout would switch when Safari's bars hide. Each pinned stage is a size container of `100svh`, and
+the variants `low-side` (under 560 px) and `low-stack` (under 600 px) ask it. The limits are the old ones for pinning, so
+every window that was pinned before looks the same. A container is measured without its padding: the stages have none above
+and below, their first and last child have margins.

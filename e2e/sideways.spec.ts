@@ -52,6 +52,14 @@ function look(page: Page, id: string) {
         getComputedStyle(el.firstElementChild?.firstElementChild ?? el)
           .paddingLeft,
       ),
+      pictures: [...el.querySelectorAll("li img")].map(
+        (img) => box(img).height,
+      ),
+      gaps: [...el.querySelectorAll("li")].flatMap((step) => {
+        const art = step.querySelector("[data-art]");
+        const name = step.querySelector("h3");
+        return art && name ? [box(name).top - box(art).bottom] : [];
+      }),
       page: document.documentElement.scrollWidth - window.innerWidth,
       width: document.documentElement.clientWidth,
     };
@@ -64,11 +72,17 @@ for (const [width, height, screen] of [
   [1366, 640, 768],
   [1024, 768, 768],
   [821, 560, 768],
+  [1366, 500, 768],
+  [821, 500, 768],
   [820, 1180, 1180],
   [390, 844, 844],
+  [412, 785, 915],
   [390, 660, 844],
+  [375, 628, 667],
+  [375, 553, 667],
   [360, 640, 640],
   [360, 560, 640],
+  [360, 512, 640],
 ] as const) {
   test.describe(`pinned at ${width} x ${height}`, () => {
     test.use({
@@ -86,6 +100,12 @@ for (const [width, height, screen] of [
           expect(seen.keysBottom, id).toBeLessThanOrEqual(height);
           expect(seen.bad, `${id} at ${share}`).toEqual([]);
           expect(seen.page).toBeLessThanOrEqual(0);
+          // The iPhone SE with its bars: the least that still looks right.
+          const small = height === 553;
+          for (const picture of seen.pictures)
+            expect(picture).toBeGreaterThanOrEqual(small ? 100 : 50);
+          for (const gap of seen.gaps)
+            expect(gap).toBeGreaterThanOrEqual(small ? 16 : 7);
           if (share === 0)
             expect(Math.abs(seen.first - seen.gutter)).toBeLessThan(1);
           if (share === 1)
@@ -102,6 +122,8 @@ for (const [width, height, screen] of [
 for (const [label, viewport, reducedMotion] of [
   ["320 x 640", { width: 320, height: 640 }, "no-preference"],
   ["844 x 390", { width: 844, height: 390 }, "no-preference"],
+  ["1366 x 490", { width: 1366, height: 490 }, "no-preference"],
+  ["a screen of 375 x 620", { width: 375, height: 620 }, "no-preference"],
   ["reduced motion", { width: 1440, height: 900 }, "reduce"],
   ["reduced motion, phone", { width: 390, height: 844 }, "reduce"],
 ] as const) {

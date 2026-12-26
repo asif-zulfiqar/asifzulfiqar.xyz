@@ -16,10 +16,11 @@ import { useSwipe } from "./useSwipe";
 /** Sizes are CSS only: one screen, plus what the track is wider than the window. */
 const SECTION =
   "relative z-1 py-section [--side-title:min(86vw,760px)] pinned-side:-scroll-mt-[4.5rem] pinned-side:h-[max(100svh,calc(100svh+2*var(--spacing-gutter)+var(--side-title)+var(--side-count)*(var(--side-panel)+var(--side-gap))-100vw))] pinned-side:py-0";
+/** No padding above and below: a container measures without it. The children have margins. */
 const STAGE =
-  "pinned-side:sticky pinned-side:top-0 pinned-side:flex pinned-side:h-svh pinned-side:touch-pan-y pinned-side:touch-pinch-zoom pinned-side:flex-col pinned-side:overflow-clip pinned-side:pt-[84px] pinned-side:pb-4";
+  "pinned-side:sticky pinned-side:top-0 pinned-side:[container:side-stage/size] pinned-side:flex pinned-side:h-svh pinned-side:touch-pan-y pinned-side:touch-pinch-zoom pinned-side:flex-col pinned-side:overflow-clip";
 const TRACK =
-  "pinned-side:flex pinned-side:min-h-0 pinned-side:w-max pinned-side:flex-1 pinned-side:gap-(--side-gap) pinned-side:px-gutter pinned-side:will-change-transform";
+  "pinned-side:mt-[84px] low-side:mt-[76px] pinned-side:flex pinned-side:min-h-0 pinned-side:w-max pinned-side:flex-1 pinned-side:gap-(--side-gap) pinned-side:px-gutter pinned-side:will-change-transform";
 const TITLE =
   "mb-[clamp(30px,5vw,60px)] px-gutter pinned-side:mb-0 pinned-side:w-(--side-title) pinned-side:shrink-0 pinned-side:px-0";
 /** Not pinned, this is the row that the visitor swipes. */
@@ -122,7 +123,7 @@ export function Sideways({
         <div
           role="group"
           aria-label={label}
-          className="hidden justify-center gap-0.5 pt-3 min-[821px]:gap-1.5 pinned-side:flex"
+          className="hidden justify-center gap-0.5 pt-3 min-[821px]:gap-1.5 pinned-side:mb-4 pinned-side:flex low-side:mb-2.5 low-side:pt-1.5"
         >
           {names.map((name, index) => (
             <button

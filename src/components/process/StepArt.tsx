@@ -179,7 +179,7 @@ export function StepArt({ name }: { name: ProcessStep["art"] }) {
       aria-hidden="true"
       data-art={name}
       viewBox={viewBox}
-      className="block h-[min(34svh,330px)] w-auto max-w-full drop-shadow-[0_10px_0_var(--shadow-art)]"
+      className="block h-[min(34svh,330px)] w-auto max-w-full low-side:max-h-full drop-shadow-[0_10px_0_var(--shadow-art)]"
     >
       {drawing}
     </svg>

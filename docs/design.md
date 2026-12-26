@@ -61,8 +61,9 @@ and "Node.js", lie on the jacket. It is one transparent picture. This cut-out st
 ## Sideways sections
 Services and Process are one screen each (`Sideways`). Scrolling down moves their panels to the left, 1 px for 1 px, as a
 whole: nothing inside a panel moves. The heading comes first, then four panels. Four small keys at the bottom name them; none
-is down while the heading shows. On a phone a clear sideways swipe also goes one panel on or back. In a small or low
-window, with reduced motion or without JavaScript it is a plain row to swipe, with the heading above it.
+is down while the heading shows. On a phone a clear sideways swipe also goes one panel on or back. In a very
+small window (under 360 px wide or 500 px high), with reduced motion or without JavaScript it is a plain row to swipe,
+with the heading above it.
 
 - **Services:** flat cards on white, `card` grey and `ink` in turn, radius 28 px, no edge. The words are left, a picture of
   the tools as real keys is right; on a phone it is on top. The link is an orange key.

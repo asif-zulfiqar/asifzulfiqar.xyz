@@ -40,15 +40,15 @@ export function Stack() {
       id="stack"
       data-keyboard="stack"
       // Pinned, a link lands where the stage starts to stick: this cancels scroll-padding-top.
-      className="relative z-1 bg-night text-white peer-data-[status=failed]:[--static-keys:visible] pinned-stack:h-[420vh] pinned-stack:-scroll-mt-[4.5rem] pinned-stack:peer-data-[status=live]:bg-transparent"
+      className="relative z-1 bg-night text-white peer-data-[status=failed]:[--static-keys:visible] pinned-stack:h-[calc(100svh+4*clamp(240px,36svh,340px))] pinned-stack:-scroll-mt-[4.5rem] pinned-stack:peer-data-[status=live]:bg-transparent"
     >
-      <div className="px-gutter py-section pinned-stack:sticky pinned-stack:top-0 pinned-stack:flex pinned-stack:h-svh pinned-stack:flex-col pinned-stack:pt-[78px] pinned-stack:pb-5 min-[821px]:pinned-stack:pt-[90px] min-[821px]:pinned-stack:pb-[34px]">
-        <h2 className="text-body font-normal min-[821px]:text-lead">
+      <div className="px-gutter py-section pinned-stack:sticky pinned-stack:top-0 pinned-stack:[container:stack-stage/size] pinned-stack:flex pinned-stack:h-svh pinned-stack:flex-col pinned-stack:py-0">
+        <h2 className="pinned-stack:mt-[78px] min-[821px]:pinned-stack:mt-[90px] max-[821px]:low-stack:mt-[76px] text-body font-normal min-[821px]:text-lead max-[821px]:low-stack:leading-tight">
           {stack.heading}
         </h2>
         <div
           data-keyboard-room
-          className="relative hidden min-h-0 flex-1 pinned-stack:mt-1.5 pinned-stack:mb-2.5 pinned-stack:block min-[821px]:pinned-stack:mb-3 min-[821px]:pinned-stack:w-[calc(100%-min(44vw,600px)-20px)]"
+          className="relative hidden min-h-0 flex-1 pinned-stack:mt-1.5 pinned-stack:mb-2.5 pinned-stack:block min-[821px]:pinned-stack:mb-3 max-[821px]:low-stack:mt-1 max-[821px]:low-stack:mb-1.5 min-[821px]:pinned-stack:w-[calc(100%-min(44vw,600px)-20px)]"
         >
           {currentGroup && <StaticKeys group={currentGroup} />}
         </div>
@@ -65,7 +65,7 @@ export function Stack() {
         <div
           role="group"
           aria-label={stack.buttonsLabel}
-          className="hidden gap-0.5 max-[821px]:mt-3 min-[1024px]:gap-1.5 min-[821px]:self-start pinned-stack:flex"
+          className="hidden gap-0.5 max-[821px]:mt-3 max-[821px]:low-stack:mt-2 min-[1024px]:gap-1.5 min-[821px]:self-start pinned-stack:mb-5 pinned-stack:flex min-[821px]:pinned-stack:mb-[34px] max-[821px]:low-stack:mb-3"
         >
           {stackGroups.map(({ name }, index) => (
             <button

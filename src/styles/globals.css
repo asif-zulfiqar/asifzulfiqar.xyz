@@ -12,13 +12,22 @@
  * When the stack section is pinned. `STACK_PINNED_QUERY` in stackLayout.ts is the
  * same condition for JavaScript; a test compares them.
  */
-@custom-variant pinned-stack (@media (min-height: 600px) and (prefers-reduced-motion: no-preference) and (scripting: enabled) and ((min-width: 821px) or ((min-width: 360px) and (max-width: 820px) and (min-device-height: 780px))));
+@custom-variant pinned-stack (@media (min-height: 500px) and (prefers-reduced-motion: no-preference) and (scripting: enabled) and ((min-width: 821px) or ((min-width: 360px) and (max-width: 820px) and (min-device-height: 640px))));
 
 /*
  * When Services and Process move sideways. `SIDE_PINNED_QUERY` in
  * sidewaysLayout.ts is the same condition for JavaScript; a test compares them.
  */
-@custom-variant pinned-side (@media (min-height: 560px) and (prefers-reduced-motion: no-preference) and (scripting: enabled) and ((min-width: 821px) or ((min-width: 360px) and (max-width: 820px) and (min-device-height: 640px))));
+@custom-variant pinned-side (@media (min-height: 500px) and (prefers-reduced-motion: no-preference) and (scripting: enabled) and ((min-width: 821px) or ((min-width: 360px) and (max-width: 820px) and (min-device-height: 640px))));
+
+/*
+ * A pinned stage that is low, so everything in it moves closer together. It asks
+ * the stage, which is `100svh`, and not the window: Safari's bars change the
+ * window in the middle of a scroll (ADR-040). Only pinned stages are containers.
+ * They have no padding above and below, which a container leaves out.
+ */
+@custom-variant low-side (@container side-stage (height < 560px));
+@custom-variant low-stack (@container stack-stage (height < 600px));
 
 /*
  * When a list that needs JavaScript may look like one: without it, the plain

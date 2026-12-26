@@ -18,6 +18,9 @@ it("is pinned by the same condition as the CSS", () => {
     css,
   )?.[1];
   expect(condition?.replace(/\s+/g, " ")).toBe(SIDE_PINNED_QUERY);
+  // An iPhone SE with Safari's bars has a window of 375 x 553.
+  expect(SIDE_PINNED_QUERY).toContain("(min-height: 500px)");
+  expect(SIDE_PINNED_QUERY).toContain("(min-device-height: 640px)");
 });
 
 describe("the track", () => {

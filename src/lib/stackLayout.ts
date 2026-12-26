@@ -7,4 +7,4 @@ export const STACK_NARROW_MAX = 820;
  * height, because the window height changes when the address bar hides (ADR-032).
  */
 export const STACK_PINNED_QUERY =
-  "(min-height: 600px) and (prefers-reduced-motion: no-preference) and (scripting: enabled) and ((min-width: 821px) or ((min-width: 360px) and (max-width: 820px) and (min-device-height: 780px)))";
+  "(min-height: 500px) and (prefers-reduced-motion: no-preference) and (scripting: enabled) and ((min-width: 821px) or ((min-width: 360px) and (max-width: 820px) and (min-device-height: 640px)))";

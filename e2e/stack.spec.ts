@@ -40,7 +40,9 @@ async function expectGroup(page: Page, name: string) {
 
 const isPinned = (page: Page) =>
   section(page).evaluate(
-    (el: HTMLElement) => el.offsetHeight > window.innerHeight * 4,
+    (el) =>
+      el.firstElementChild !== null &&
+      getComputedStyle(el.firstElementChild).position === "sticky",
   );
 
 const overflow = (page: Page) =>
@@ -49,10 +51,17 @@ const overflow = (page: Page) =>
 const PINNED_SIZES = [
   { width: 1440, height: 900, screen: 1080 },
   { width: 1366, height: 640, screen: 768 },
+  { width: 1366, height: 500, screen: 768 },
   { width: 821, height: 600, screen: 768 },
+  { width: 821, height: 500, screen: 768 },
   { width: 820, height: 1180, screen: 1180 },
   { width: 390, height: 844, screen: 844 },
+  { width: 412, height: 785, screen: 915 },
+  { width: 390, height: 660, screen: 844 },
+  { width: 375, height: 628, screen: 667 },
+  { width: 375, height: 553, screen: 667 },
   { width: 360, height: 620, screen: 800 },
+  { width: 360, height: 512, screen: 640 },
 ];
 
 for (const { width, height, screen } of PINNED_SIZES) {
@@ -92,7 +101,7 @@ for (const { width, height, screen } of PINNED_SIZES) {
         expect(text.top).toBeGreaterThanOrEqual(bar.bottom);
         expect(room.top).toBeGreaterThanOrEqual(heading.bottom);
         expect(room.bottom).toBeLessThanOrEqual(row.top);
-        expect(room.height).toBeGreaterThan(150);
+        expect(room.height).toBeGreaterThan(height === 512 ? 90 : 150);
         expect(row.bottom).toBeLessThanOrEqual(height);
         expect(text.bottom).toBeLessThanOrEqual(height);
         if (width > 820) {
@@ -268,8 +277,8 @@ test.describe("not pinned", () => {
 
   for (const [width, height, screen] of [
     [320, 800, 800],
-    [1366, 580, 768],
-    [375, 647, 667],
+    [1366, 490, 768],
+    [375, 560, 620],
   ] as const) {
     test.describe(`${width} x ${height}`, () => {
       test.use({

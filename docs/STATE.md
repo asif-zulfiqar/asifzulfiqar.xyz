@@ -1,7 +1,14 @@
 # State (replace this file at the end of every task)
 
-- **Last updated:** 2026-12-26, after K12 (Services and Process move sideways).
-- **Next task:** Launch: SEO, Lighthouse, real phones.
+- **Last updated:** 2026-12-26, after K13 (small phones, shorter stack).
+- **Next task:** K14, the contact form (`docs/tasks/K14-contact-form.md`). Launch (SEO, Lighthouse, real phones) comes after it.
+- **Check on the iPhone SE after the K13 push** (Safari could not be tested here):
+  1. Services, stack and Process are all pinned, and the stack shows the 3D keyboard.
+  2. Scroll slowly through each one, down and up, so that Safari's bars hide and return: nothing jumps, no text changes size,
+     and the group or panel does not change by itself.
+  3. Scroll fast through each one: it passes, and the next section comes in cleanly.
+  4. Stack: one normal flick shows the next group. "Websites" stays as long as the others.
+  5. Tap each key at the bottom: it lands on its group or panel.
 - **Check on phones after the K12 push:** scroll slowly through Services and Process, so that the address bar hides and
   returns: the stage must stay pinned and the row must not jump. Then swipe a card sideways, and tap its orange key.
 - **Check on phones after the K11 push:** tap a question and a form choice. The key must go down and no key may keep
@@ -58,6 +65,8 @@
 - `scrollToPosition(top)` in `sectionJump.ts` scrolls to a place that is not an element.
 - `KeycapList` (`src/components/ui/`): small static keycaps that name tools. A key that is `hot` in
   `keyRows` is orange. Reuse it in later sections.
+- Low windows: `low-side` and `low-stack` in `globals.css` tighten a pinned stage under 560 and 600 px (ADR-040).
+  `e2e/small-phones.spec.ts` tests Safari's bars and the scroll for each stack group.
 - Stack (`src/components/stack/`, copy in `src/content/stack.ts`): pinned by the `pinned-stack` CSS variant,
   the same condition as `STACK_PINNED_QUERY` in `src/lib/stackLayout.ts` (ADR-032). The scroll position is the
   only source of the current group (`useStackGroup`); buttons and keys only scroll. `showGroup` in
