@@ -1,5 +1,6 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test, type Page } from "@playwright/test";
+import { hideKeyWalls } from "./keyWalls";
 
 // The case studies do not use the keyboard, so 3D is off (ADR-024).
 test.use({ launchOptions: { args: ["--disable-3d-apis"] } });
@@ -158,6 +159,7 @@ for (const study of CASES) {
         await page.setViewportSize({ width, height: 900 });
         await page.goto(study.path);
         await page.evaluate(() => document.fonts.ready);
+        await hideKeyWalls(page);
         const layout = await main(page).evaluate((el) => {
           const row = (selector: string) =>
             new Set(

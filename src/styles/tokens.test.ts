@@ -2,7 +2,7 @@ import { readFileSync, readdirSync } from "node:fs";
 import { extname, join, relative, sep } from "node:path";
 import { fileURLToPath } from "node:url";
 import { describe, expect, it } from "vitest";
-import { contrastRatio } from "../lib/contrast";
+import { contrastRatio, mixHex } from "../lib/contrast";
 import { parseCustomPropertyBlocks } from "../lib/cssTokens";
 
 const SRC_DIR = fileURLToPath(new URL("..", import.meta.url));
@@ -25,7 +25,6 @@ const TEXT_PAIRS: readonly (readonly [text: string, ground: string])[] = [
   ["--muted", "--ground"],
   ["--muted", "--white"],
   ["--on-hot", "--hot"],
-  ["--on-hot", "--hot-hover"],
   ["--white", "--ink"],
   ["--white", "--night"],
   ["--muted-on-ink", "--ink"],
@@ -39,7 +38,34 @@ const TEXT_PAIRS: readonly (readonly [text: string, ground: string])[] = [
   ["--ink", "--key-mid"],
 ];
 
+/** Text on the keys: [text, face]. */
+const KEY_PAIRS = [
+  ["--on-hot", "--hot"],
+  ["--ink", "--white"],
+  ["--ink", "--ground"],
+  ["--white", "--key-dark"],
+] as const;
+
+/** The face with one of its two lights on it, at full strength. */
+function litFace(face: string, light: "--face-shade" | "--face-light"): string {
+  const match = /var\((--[\w-]+)\) (\d+)%/.exec(token(light));
+  const [, colour, percent] = match ?? [];
+  if (!colour) throw new Error(`Cannot read ${light}`);
+  return mixHex(token(colour), token(face), Number(percent) / 100);
+}
+
 describe("tokens.css", () => {
+  it.each(KEY_PAIRS)(
+    "%s on the lit face of a %s key passes AA",
+    (text, face) => {
+      for (const light of ["--face-shade", "--face-light"] as const) {
+        expect(
+          contrastRatio(token(text), litFace(face, light)),
+        ).toBeGreaterThanOrEqual(4.5);
+      }
+    },
+  );
+
   it.each(TEXT_PAIRS)("%s on %s passes AA", (text, ground) => {
     expect(contrastRatio(token(text), token(ground))).toBeGreaterThanOrEqual(
       4.5,

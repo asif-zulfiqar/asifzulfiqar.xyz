@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { contact } from "@/content/contact";
 import { briefText, type BriefValues } from "@/lib/brief";
-import { PLAIN_LINK } from "./styles";
+import { LIGHT_KEY, STEADY_LABEL } from "./styles";
 
 const SHOW_RESULT_MS = 2200;
 
@@ -34,9 +34,15 @@ export function CopyBrief({
     <button
       type="button"
       onClick={() => void copy()}
-      className={`${PLAIN_LINK} hidden scripted:inline-flex`}
+      className={`${LIGHT_KEY} hidden scripted:inline-flex`}
     >
-      <span aria-live="polite">{result ?? contact.copy}</span>
+      <span
+        aria-live="polite"
+        data-widest={contact.copy}
+        className={STEADY_LABEL}
+      >
+        {result ?? contact.copy}
+      </span>
     </button>
   );
 }

@@ -1,5 +1,6 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test, type Page } from "@playwright/test";
+import { hideKeyWalls } from "./keyWalls";
 
 // The section covers the keyboard, so 3D is off (ADR-024).
 test.use({ launchOptions: { args: ["--disable-3d-apis"] } });
@@ -152,8 +153,8 @@ for (const width of [861, 1024, 1440, 1920]) {
           cut: el.scrollHeight > el.clientHeight,
         }));
       expect(panel.cut).toBe(false);
-      // The column, and the 6 px edge of its last key.
-      expect(panel.height).toBeCloseTo(column + 6, 0);
+      // The column, which holds the walls of its last key.
+      expect(panel.height).toBeCloseTo(column, 0);
     }
   });
 }
@@ -322,6 +323,7 @@ for (const [width, height] of [
       await page.evaluate(() => (window as Window & { shift?: number }).shift),
     ).toBeLessThan(0.05);
 
+    await hideKeyWalls(page);
     for (const index of FAQ.keys()) {
       await buttons(page).nth(index).click();
       const layout = await section(page).evaluate((el) => ({

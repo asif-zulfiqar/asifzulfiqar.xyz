@@ -74,7 +74,7 @@ export function ArnioScreens() {
             aria-pressed={index === current}
             aria-describedby={`${textId}-${index}`}
             onClick={() => choose(index)}
-            className="min-h-11 cursor-pointer rounded-[10px] border border-white/45 px-4 text-small focus-visible:outline-white aria-pressed:bg-white aria-pressed:font-bold aria-pressed:text-arnio max-[640px]:px-3"
+            className="keycap keycap-small min-h-11 cursor-pointer keycap-dark px-4 text-small font-semibold focus-visible:outline-white aria-pressed:keycap-hot max-[640px]:px-3"
           >
             {name}
           </button>

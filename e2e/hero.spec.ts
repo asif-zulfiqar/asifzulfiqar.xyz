@@ -79,7 +79,8 @@ test.describe("layout", () => {
         const hero = document.querySelector("[data-keyboard=hero]");
         const parts = [
           document.querySelector("nav"),
-          ...(hero?.querySelectorAll("p, button, a:not(.sr-only)") ?? []),
+          ...(hero?.querySelectorAll("p, button, a:not([class*=sr-only])") ??
+            []),
         ];
         return parts
           .map((el) => el?.getBoundingClientRect().toJSON() as DOMRect)

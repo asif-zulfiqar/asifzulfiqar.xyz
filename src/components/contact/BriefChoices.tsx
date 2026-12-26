@@ -20,11 +20,11 @@ export function BriefChoices({
   return (
     <fieldset>
       <legend className="mb-2.5 font-bold">{legend}</legend>
-      <div className="flex flex-wrap gap-2">
+      <div className="flex flex-wrap gap-1.5">
         {options.map(({ label }, index) => (
           <label
             key={label}
-            className="relative flex min-h-11 cursor-pointer items-center rounded-[10px] bg-ground px-[15px] text-[0.96875rem] leading-tight shadow-[0_3px_0_var(--edge)] has-checked:translate-y-[3px] has-checked:bg-ink has-checked:text-white has-checked:shadow-none has-focus-visible:outline-3 has-focus-visible:outline-offset-3 has-focus-visible:outline-ink motion-safe:transition-[translate,box-shadow,background-color] motion-safe:duration-100"
+            className="keycap keycap-small flex min-h-11 cursor-pointer items-center bg-ground px-[13px] text-[0.96875rem] leading-tight has-checked:keycap-dark has-focus-visible:outline-ink"
           >
             <input
               type="radio"

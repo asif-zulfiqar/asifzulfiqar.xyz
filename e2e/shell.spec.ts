@@ -84,7 +84,24 @@ async function expectSectionAtTop(page: Page, id: string, place = 72) {
 
 async function boxes(locator: Locator) {
   return locator.evaluateAll((elements) =>
-    elements.map((el) => el.getBoundingClientRect().toJSON() as DOMRect),
+    elements.map((el) => {
+      const box = el.getBoundingClientRect();
+      if (!el.matches(".keycap")) return box.toJSON() as DOMRect;
+      // The walls of a key stand outside it and can be pressed too.
+      const walls = getComputedStyle(el, "::after");
+      const [top, right, bottom, left] = [
+        walls.top,
+        walls.right,
+        walls.bottom,
+        walls.left,
+      ].map((side) => -parseFloat(side)) as [number, number, number, number];
+      return new DOMRect(
+        box.x - left,
+        box.y - top,
+        box.width + left + right,
+        box.height + top + bottom,
+      ).toJSON() as DOMRect;
+    }),
   );
 }
 
@@ -339,7 +356,11 @@ test.describe("keyboard", () => {
         el instanceof HTMLInputElement && el.type === "radio"
           ? (el.closest("label") ?? el)
           : el;
-      const style = getComputedStyle(shown);
+      // A key has its ring around its walls.
+      const style = getComputedStyle(
+        shown,
+        shown.matches(".keycap") ? "::after" : null,
+      );
       const field =
         el instanceof HTMLInputElement || el instanceof HTMLTextAreaElement;
       // Resolve the ink token to the same rgb() form as the computed colour.

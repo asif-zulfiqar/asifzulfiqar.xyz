@@ -30,7 +30,6 @@
   --color-muted-on-ink: var(--muted-on-ink);
   --color-night: var(--night);
   --color-hot: var(--hot);
-  --color-hot-hover: var(--hot-hover);
   --color-hot-edge: var(--hot-edge);
   --color-on-hot: var(--on-hot);
   --color-edge: var(--edge);
@@ -111,28 +110,107 @@
 }
 
 /*
- * A button that looks and presses like a keycap. The hard edge comes from
- * `--key-edge`; pressing moves the cap down onto it, and `aria-pressed` or
- * `aria-expanded` keeps it there.
+ * A button that looks and presses like a key of the 3D keyboard. The element is
+ * the top face. Its walls are drawn outside it, and the margin is their room, so
+ * two keys never touch. Going down, the face moves one way and the walls the
+ * other: the base stands still, and it also keeps the pointer (ADR-037).
+ * The walls are grey: another colour of face brings its own `--key-edge`.
  */
 @utility keycap {
-  --key-edge: var(--edge);
-  --key-depth: 5px;
-  box-shadow: 0 var(--key-depth) 0 var(--key-edge);
+  --key-y: 0px;
+  position: relative;
+  isolation: isolate;
+  margin: var(--key-top, 2px) var(--key-side, 5px) var(--key-base, 10px);
+  border-radius: var(--key-radius, 12px);
+  translate: 0 var(--key-y);
+  -webkit-tap-highlight-color: transparent;
+  &::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    inset: 0;
+    border-radius: inherit;
+    background: inherit;
+    background-image: linear-gradient(
+      var(--face-shade),
+      transparent 40%,
+      var(--face-light)
+    );
+    box-shadow: inset 0 1px 0 var(--face-rim);
+  }
+  &::after {
+    content: "";
+    position: absolute;
+    z-index: -2;
+    inset: calc(-1 * var(--key-top, 2px)) calc(-1 * var(--key-side, 5px))
+      calc(-1 * var(--key-base, 10px));
+    border-radius: calc(var(--key-radius, 12px) + 3px);
+    background:
+      linear-gradient(
+        transparent calc(100% - var(--key-base, 10px) - 6px),
+        var(--wall-foot)
+      ),
+      linear-gradient(
+        90deg,
+        var(--wall-light),
+        transparent 7px calc(100% - 7px),
+        var(--wall-shade)
+      ),
+      var(--key-edge, var(--edge));
+    translate: 0 calc(-1 * var(--key-y));
+  }
   @media (prefers-reduced-motion: no-preference) {
     transition:
-      transform 0.12s,
-      box-shadow 0.12s,
+      translate 0.12s,
       background-color 0.12s;
+    &::after {
+      transition: translate 0.12s;
+    }
   }
-  &:hover {
-    transform: translateY(2px);
-    box-shadow: 0 calc(var(--key-depth) - 2px) 0 var(--key-edge);
+  /* `:where` adds no weight, so a key that is down stays down under the pointer. */
+  @media (hover: hover) {
+    &:hover:where(:not([aria-disabled="true"])) {
+      --key-y: var(--key-hover, 4px);
+    }
   }
-  &:active,
+  &:active:where(:not([aria-disabled="true"])),
   &[aria-pressed="true"],
-  &[aria-expanded="true"] {
-    transform: translateY(var(--key-depth));
-    box-shadow: 0 0 0 var(--key-edge);
+  &[aria-expanded="true"],
+  &:has(:checked) {
+    --key-y: var(--key-down, 7px);
   }
+  /* One ring, around the walls, in the outline colour of the element. */
+  &:focus-visible,
+  &:has(:focus-visible) {
+    z-index: 1;
+    outline-style: none;
+    &::after {
+      outline-width: 3px;
+      outline-style: solid;
+      outline-color: inherit;
+      outline-offset: 3px;
+    }
+  }
+}
+
+/* The size of a key in a group. Use it together with `keycap`. */
+@utility keycap-small {
+  --key-side: 4px;
+  --key-base: 7px;
+  --key-hover: 3px;
+  --key-down: 5px;
+  --key-radius: 10px;
+}
+
+/* The colours of a key: face, text and walls always change together. */
+@utility keycap-hot {
+  --key-edge: var(--hot-edge);
+  background-color: var(--hot);
+  color: var(--on-hot);
+}
+
+@utility keycap-dark {
+  --key-edge: var(--key-dark-edge);
+  background-color: var(--key-dark);
+  color: var(--white);
 }

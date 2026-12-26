@@ -13,7 +13,7 @@ export function ContactKeyLink() {
     <a
       href={hero.contactKeyHref}
       onClick={() => pressKeys([CONTACT_KEY])}
-      className="keycap sr-only rounded-xl bg-hot font-bold text-on-hot no-underline focus-visible:outline-ink [--key-edge:var(--hot-edge)] focus:not-sr-only focus:absolute focus:bottom-full focus:left-0 focus:mb-3 focus:inline-flex focus:min-h-[50px] focus:items-center focus:px-6 min-[701px]:focus:bottom-0 min-[701px]:focus:left-full min-[701px]:focus:mb-0 min-[701px]:focus:whitespace-nowrap"
+      className="keycap not-focus:sr-only keycap-hot font-bold no-underline focus-visible:outline-ink focus:absolute focus:bottom-full focus:left-0 focus:inline-flex focus:min-h-[50px] focus:items-center focus:px-[18px] max-[701px]:focus:mb-5 min-[701px]:focus:bottom-0 min-[701px]:focus:left-full min-[701px]:focus:whitespace-nowrap"
     >
       {CONTACT_KEY}
     </a>

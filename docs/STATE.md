@@ -1,7 +1,10 @@
 # State (replace this file at the end of every task)
 
-- **Last updated:** 2026-12-26, after K10 (Nimbu replaces the three business sites).
-- **Next task:** Launch: SEO, Lighthouse, real phones.
+- **Last updated:** 2026-12-26, after K11 (buttons are real keys).
+- **Next task:** K12, `docs/tasks/K12-sideways.md` (Services and Process move sideways). Then Launch: SEO, Lighthouse,
+  real phones.
+- **Check on phones after the K11 push:** tap a question and a form choice. The key must go down and no key may keep
+  a hover look. Safari could not be tested here.
 - **Owner: to switch on sending** (until then the form opens the visitor's email app, which works):
   1. Create a Resend account and verify the domain asifzulfiqar.xyz there (it gives DNS records to add).
   2. Create an API key that can only send.
@@ -19,6 +22,8 @@
   place above the form, and typing in the form must press it when it is in view.
 
 ## What exists
+- Keys: `keycap` in `globals.css`, with `keycap-small`, `keycap-hot`, `keycap-dark` (ADR-037, `docs/design.md`). Sizes are the
+  variables `--key-side`, `--key-top`, `--key-base`, `--key-hover`, `--key-down`, `--key-radius`. `e2e/keys.spec.ts` tests them.
 - Shell from K01: `SkipLink`, `SiteHeader`, `MobileMenu`, `SiteFooter`, metadata, Lenis.
 - Hero (`src/components/hero/`, copy in `src/content/hero.ts`): rotating word with Pause, two keycap
   links, and a "Let's talk" link that shows only on keyboard focus (the 3D key cannot take focus).
@@ -57,7 +62,6 @@
   `keyboardControl.ts` lights the row. Not pinned, it is a plain list on night and not a keyboard stage.
 - The keyboard fits itself into `data-keyboard-room` (ADR-033). `StaticKeys` stand there if 3D cannot start.
 - Large type: one letter spacing, `--type-tracking` in `tokens.css`, also used by the case study share images.
-  A `keycap` button with `aria-pressed="true"` stays down.
 - Process (`src/components/process/`, copy in `src/content/process.ts`): a Server Component, no motion. `process` is
   not in `sectionIds`, which lists header targets.
 - About (`src/components/about/`, copy in `src/content/about.ts`): a Server Component. It ends with the learning path.

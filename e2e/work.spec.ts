@@ -1,5 +1,6 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test, type Page } from "@playwright/test";
+import { hideKeyWalls } from "./keyWalls";
 
 // The section covers the keyboard, so 3D is off (ADR-024).
 test.use({ launchOptions: { args: ["--disable-3d-apis"] } });
@@ -376,7 +377,7 @@ test("text, line, focus ring and keycap edges follow the panel", async ({
           tools: [...el.querySelectorAll('[aria-label="Built with"] li')].map(
             (key) => getComputedStyle(key).boxShadow,
           ),
-          live: link && getComputedStyle(link).boxShadow,
+          live: link && getComputedStyle(link, "::after").backgroundColor,
         };
       },
       [text, edge] as const,
@@ -425,6 +426,7 @@ for (const width of [1440, 1024, 820, 390, 320]) {
     await page.setViewportSize({ width, height: 800 });
     await page.goto("/");
     await page.evaluate(() => document.fonts.ready);
+    await hideKeyWalls(page);
     const layout = await page.evaluate(() => ({
       page: document.documentElement.scrollWidth - window.innerWidth,
       cut: [

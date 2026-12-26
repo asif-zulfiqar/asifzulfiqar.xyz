@@ -14,7 +14,7 @@ const GROUND = {
   nimbu: "bg-nimbu [--on-panel:var(--ink)] [--panel-edge:var(--nimbu-edge)]",
 } as const;
 const BUTTON =
-  "keycap inline-flex min-h-[50px] items-center rounded-xl px-6 font-bold no-underline focus-visible:outline-(color:--on-panel)";
+  "keycap inline-flex min-h-[50px] items-center px-6 font-bold no-underline focus-visible:outline-(color:--on-panel)";
 
 type ProductPanelProps = {
   product: Product;
@@ -66,10 +66,7 @@ export function ProductPanel({ product, children }: ProductPanelProps) {
           {(caseStudy ?? live) && (
             <div className="mt-6 flex flex-wrap gap-3 pinned:mt-[clamp(16px,2.6svh,24px)]">
               {caseStudy && (
-                <Link
-                  href={caseStudy}
-                  className={`${BUTTON} bg-hot text-on-hot [--key-edge:var(--hot-edge)]`}
-                >
+                <Link href={caseStudy} className={`${BUTTON} keycap-hot`}>
                   {work.caseStudyLabel}
                 </Link>
               )}

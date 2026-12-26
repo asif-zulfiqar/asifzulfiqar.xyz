@@ -15,6 +15,8 @@ whether to send a message, and a developer judging the code. Build it like a pro
 4. Do only that task. Other ideas go in your final message, not in code.
 5. Done means: every acceptance point met, `npm run check` and `npm run format:check` green, the
    Verify steps run, screenshots compared with the reference, and the handoff completed.
+6. While working, run only the e2e specs of the parts you change. Run the full e2e suite once, at the
+   end, and only failed specs again after a fix.
 
 ## Handoff (end of every task)
 - Replace `docs/STATE.md` (short: what exists, what is next, known issues).

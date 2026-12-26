@@ -1,5 +1,6 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test, type Page } from "@playwright/test";
+import { hideKeyWalls } from "./keyWalls";
 
 // The default build has no Resend key: the visitor's email app sends (K09).
 // The section is a keyboard stage; 3D is off here (ADR-024), so the still key shows.
@@ -217,6 +218,7 @@ for (const [width, height] of SIZES) {
     expect(
       await page.evaluate(() => (window as Window & { shift?: number }).shift),
     ).toBeLessThan(0.05);
+    await hideKeyWalls(page);
     const layout = await section(page).evaluate((el) => {
       const box = (selector: string) =>
         el.querySelector(selector)?.getBoundingClientRect();

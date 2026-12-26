@@ -19,16 +19,17 @@ import {
 
 /** Wide, the questions are the left column. The last row takes what a long answer needs more. */
 const LIST =
-  "grid gap-y-10 scripted:max-[861px]:gap-y-3.5 scripted:min-[861px]:grid-cols-[41%_55%] scripted:min-[861px]:grid-rows-[repeat(var(--questions),auto)_1fr] scripted:min-[861px]:justify-between scripted:min-[861px]:gap-y-0";
+  "grid gap-y-10 scripted:max-[861px]:gap-y-2.5 scripted:min-[861px]:grid-cols-[41%_55%] scripted:min-[861px]:grid-rows-[repeat(var(--questions),auto)_1fr] scripted:min-[861px]:justify-between scripted:min-[861px]:gap-y-0";
 
 const ITEM =
   "group grid gap-x-[4%] gap-y-4 border-t-2 border-ink pt-5 min-[861px]:grid-cols-[41%_55%] scripted:block scripted:border-0 scripted:pt-0 scripted:min-[861px]:contents";
 
+/** A grid, so that the key fills the width its walls leave. */
 const QUESTION =
-  "text-lead scripted:min-[861px]:col-start-1 scripted:min-[861px]:mb-3.5 scripted:min-[861px]:group-last:mb-1.5";
+  "text-lead scripted:grid scripted:grid-cols-[minmax(0,1fr)] scripted:min-[861px]:col-start-1 scripted:min-[861px]:mb-2 scripted:min-[861px]:group-last:mb-0";
 
 const BUTTON =
-  "keycap hidden min-h-[58px] w-full cursor-pointer rounded-[14px] bg-ground px-[22px] py-[17px] text-left text-[1.1875rem] leading-tight font-medium tracking-[-0.015em] text-wrap [--key-depth:6px] focus-visible:outline-ink aria-expanded:bg-hot aria-expanded:text-on-hot scripted:block";
+  "keycap hidden min-h-[58px] cursor-pointer bg-ground px-[22px] py-[17px] text-left text-[1.1875rem] leading-tight font-medium tracking-[-0.015em] text-wrap [--key-radius:14px] focus-visible:outline-ink aria-expanded:keycap-hot scripted:block";
 
 /** Wide, all answers share one cell, so the panel has the height of the longest at any time. */
 const PANEL =
@@ -48,7 +49,7 @@ export function FaqList({ items }: FaqListProps) {
   const [state, setState] = useState(FAQ_START);
 
   const press = (event: MouseEvent<HTMLButtonElement>, index: number) => {
-    // The heading, because the button itself moves when it is pressed.
+    // The heading, because the face of the key moves when it is pressed.
     const heading = event.currentTarget.parentElement ?? event.currentTarget;
     keepInPlace(heading, () =>
       flushSync(() => setState(pressQuestion(state, index, wide))),

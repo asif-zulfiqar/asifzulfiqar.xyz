@@ -4,7 +4,7 @@ import { RotatingWord } from "./RotatingWord";
 
 /** Tighter below 360 px, so both keys stay on one row at 320 px. */
 const KEY =
-  "keycap inline-flex min-h-[50px] items-center rounded-xl px-3.5 font-bold whitespace-nowrap no-underline focus-visible:outline-ink min-[360px]:px-6";
+  "keycap inline-flex min-h-[50px] items-center px-2 font-bold whitespace-nowrap no-underline focus-visible:outline-ink min-[360px]:px-[18px]";
 
 /**
  * The first screen. It has no ground of its own, so the keyboard shows. The
@@ -34,10 +34,7 @@ export function Hero() {
           {hero.sentence}
         </p>
         <div className="relative flex flex-wrap gap-3">
-          <a
-            href={hero.primary.href}
-            className={`${KEY} bg-hot text-on-hot [--key-edge:var(--hot-edge)]`}
-          >
+          <a href={hero.primary.href} className={`${KEY} keycap-hot`}>
             {hero.primary.label}
           </a>
           <a href={hero.secondary.href} className={`${KEY} bg-white text-ink`}>

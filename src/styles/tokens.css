@@ -18,18 +18,27 @@
 
   /* The orange key. Text on it is --on-hot, never white. */
   --hot: #ff4a12;
-  --hot-hover: #ff6a3a;
   --hot-edge: #b52d04;
   --on-hot: #170600;
 
-  /* Keycap edges (the hard shadow under buttons and chips) */
+  /* The walls of keys, and the hard edge under tool chips and cards */
   --edge: #b7babf;
   --edge-ink: #0b0c0d;
+
+  /* Light on the top face of a key, and on its walls */
+  --face-shade: color-mix(in srgb, var(--ink) 5%, transparent);
+  --face-light: color-mix(in srgb, var(--white) 14%, transparent);
+  --face-rim: color-mix(in srgb, var(--white) 50%, transparent);
+  --wall-light: color-mix(in srgb, var(--white) 26%, transparent);
+  --wall-shade: color-mix(in srgb, var(--ink) 22%, transparent);
+  --wall-foot: color-mix(in srgb, var(--ink) 28%, transparent);
 
   /* 3D keyboard */
   --key-light: #f4f4f2;
   --key-mid: #c4c7cc;
   --key-dark: #303338;
+  /* The walls of a dark button. Lighter than --night, so they show on it. */
+  --key-dark-edge: #25272c;
   --key-case: #b9bcc1;
   --key-well: #1b1c1f;
 

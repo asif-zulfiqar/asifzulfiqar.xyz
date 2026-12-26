@@ -65,7 +65,7 @@ export function Stack() {
         <div
           role="group"
           aria-label={stack.buttonsLabel}
-          className="hidden gap-1.5 max-[821px]:mt-3 min-[821px]:gap-2.5 min-[821px]:self-start pinned-stack:flex"
+          className="hidden gap-0.5 max-[821px]:mt-3 min-[1024px]:gap-1.5 min-[821px]:self-start pinned-stack:flex"
         >
           {stackGroups.map(({ name }, index) => (
             <button
@@ -73,7 +73,7 @@ export function Stack() {
               type="button"
               aria-pressed={index === current}
               onClick={() => scrollToGroup(index)}
-              className="keycap min-h-11 cursor-pointer rounded-[11px] bg-key-dark px-1 text-[0.875rem] font-semibold [--key-edge:var(--edge-ink)] focus-visible:outline-white aria-pressed:bg-hot aria-pressed:text-on-hot max-[821px]:flex-1 min-[821px]:min-h-[46px] min-[821px]:px-3 min-[821px]:text-base min-[1024px]:px-[18px]"
+              className="keycap keycap-small min-h-11 cursor-pointer keycap-dark px-1 text-[0.875rem] font-semibold focus-visible:outline-white aria-pressed:keycap-hot max-[821px]:flex-1 min-[821px]:min-h-[46px] min-[821px]:px-3 min-[821px]:text-base min-[1024px]:px-[18px]"
             >
               {name}
             </button>

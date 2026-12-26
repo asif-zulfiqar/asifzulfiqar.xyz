@@ -1,7 +1,7 @@
 import { contact, email } from "@/content/contact";
 import { mailtoHref, type BriefValues } from "@/lib/brief";
 import { CopyBrief } from "./CopyBrief";
-import { MAIN_KEY, PLAIN_LINK } from "./styles";
+import { LIGHT_KEY, MAIN_KEY, STEADY_LABEL } from "./styles";
 
 type Props = {
   canSend: boolean;
@@ -46,14 +46,16 @@ export function BriefActions({
           </p>
         )}
       </div>
-      <div className="flex flex-wrap items-center gap-x-6 gap-y-3">
+      <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
         {canSend ? (
           <button
             type="submit"
             aria-disabled={pending || undefined}
             className={MAIN_KEY}
           >
-            {pending ? contact.sending : contact.send}
+            <span data-widest={contact.sending} className={STEADY_LABEL}>
+              {pending ? contact.sending : contact.send}
+            </span>
           </button>
         ) : (
           <a href={mailto} onClick={onPress} className={MAIN_KEY}>
@@ -62,7 +64,7 @@ export function BriefActions({
         )}
         <CopyBrief values={values} onPress={onPress} />
         {canSend && (
-          <a href={mailto} className={`${PLAIN_LINK} inline-flex`}>
+          <a href={mailto} className={`${LIGHT_KEY} inline-flex`}>
             {contact.openApp}
           </a>
         )}

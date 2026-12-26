@@ -34,10 +34,21 @@ Arnio `arnio`, Nimbu `nimbu`, stack `night`, process `hot`, about `ground`, FAQ 
 `ground`, footer `ink`.
 
 ## Keycaps
-Buttons and chips look like keycaps: 10 to 14 px radius and a hard edge under them (`keycap`
-utility, set `--key-edge`). Pressed or selected means down. Cards do not get this effect.
-Small keycaps (4 px edge) that name a tool, as in Services, are plain list items: no hover, no press,
-no pointer. They use the ground colour; only "Voice agents" is orange, like its key.
+Every action button is a key of the 3D keyboard, and nothing else looks like one. A key (`keycap` utility)
+has a smaller lit top face and walls around it: 2 px above, 5 px at the sides, 10 px below. Under the pointer
+the face sinks 4 px, pressed or selected it goes down 7 px, and the walls stand still. The radius is 10 to 14 px.
+Add `keycap-small` for keys in a group (4 px sides, 7 px below). The header key is flatter still. Colours:
+`keycap-hot`, `keycap-dark`, or a white or grey face with grey walls. The walls belong to the box of the key: they
+start at the gutter line, not outside it. The focus ring goes around the walls.
+
+- **Keys:** "Start a project" in the header, the hero buttons and the focus-only "Let's talk" link, "Read the case
+  study", "Visit ...", the Arnio screen buttons, the stack buttons, the questions, the form choices, "Send", "Open in
+  your email app", "Copy the email", the buttons in the case studies.
+- **Not keys:** header links, Menu, footer links, links in text, Pause, cards, panels, tool chips, the five case
+  study steps.
+
+Tool chips (`KeycapList`) are plain list items with a flat 4 px edge: no hover, no press, no pointer. They use the
+ground colour; only "Voice agents" is orange, like its key.
 No blurred shadow on elements that sit over the 3D canvas: it can paint black in some browsers.
 Large soft shadows are only for device frames inside project panels.
 

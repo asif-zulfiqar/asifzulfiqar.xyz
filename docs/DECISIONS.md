@@ -135,3 +135,10 @@ the key is centred on `data-contact-room` (`contactPose.ts`): beside the form fr
 and one window high, so it looks like the reference; above the form below that. The controller reads the room on
 every scroll. When only the room's position changes, the engine moves the current pose by the same amount, so
 the key stays with the page instead of easing behind it.
+
+**ADR-037 A key's walls are drawn outside it, and its margin is their room.** The element is the top face, so the
+text sits in the middle of what moves. `::after` draws the walls and moves the other way by the same amount: the base
+stands still and keeps the pointer, so a pointer on the edge never makes the key flicker. The `keycap` utility sets a
+margin of exactly the size of the walls, so rows need no extra gaps; a key must not be `w-full` (use a grid, as in
+`FaqList`). The focus ring is the outline of `::after`, in the element's `outline-color`, and the element's own is
+off. The walls count as overflow: tests that look for cut text call `hideKeyWalls` first, and a target is measured with them.
