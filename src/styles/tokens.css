@@ -20,8 +20,10 @@
   --hot: #ff4a12;
   --hot-edge: #b52d04;
   --on-hot: #170600;
+  /* The thumb of the scroll bar under the pointer */
+  --hot-light: color-mix(in srgb, var(--hot) 74%, var(--white));
 
-  /* The walls of keys, and the hard edge under tool chips and cards */
+  /* The walls of keys, and the hard edge under cards */
   --edge: #b7babf;
   --edge-ink: #0b0c0d;
 
@@ -57,6 +59,10 @@
   /* Keycap edges on it: --edge is as light as the lilac. */
   --nimbu-edge: #7355c4;
 
+  /* Logos on the white keys of the footer. GitHub is --ink. */
+  --upwork: #14a800;
+  --linkedin: #0a66c2;
+
   /* Browser and phone frames around project screens */
   --device: #0c0c0e;
   --shadow-frame: color-mix(in srgb, black 45%, transparent);
@@ -64,7 +70,7 @@
 
   /*
    * Letter spacing of large type. No tighter: letters must not touch. After a
-   * change, measure the hero word, the footer name and `nameWidth` again.
+   * change, measure the hero word and `nameWidth` again.
    */
   --type-tracking: -0.02em;
 

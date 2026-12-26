@@ -58,6 +58,8 @@
   --color-trivia: var(--trivia);
   --color-arnio: var(--arnio);
   --color-nimbu: var(--nimbu);
+  --color-upwork: var(--upwork);
+  --color-linkedin: var(--linkedin);
   --color-device: var(--device);
   --color-line: var(--line);
   --color-line-on-dark: var(--line-on-dark);
@@ -121,12 +123,54 @@
     outline: 3px solid currentColor;
     outline-offset: 3px;
   }
+
+  /* Selected text. An orange ground changes both with `select-on-hot`. */
+  ::selection {
+    background-color: var(--selection, var(--hot));
+    color: var(--on-selection, var(--on-hot));
+  }
 }
 
 /* Native smooth scrolling only while Lenis is off; instant under reduced motion. */
 @media (prefers-reduced-motion: no-preference) {
   html:not(.lenis) {
     scroll-behavior: smooth;
+  }
+}
+
+/* For an orange ground, where orange would not show as a selection. */
+@utility select-on-hot {
+  --selection: var(--ink);
+  --on-selection: var(--white);
+}
+
+/*
+ * The scroll bar of the page and of the rows that scroll sideways. Phones keep
+ * their own. Chrome ignores the first way where the second is set, so the second
+ * is only for browsers without the first (Firefox).
+ */
+@utility slim-scrollbar {
+  @media (hover: hover) and (pointer: fine) {
+    &::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    &::-webkit-scrollbar-track {
+      background-color: var(--ink);
+    }
+    &::-webkit-scrollbar-thumb {
+      min-width: 60px;
+      min-height: 60px;
+      border-radius: 4px;
+      background-color: var(--hot);
+    }
+    &::-webkit-scrollbar-thumb:hover {
+      background-color: var(--hot-light);
+    }
+    @supports not selector(::-webkit-scrollbar) {
+      scrollbar-width: thin;
+      scrollbar-color: var(--hot) var(--ink);
+    }
   }
 }
 
@@ -316,6 +360,8 @@
 
 /* The colours of a key: face, text and walls always change together. */
 @utility keycap-hot {
+  --selection: var(--ink);
+  --on-selection: var(--white);
   --key-edge: var(--hot-edge);
   background-color: var(--hot);
   color: var(--on-hot);

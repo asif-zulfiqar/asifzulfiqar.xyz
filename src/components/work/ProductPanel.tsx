@@ -1,17 +1,17 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
-import { KeycapList } from "@/components/ui/KeycapList";
+import { ToolList } from "@/components/ui/ToolList";
 import { site } from "@/content/site";
 import { work, type Product } from "@/content/work";
 
 /**
  * The ground, and what goes with it: the colour of the text, the line and the
- * focus ring, and the hard edge under the grey and white keycaps.
+ * focus ring, and on lilac the walls of the white key.
  */
 const GROUND = {
-  trivia: "bg-trivia [--on-panel:var(--white)] [--panel-edge:var(--edge)]",
-  arnio: "bg-arnio [--on-panel:var(--white)] [--panel-edge:var(--edge)]",
-  nimbu: "bg-nimbu [--on-panel:var(--ink)] [--panel-edge:var(--nimbu-edge)]",
+  trivia: "bg-trivia [--on-panel:var(--white)]",
+  arnio: "bg-arnio [--on-panel:var(--white)]",
+  nimbu: "bg-nimbu [--on-panel:var(--ink)] [--key-edge:var(--nimbu-edge)]",
 } as const;
 const BUTTON =
   "keycap inline-flex min-h-[50px] items-center px-6 font-bold no-underline focus-visible:outline-(color:--on-panel)";
@@ -61,7 +61,7 @@ export function ProductPanel({ product, children }: ProductPanelProps) {
             ))}
           </dl>
           <div className="mt-5 pinned:mt-[clamp(12px,2.2svh,20px)]">
-            <KeycapList label={work.toolsLabel} keys={product.tools} />
+            <ToolList label={work.toolsLabel} tools={product.tools} />
           </div>
           {(caseStudy ?? live) && (
             <div className="mt-6 flex flex-wrap gap-3 pinned:mt-[clamp(16px,2.6svh,24px)]">
@@ -75,7 +75,7 @@ export function ProductPanel({ product, children }: ProductPanelProps) {
                   href={live.href}
                   target="_blank"
                   rel="noopener"
-                  className={`${BUTTON} bg-white text-ink [--key-edge:var(--panel-edge)]`}
+                  className={`${BUTTON} bg-white text-ink`}
                 >
                   {live.label}
                   <span className="sr-only"> {site.newTabHint}</span>

@@ -1,6 +1,7 @@
 import { existsSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { describe, expect, it } from "vitest";
+import { toolLogos } from "@/icons/logos";
 import {
   arnio,
   arnioScreens,
@@ -43,6 +44,14 @@ describe("work", () => {
       "/work/legacy-trivia",
       "/work/arnio",
       undefined,
+    ]);
+  });
+
+  it("has a logo for every tool but Zustand and Recharts", () => {
+    const tools = new Set(products.flatMap((product) => product.tools));
+    expect([...tools].filter((tool) => toolLogos[tool] === undefined)).toEqual([
+      "Zustand",
+      "Recharts",
     ]);
   });
 

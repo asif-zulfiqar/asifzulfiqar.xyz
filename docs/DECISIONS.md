@@ -49,10 +49,8 @@ Which clicks to take is a pure function, `src/lib/sameDocumentHash.ts`: modified
 new tabs and downloads are left to the browser. Under reduced motion there is no Lenis, and Next
 does the jump itself (no focus move).
 
-**ADR-020 Footer name sized in CSS.** `font-size: calc(100cqi / 5.24)` inside an inline-size
-container. 5.24 is the name's measured width in em (Inter Tight 600, -0.02em) divided by the
-reference's 0.985 margin. If the font, weight, tracking or name changes, measure again; the e2e
-test fails if the name overflows or fills less than 97% of the row.
+**ADR-020 Case study names are sized in CSS.** `font-size` is the row width (`100cqi`) divided by the name's measured width in em
+(`nameWidth`, Inter Tight 600, -0.02em) and by a 0.985 margin. If the font, weight, tracking or name changes, measure again.
 
 **ADR-021 The rotating word uses the Web Animations API.** `useGSAP` imports GSAP statically, which
 would put it in the initial JS (ADR-011). One transform on one element does not need it.
@@ -165,3 +163,7 @@ the window, so the layout would switch when Safari's bars hide. Each pinned stag
 the variants `low-side` (under 560 px) and `low-stack` (under 600 px) ask it. The limits are the old ones for pinning, so
 every window that was pinned before looks the same. A container is measured without its padding: the stages have none above
 and below, their first and last child have margins.
+
+**ADR-041 The footer clock changes only an attribute and transforms.** The digits are strips inside one `role="img"`, and the time is its
+`aria-label`: a changed text node would cost a layout every second. React sets the resting transform and the Web Animations API plays the
+way to it. Each strip ends with a second 0, so 9 to 0 rolls on and not back through all digits.

@@ -14,9 +14,10 @@ whether to send a message, and a developer judging the code. Build it like a pro
 3. Show a short plan and wait for approval. If the task is wrong, unclear or blocked, say so.
 4. Do only that task. Other ideas go in your final message, not in code.
 5. Done means: every acceptance point met, `npm run check` and `npm run format:check` green, the
-   Verify steps run, screenshots compared with the reference, and the handoff completed.
-6. While working, run only the e2e specs of the parts you change. Run the full e2e suite once, at the
-   end, and only failed specs again after a fix.
+   Verify steps run without e2e specs, screenshots of the finished build compared with the reference,
+   and the handoff completed, with the e2e specs that the task makes out of date listed in `docs/STATE.md`.
+6. Do not run, write or change e2e specs in a task. The full suite is updated and run once, in the
+   Launch task.
 
 ## Handoff (end of every task)
 - Replace `docs/STATE.md` (short: what exists, what is next, known issues).
@@ -59,7 +60,7 @@ Playwright + axe. Node 22.12 or newer.
   size, width or weight changes. The owner rejected this twice. Text is simply there.
 - What moves: the 3D keyboard, the rotating word in the hero, project screens inside their
   frames, the panels of Services and Process, sideways and as a whole, keycap presses on buttons,
-  and the FAQ answer panel.
+  the FAQ answer panel, and the digits of the footer clock.
 - One Lenis instance, driven by the GSAP ticker (`src/components/motion`). Create animations in
   `useGSAP` with a scope and clean up fully. Animate transform and opacity only.
 - `prefers-reduced-motion` turns off smooth scroll, pinning, the rotating word and keyboard

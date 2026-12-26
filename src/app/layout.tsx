@@ -40,7 +40,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     <html
       lang="en"
       data-scroll-behavior="smooth"
-      className={`${interTight.variable} font-sans antialiased`}
+      className={`${interTight.variable} slim-scrollbar font-sans antialiased`}
     >
       <body>
         <SkipLink />

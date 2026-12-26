@@ -1,7 +1,20 @@
 # State (replace this file at the end of every task)
 
-- **Last updated:** 2026-12-26, after K14 (contact form).
-- **Next task:** K15, the footer's design (the owner writes the task). Then "Launch: SEO, Lighthouse, real phones".
+- **Last updated:** 2026-12-26, after K15 (footer, logos, selection, scroll bar).
+- **Next task:** "Launch: SEO, Lighthouse, real phones". It also updates and runs the e2e suite, once.
+- **E2e specs that K15 made out of date** (read, not run; tasks no longer touch e2e, see rule 6 in `CLAUDE.md`):
+  - `shell.spec.ts`: the footer block (large name, list and order of the links); the Tab order at the end is now "Email me", "Upwork",
+    "LinkedIn", "GitHub", "Back to top", one stop more than the loop of 56 and "Back to top" has its name in `aria-label`, not in its text.
+  - `footer-time.spec.ts`: the time is the `aria-label` of `#local-time [role=img]`, not text. A tick changes attributes only, so the
+    observers must watch `aria-label`. The boxes measured in "nothing moves" are gone.
+  - `about.spec.ts`: the counts are "40+" and "50+", with new labels.
+  - `work.spec.ts`: "text, line, focus ring and keycap edges follow the panel" reads a shadow of the tools, which have none now.
+  - Check too: `keys.spec.ts` (the footer has keys now, and a hidden one), `contact*.spec.ts` (30 px more under the form from 821 px),
+    `case.spec.ts` (the "Next case study" link ends 84 to 108 px above the footer).
+  - Missing, to write: the footer (sizes, "Back to top", rolling digits), selection colours, the scroll bar.
+- **CI:** a push runs only the `check` job. The `e2e` job starts by hand: Actions, CI, "Run workflow".
+- **Check on phones after the K15 push:** scroll to the footer: the arrow key rises in above it and covers nothing, the digits roll
+  smoothly, a tap on the arrow goes to the top. In Safari on a computer look at the scroll bar, in Firefox too.
 - **Check on the iPhone SE after the K13 push** (Safari could not be tested here):
   1. Services, stack and Process are all pinned, and the stack shows the 3D keyboard.
   2. Scroll slowly through each one, down and up, so that Safari's bars hide and return: nothing jumps, no text changes size,
@@ -57,9 +70,12 @@
 - `Sideways` (`src/components/sideways/`, `src/lib/sidewaysLayout.ts`, variant `pinned-side`, ADR-038): one pinned screen, a track that
   the scroll moves, and keys. Services and Process pass the heading and the `li` panels as server nodes, and the panel width.
 - Services (`src/components/services/`, copy in `src/content/services.ts`): `ServiceCard`. The alt text of a picture is made from `keys`.
+- Footer (`SiteFooter`): four keys and `LahoreTime`. `BackToTop` is its last child but stands above it, so what comes before the footer must
+  leave at least 90 px free at the end. `WithFooter` shows it. `src/icons/logos.ts` holds the logos: import it in Server Components only.
+- Selection: `select-on-hot` for orange grounds. Scroll bar: `slim-scrollbar`, on `html` and the sideways rows.
 - Work (`src/components/work/`, copy in `src/content/work.ts`): intro and three `ProductPanel`s: Legacy
-  Trivia, Arnio, Nimbu. The case study button shows when `caseStudy` is set. `GROUND` in `ProductPanel` sets two
-  variables per panel: `--on-panel` (text, line, focus ring) and `--panel-edge` (edge of its grey and white keycaps).
+  Trivia, Arnio, Nimbu. The case study button shows when `caseStudy` is set. `GROUND` in `ProductPanel` sets
+  `--on-panel` (text, line, focus ring), and on lilac `--key-edge` (walls of the white key).
 - Case studies (`/work/legacy-trivia`, `/work/arnio`): page and share image in `src/app/work/[slug]/`,
   components in `src/components/case/`, copy in `src/content/caseStudies.ts`. A new one needs an entry there,
   with its measured `nameWidth`. Only `AnswerFlow` (the five steps) is a Client Component.
@@ -70,8 +86,7 @@
   (`useNearScreen`). `LongPageScreens` takes its pictures as a prop and serves Legacy Trivia and Nimbu. Unpinned, it
   moves as it passes (`passingRange`); Arnio's buttons swap.
 - `scrollToPosition(top)` in `sectionJump.ts` scrolls to a place that is not an element.
-- `KeycapList` (`src/components/ui/`): small static keycaps that name tools. A key that is `hot` in
-  `keyRows` is orange. Reuse it in later sections.
+- `ToolList` (`src/components/ui/`): the tools of a project as small logos with names.
 - Low windows: `low-side` and `low-stack` in `globals.css` tighten a pinned stage under 560 and 600 px (ADR-040).
   `e2e/small-phones.spec.ts` tests Safari's bars and the scroll for each stack group.
 - Stack (`src/components/stack/`, copy in `src/content/stack.ts`): pinned by the `pinned-stack` CSS variant,
@@ -89,7 +104,7 @@
 - `keepInPlace(element, change)` in `sectionJump.ts` holds an element still while the page above it changes (ADR-034).
 - `src/content/targets.ts`: where links in the copy go, shared by services and questions.
 - Footer time: `LahoreTime` with `useVisibleSecond` ticks on the full second, only on screen and in a visible tab.
-  At any other time it says "(UTC+5)". Its width in em is measured. `#local-time` is a link target.
+  At any other time it says "(UTC+5)". `RollingDigit` moves a strip of digits (ADR-041). Its width is fixed. `#local-time` is a link target.
 - The portrait `public/about/asif.webp` can be replaced by another transparent 1200 x 1675 WebP without a code change.
   Then correct its description in `docs/design.md`.
 - `src/app/opengraph-image.png` is a finished picture: a new name or spacing means drawing it again.
@@ -105,9 +120,10 @@
 - `e2e/contactForm.ts` holds the layout check of the form, used by the specs of both builds.
 - E2E: `npm run test:e2e` uses a build without the key, `npm run test:e2e:send` a second build with a fake key and the
   fake Resend in `e2e/fakeResend.mjs` (ports 3001 and 3002). Both write `.next`: never run them at the same time.
-- Initial JS, gzip: 164.9 kB for `/` (limit 170, now close), 150 kB for a case study, which never loads three.js.
+- Initial JS, gzip: 165.6 kB for `/` (limit 170, now close), 150 kB for a case study, which never loads three.js.
   three.js and the engine: 135.7 kB, GSAP and Lenis: 50.4 kB, both loaded after hydration.
-  K14 added nothing: put the look of the form in CSS, long class strings count.
+  Long class strings in Client Components count. The HTML of `/` grew from 26.6 to 41.5 kB gzip in K15: the logos are inline, and
+  React sends them twice (markup and page data). Look at it in the Lighthouse run.
 
 ## Known issues
 - Accepted by the owner: antialiasing stays on, so the oldest laptop (Intel HD 5500, 1440 x 900) runs

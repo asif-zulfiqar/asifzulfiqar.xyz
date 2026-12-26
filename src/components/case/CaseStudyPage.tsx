@@ -56,13 +56,18 @@ export function CaseStudyPage({ study }: { study: CaseStudy }) {
           </Link>
         </div>
       </CaseTextSection>
-      <Link
-        href={casePath(next.slug)}
-        className="block bg-ink px-gutter py-[clamp(50px,8vw,120px)] text-white no-underline focus-visible:-outline-offset-8"
-      >
-        <span className="mb-3.5 block text-[1.125rem]">{caseLabels.next}</span>{" "}
-        <CaseName study={next} as="span" />
-      </Link>
+      {/* The link ends above the place of the "Back to top" key. */}
+      <div className="bg-ink pb-[clamp(84px,calc(8vw-12px),108px)] text-white">
+        <Link
+          href={casePath(next.slug)}
+          className="block px-gutter pt-[clamp(50px,8vw,120px)] pb-3 no-underline focus-visible:-outline-offset-8"
+        >
+          <span className="mb-3.5 block text-[1.125rem]">
+            {caseLabels.next}
+          </span>{" "}
+          <CaseName study={next} as="span" />
+        </Link>
+      </div>
     </article>
   );
 }

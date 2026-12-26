@@ -25,7 +25,7 @@ const TITLE =
   "mb-[clamp(30px,5vw,60px)] px-gutter pinned-side:mb-0 pinned-side:w-(--side-title) pinned-side:shrink-0 pinned-side:px-0";
 /** Not pinned, this is the row that the visitor swipes. */
 const ROW =
-  "snap-x snap-mandatory scroll-px-gutter overflow-x-auto px-gutter pb-1 focus-visible:-outline-offset-3 pinned-side:overflow-visible pinned-side:p-0";
+  "slim-scrollbar snap-x snap-mandatory scroll-px-gutter overflow-x-auto px-gutter pb-1 focus-visible:-outline-offset-3 pinned-side:overflow-visible pinned-side:p-0";
 const KEY_CURRENT = {
   hot: "aria-pressed:keycap-hot",
   white:

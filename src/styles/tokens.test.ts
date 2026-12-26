@@ -96,6 +96,15 @@ describe("tokens.css", () => {
     ).toBeGreaterThanOrEqual(7);
   });
 
+  it.each(["--upwork", "--linkedin", "--ink"])(
+    "the %s logo shows on a white key",
+    (logo) => {
+      expect(
+        contrastRatio(token(logo), token("--white")),
+      ).toBeGreaterThanOrEqual(3);
+    },
+  );
+
   it("keycap edges show on the lilac panel", () => {
     expect(
       contrastRatio(token("--nimbu-edge"), token("--nimbu")),

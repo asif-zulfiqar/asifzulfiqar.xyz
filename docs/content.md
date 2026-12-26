@@ -11,10 +11,11 @@ Once copy is in `src/content`, that file is the source, not the reference.
 - Asif Zulfiqar, full-stack developer, Lahore, Pakistan (UTC+5). Self-taught.
 - He already works US hours from Lahore and can work day or night. Never write that a time zone, evenings
   or calls are a problem for him.
-- 25+ React and Node projects and 70+ WordPress sites (his own counts).
+- 40+ web apps, dashboards and CRMs, and 50+ WordPress sites (his own counts).
 - **Focus: MERN and Next.js.** Lead with web apps, dashboards and voice agents. WordPress is a
   second service: keep it visible, never first, and never in the page title or description.
-- asifzulfiqar43@gmail.com (until the domain is bought, then hello@asifzulfiqar.xyz), github.com/asif-zulfiqar, linkedin.com/in/asif-zulfiqar
+- asifzulfiqar43@gmail.com (until the domain is bought, then hello@asifzulfiqar.xyz), github.com/asif-zulfiqar, linkedin.com/in/asif-zulfiqar,
+  upwork.com/freelancers/~01d9d098817326de17
 - **Legacy Trivia** (live at pairpel.com under the name Pairpel): he built the landing page, front
   end and back end. Another developer built the Unity game. Always say so.
 - **Arnio**: he built the front end from a Figma design. Screens show demo data and say so.

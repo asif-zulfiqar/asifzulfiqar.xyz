@@ -6,7 +6,7 @@ const TONE: Readonly<Record<KeyTone, string>> = {
   light: "bg-key-light text-ink [--key-edge:var(--edge)]",
   mid: "bg-key-mid text-ink [--key-edge:var(--muted)]",
   dark: "bg-key-dark text-white [--key-edge:var(--edge-ink)]",
-  hot: "bg-hot text-on-hot [--key-edge:var(--hot-edge)]",
+  hot: "bg-hot select-on-hot text-on-hot [--key-edge:var(--hot-edge)]",
 };
 const keys = keyRows.flat();
 

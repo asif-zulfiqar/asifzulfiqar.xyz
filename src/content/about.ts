@@ -15,8 +15,8 @@ export const portrait = {
 
 /** His own counts (docs/content.md). */
 export const projectCounts = [
-  { count: "25+", label: "React and Node projects" },
-  { count: "70+", label: "WordPress sites" },
+  { count: "40+", label: "Web apps, dashboards and CRMs" },
+  { count: "50+", label: "WordPress sites" },
 ] as const;
 
 /** What he learned, in order. */

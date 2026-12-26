@@ -20,7 +20,7 @@ in between. Weight 600 for headings, 500 for FAQ answers, 400 for body. Sentence
 | `text-body`, `text-small` | Everything else |
 
 Large type is set at -0.02em, no tighter: letters must not touch ("Arnio" was read as "Amio").
-The hero word and the footer name are sized to the page width. No condensed or stretched type,
+The hero word is sized to the page width. No condensed or stretched type,
 no all caps, no small label above headings, no coloured words inside a heading.
 
 ## Colour
@@ -31,7 +31,7 @@ keycap edge on lilac is `nimbu-edge`, because the grey one does not show there. 
 
 Order of grounds: hero `ground`, services `white`, work intro `ink`, Legacy Trivia `trivia`,
 Arnio `arnio`, Nimbu `nimbu`, stack `night`, process `hot`, about `ground`, FAQ `white`, contact
-`ground`, footer `ink`.
+`ground`, footer `night`.
 
 ## Keycaps
 Every action button is a key of the 3D keyboard, and nothing else looks like one. A key (`keycap` utility)
@@ -43,14 +43,14 @@ start at the gutter line, not outside it. The focus ring goes around the walls.
 
 - **Keys:** "Start a project" in the header, the hero buttons and the focus-only "Let's talk" link, "Read the case
   study", "Visit ...", the Arnio screen buttons, the stack buttons, the questions, the form choices, "Send" or "Open
-  in your email app" (one wide key with an Enter arrow), the buttons in the case studies.
-- **Not keys:** header links, Menu, footer links, links in text, Pause, cards, panels, tool chips, the five case
+  in your email app" (one wide key with an Enter arrow), the buttons in the case studies, the four footer links and "Back to top".
+- **Not keys:** header links, Menu, links in text, Pause, cards, panels, the tools of a project, the five case
   study steps.
 
 - The current key under Process is white, because orange does not show on orange.
 
-Tool chips (`KeycapList`) are plain list items with a flat 4 px edge: no hover, no press, no pointer. They use the
-ground colour; only "Voice agents" is orange, like its key.
+The tools of a project (`ToolList`) are small real logos, 20 px, with their names: no box, no edge, no hover. One colour,
+that of the panel's text. Zustand and Recharts have no logo in the set, so they show the name only.
 No blurred shadow on elements that sit over the 3D canvas: it can paint black in some browsers.
 Large soft shadows are only for device frames inside project panels.
 
@@ -66,6 +66,20 @@ and "Node.js", lie on the jacket. It is one transparent picture. This cut-out st
 - **Display:** the email stands on a `night` display (`lit-display` utility) with an orange block after its last line. The block
   blinks three times after a change, then stands still. It never blinks under reduced motion.
 - **After sending:** "Sent." in `text-heading`, one sentence below.
+
+## Footer
+One slim row on `night`: four keys at the left, the clock at the right, all 56 px high. No large name.
+- **Keys:** "Email me" (orange, drawn envelope), then "Upwork", "LinkedIn", "GitHub" (white), each with its logo, 21 px, in the
+  brand colour. Two by two on phones, with the clock below at the right.
+- **Clock:** plain text, no box. "Lahore, PK" in 9 px, under it the time in Inter Tight 600, 44 px, with a small AM or PM. Each
+  digit rolls on to the next like a counter, never back; it jumps under reduced motion.
+- **Back to top:** a white key with an arrow, at the right gutter, 22 px above the footer. It fades and rises in while the footer
+  is on the screen. What stands above the footer leaves at least 90 px free there, so that the key covers nothing.
+
+## Selection and scroll bar
+- Selected text is `on-hot` on `hot`. On orange (Process, orange keys) it is white on `ink`: `select-on-hot`.
+- The scroll bar is 8 px wide, an orange rounded thumb on `ink`, lighter under the pointer (`slim-scrollbar`). The page and the
+  sideways plain rows have it. Phones keep their own.
 
 ## Sideways sections
 Services and Process are one screen each (`Sideways`). Scrolling down moves their panels to the left, 1 px for 1 px, as a

@@ -39,9 +39,14 @@ export const site = {
   cta: { label: "Start a project", href: sectionHref("contact") },
   menuLabel: "Menu",
   email: "asifzulfiqar43@gmail.com",
+  emailLabel: "Email me",
   profiles: [
-    { label: "GitHub", href: "https://github.com/asif-zulfiqar" },
+    {
+      label: "Upwork",
+      href: "https://www.upwork.com/freelancers/~01d9d098817326de17",
+    },
     { label: "LinkedIn", href: "https://linkedin.com/in/asif-zulfiqar" },
+    { label: "GitHub", href: "https://github.com/asif-zulfiqar" },
   ],
   backToTop: { label: "Back to top", href: "#top" },
   localTime: { id: "local-time", place: "Lahore, PK", zone: "(UTC+5)" },

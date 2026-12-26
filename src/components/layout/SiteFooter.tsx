@@ -1,54 +1,80 @@
+import { Logo } from "@/components/ui/Logo";
 import { site } from "@/content/site";
+import { profileLogos } from "@/icons/logos";
+import { BackToTop } from "./BackToTop";
 import { LahoreTime } from "./LahoreTime";
 
-const FOOTER_LINK =
-  "inline-flex min-h-11 items-center underline underline-offset-[5px]";
+/** 56 px high with its walls, like the clock. */
+const KEY =
+  "keycap flex min-h-11 items-center justify-center gap-2.5 px-3.5 text-base leading-tight font-semibold whitespace-nowrap no-underline focus-visible:outline-white max-[701px]:px-2";
 
-/**
- * Ink footer: contact links and the time in Lahore, then the name sized to the content width in CSS.
- * Its font size is `100cqi / 5.24`: "Asif Zulfiqar" is 5.163em wide in
- * Inter Tight 600 with `tracking-large` (measured in Chromium), divided by
- * 0.985, the safety margin the reference uses.
- */
+type ProfileLabel = (typeof site.profiles)[number]["label"];
+
+const LOGO_COLOUR: Readonly<Record<ProfileLabel, string>> = {
+  Upwork: "text-upwork",
+  LinkedIn: "text-linkedin",
+  GitHub: "text-ink",
+};
+
+function Envelope() {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2.3"
+      strokeLinejoin="round"
+      aria-hidden="true"
+      className="size-[21px] shrink-0"
+    >
+      <path d="M2.5 5h19v14h-19zM3 5.5l9 7.5 9-7.5" />
+    </svg>
+  );
+}
+
+/** One row: contact links as keys, and the time in Lahore. "Back to top" stands above it. */
 export function SiteFooter() {
   return (
-    <footer className="relative z-1 bg-ink px-gutter pt-[clamp(40px,6vw,90px)] pb-10 text-white">
-      <ul className="mb-[clamp(34px,6vw,90px)] flex flex-wrap gap-x-[30px] gap-y-1.5">
-        <li>
-          <a href={`mailto:${site.email}`} className={FOOTER_LINK}>
-            {site.email}
-          </a>
-        </li>
-        {site.profiles.map((profile) => (
-          <li key={profile.href}>
-            <a
-              href={profile.href}
-              target="_blank"
-              rel="noopener"
-              className={FOOTER_LINK}
-            >
-              {profile.label}
-              <span className="sr-only"> {site.newTabHint}</span>
+    <footer className="relative z-1 bg-night px-gutter py-[clamp(40px,5vw,72px)] text-white">
+      <div className="flex flex-wrap items-center justify-between gap-x-10 gap-y-6 max-[701px]:grid max-[701px]:justify-stretch">
+        <ul
+          role="list"
+          className="flex flex-wrap gap-[9px] max-[701px]:grid max-[701px]:grid-cols-2"
+        >
+          <li className="grid">
+            <a href={`mailto:${site.email}`} className={`${KEY} keycap-hot`}>
+              <Envelope />
+              {site.emailLabel}
             </a>
           </li>
-        ))}
-        <li>
-          <a href={site.backToTop.href} className={FOOTER_LINK}>
-            {site.backToTop.label}
-          </a>
-        </li>
-        <li id={site.localTime.id} className="flex min-h-11 items-center">
+          {site.profiles.map(({ label, href }) => {
+            const outline = profileLogos[label];
+            return (
+              <li key={href} className="grid">
+                <a
+                  href={href}
+                  target="_blank"
+                  rel="noopener"
+                  className={`${KEY} bg-white text-ink`}
+                >
+                  {outline && (
+                    <Logo
+                      outline={outline}
+                      className={`size-[21px] ${LOGO_COLOUR[label]}`}
+                    />
+                  )}
+                  {label}
+                  <span className="sr-only"> {site.newTabHint}</span>
+                </a>
+              </li>
+            );
+          })}
+        </ul>
+        <div className="ml-auto">
           <LahoreTime />
-        </li>
-      </ul>
-      <div className="@container">
-        <span
-          aria-hidden="true"
-          className="block text-[length:calc(100cqi/5.24)] leading-[0.86] font-semibold tracking-large whitespace-nowrap"
-        >
-          {site.name}
-        </span>
+        </div>
       </div>
+      <BackToTop />
     </footer>
   );
 }

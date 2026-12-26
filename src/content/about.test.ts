@@ -4,7 +4,7 @@ import { learningPath, portrait, projectCounts } from "./about";
 
 describe("about content", () => {
   it("has his own two counts and the five steps in order", () => {
-    expect(projectCounts.map(({ count }) => count)).toEqual(["25+", "70+"]);
+    expect(projectCounts.map(({ count }) => count)).toEqual(["40+", "50+"]);
     expect(learningPath.map(({ name }) => name)).toEqual([
       "HTML, CSS, JS",
       "WordPress",

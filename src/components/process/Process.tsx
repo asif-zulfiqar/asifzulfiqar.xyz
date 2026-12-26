@@ -12,7 +12,7 @@ export function Process() {
   return (
     <Sideways
       id={process.id}
-      className="bg-hot text-on-hot [--side-gap:0px] [--side-panel:min(88vw,820px)] [--step-end:clamp(20px,5vw,80px)]"
+      className="bg-hot select-on-hot text-on-hot [--side-gap:0px] [--side-panel:min(88vw,820px)] [--step-end:clamp(20px,5vw,80px)]"
       title={
         <h2 className="text-display pinned-side:pt-[min(9svh,80px)]">
           {process.heading}
